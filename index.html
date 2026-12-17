@@ -3,91 +3,89 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Моя полка — Shelf Pro</title>
+  <title>Моя полка — 3D Game Shelf</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-       1. THEME TOKENS (Dark Graphite, Light Oak, Emerald Night)
-       ===================================================================== */
     :root {
       color-scheme: dark;
-      --bg: #0b0b0e;
-      --bg-glow: radial-gradient(circle at 50% -10%, rgba(242, 163, 58, 0.14), transparent 55%);
-      --tx: #f5f2ec;
-      --dim: #928e86;
+      --bg: #0d0d10;
+      --bg-grad: radial-gradient(circle at 50% 0%, #1d1a16 0%, #0d0d10 58%);
+      --panel: rgba(22, 22, 28, 0.88);
+      --panel-solid: #17171d;
+      --tx: #f4f1eb;
+      --dim: #9b958a;
       --chip: rgba(255, 255, 255, 0.06);
-      --chipb: rgba(255, 255, 255, 0.12);
-      --glass: rgba(18, 18, 22, 0.76);
-      --dock-bg: rgba(20, 20, 25, 0.82);
+      --chipb: rgba(255, 255, 255, 0.14);
       --acc: #f5a623;
-      --acc-tx: #1a1102;
       --acc-soft: rgba(245, 166, 35, 0.16);
-      --panel: #16161b;
-      --sheet: rgba(22, 19, 16, 0.86);
-      --stx: #f5f0e8;
-      --cab-bg: linear-gradient(180deg, #1a120c 0%, #100b07 100%);
-      --cab-frame: #3e2918;
-      --cab-frame-hi: #5c3e25;
-      --plank-top: #8c623d;
-      --plank-mid: #5b3c22;
-      --plank-bot: #2c1b0e;
-      --led-core: rgba(255, 214, 150, 0.92);
-      --led-glow: rgba(255, 178, 88, 0.42);
+      --acc-tx: #1b1202;
+      --cab-outer: #26190f;
+      --cab-border: #4a3320;
+      --cab-back-1: #23180f;
+      --cab-back-2: #120c08;
+      --plank-top: #9d6f43;
+      --plank-mid: #5d3e24;
+      --plank-bot: #2b1b0f;
+      --led: #ffd37a;
+      --led-glow: rgba(255, 184, 77, 0.65);
+      --sheet: rgba(20, 18, 16, 0.92);
+      --stx: #f5eee4;
       --danger: #ef4444;
+      --scale: 1;
     }
 
     :root[data-theme="light"] {
       color-scheme: light;
-      --bg: #efeae2;
-      --bg-glow: radial-gradient(circle at 50% -10%, rgba(217, 138, 28, 0.12), transparent 55%);
-      --tx: #1c1712;
-      --dim: #6c6358;
+      --bg: #ece7df;
+      --bg-grad: radial-gradient(circle at 50% 0%, #f8f5ef 0%, #e4ddd2 72%);
+      --panel: rgba(248, 244, 237, 0.88);
+      --panel-solid: #f4efe6;
+      --tx: #1e1914;
+      --dim: #6e6357;
       --chip: rgba(255, 255, 255, 0.68);
-      --chipb: rgba(0, 0, 0, 0.1);
-      --glass: rgba(242, 237, 229, 0.82);
-      --dock-bg: rgba(250, 247, 242, 0.86);
-      --acc: #d48212;
-      --acc-tx: #ffffff;
-      --acc-soft: rgba(212, 130, 18, 0.14);
-      --panel: #f9f6f1;
-      --sheet: rgba(28, 23, 19, 0.9);
-      --stx: #f5f0e8;
-      --cab-bg: linear-gradient(180deg, #271b11 0%, #170f09 100%);
-      --cab-frame: #69492d;
-      --cab-frame-hi: #8a623f;
-      --plank-top: #a2744a;
-      --plank-mid: #6e4a2b;
-      --plank-bot: #3c2715;
-      --led-core: rgba(255, 224, 170, 0.95);
-      --led-glow: rgba(255, 190, 102, 0.45);
+      --chipb: rgba(30, 25, 20, 0.14);
+      --acc: #c97a12;
+      --acc-soft: rgba(201, 122, 18, 0.15);
+      --acc-tx: #fffaf0;
+      --cab-outer: #6e4e32;
+      --cab-border: #8c6644;
+      --cab-back-1: #3b291b;
+      --cab-back-2: #24180f;
+      --plank-top: #c79a6b;
+      --plank-mid: #8b623d;
+      --plank-bot: #4b321d;
+      --led: #ffe29e;
+      --led-glow: rgba(255, 198, 92, 0.72);
+      --sheet: rgba(26, 21, 17, 0.94);
+      --stx: #f5eee4;
     }
 
     :root[data-theme="emerald"] {
       color-scheme: dark;
-      --bg: #07120f;
-      --bg-glow: radial-gradient(circle at 50% -10%, rgba(52, 211, 153, 0.14), transparent 55%);
-      --tx: #e7f5f1;
-      --dim: #7ea39a;
-      --chip: rgba(52, 211, 153, 0.07);
-      --chipb: rgba(167, 243, 208, 0.14);
-      --glass: rgba(10, 24, 20, 0.78);
-      --dock-bg: rgba(12, 28, 23, 0.84);
-      --acc: #34d399;
-      --acc-tx: #042b1c;
-      --acc-soft: rgba(52, 211, 153, 0.16);
-      --panel: #0d1e19;
-      --sheet: rgba(11, 24, 20, 0.88);
-      --stx: #e7f5f1;
-      --cab-bg: linear-gradient(180deg, #10201b 0%, #08120f 100%);
-      --cab-frame: #1f3d33;
-      --cab-frame-hi: #305c4d;
-      --plank-top: #3e6b5c;
-      --plank-mid: #234237;
-      --plank-bot: #11221c;
-      --led-core: rgba(167, 243, 208, 0.88);
-      --led-glow: rgba(52, 211, 153, 0.34);
+      --bg: #081412;
+      --bg-grad: radial-gradient(circle at 50% 0%, #102a25 0%, #07110f 65%);
+      --panel: rgba(11, 28, 25, 0.88);
+      --panel-solid: #0c1f1c;
+      --tx: #eaf7f3;
+      --dim: #88a89f;
+      --chip: rgba(52, 211, 153, 0.08);
+      --chipb: rgba(110, 231, 183, 0.18);
+      --acc: #f5b642;
+      --acc-soft: rgba(245, 182, 66, 0.18);
+      --acc-tx: #141208;
+      --cab-outer: #10221d;
+      --cab-border: #1e4239;
+      --cab-back-1: #10231e;
+      --cab-back-2: #07120f;
+      --plank-top: #3e6b5e;
+      --plank-mid: #23423a;
+      --plank-bot: #10211c;
+      --led: #ffe08a;
+      --led-glow: rgba(245, 182, 66, 0.58);
+      --sheet: rgba(9, 23, 20, 0.94);
+      --stx: #eefaf6;
     }
 
     * {
@@ -96,106 +94,131 @@
     }
 
     html {
-      scroll-padding-top: env(safe-area-inset-top, 0px);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      scroll-padding-top: 120px;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
+      background: var(--bg-grad);
       background-color: var(--bg);
-      background-image: var(--bg-glow);
-      background-attachment: fixed;
       color: var(--tx);
-      font: 14px/1.35 'Inter', system-ui, -apple-system, sans-serif;
-      transition: background-color 0.28s ease, color 0.28s ease;
-    }
-
-    /* Centered responsive app container on desktop */
-    .app-shell {
-      max-width: 760px;
-      margin: 0 auto;
+      font: 14px/1.38 'Inter', system-ui, -apple-system, sans-serif;
       padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* =====================================================================
-       2. MINIMALIST GLASSMORPHIC STICKY HEADER
-       ===================================================================== */
-    header {
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    /* Sticky Glassmorphic Header */
+    .hdr {
       position: sticky;
       top: 0;
-      z-index: 10;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 10px;
-      background: var(--glass);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      z-index: 25;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--chipb);
+      padding: 12px 14px 10px;
     }
 
     .hdr-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      max-width: 980px;
+      margin: 0 auto;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
     }
 
-    h1 {
+    .brand h1 {
       margin: 0;
-      font: 700 26px/1 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      font: 700 24px/1 'Barlow Condensed', 'Arial Narrow', sans-serif;
       letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      white-space: nowrap;
     }
 
     .count-badge {
-      font: 600 12px/1 'Inter', system-ui, sans-serif;
-      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
       border-radius: 999px;
       background: var(--acc-soft);
       color: var(--acc);
-      border: 1px solid color-mix(in srgb, var(--acc) 35%, transparent);
+      border: 1px solid color-mix(in srgb, var(--acc) 40%, transparent);
     }
 
     .hdr-actions {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
-    .pill-btn {
+    .scale-seg {
+      display: inline-flex;
+      background: var(--chip);
+      border: 1px solid var(--chipb);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .scale-seg button {
+      border: 0;
+      background: transparent;
+      color: var(--dim);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scale-seg button.on {
+      background: var(--acc);
+      color: var(--acc-tx);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       border: 1px solid var(--chipb);
       background: var(--chip);
       color: var(--tx);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font: 600 12px/1 'Inter', system-ui, sans-serif;
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      min-height: 32px;
-      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+      font-size: 15px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
     }
 
-    .pill-btn:active {
-      transform: scale(0.94);
+    .icon-btn:hover {
+      border-color: var(--acc);
     }
 
-    .pill-btn:hover {
-      border-color: color-mix(in srgb, var(--acc) 50%, var(--chipb));
+    .icon-btn:active {
+      transform: scale(0.95);
     }
 
+    /* Search Bar */
     .search-wrap {
-      margin-top: 10px;
+      max-width: 980px;
+      margin: 0 auto;
       display: none;
+      padding-top: 9px;
     }
 
     .search-wrap.open {
@@ -203,25 +226,25 @@
       gap: 6px;
     }
 
-    .search-wrap input {
+    .search-input {
       flex: 1;
       border: 1px solid var(--chipb);
       background: var(--chip);
       color: var(--tx);
-      border-radius: 12px;
-      padding: 9px 13px;
-      font: inherit;
+      border-radius: 11px;
+      padding: 8px 12px;
       font-size: 13px;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .search-wrap input:focus {
+    .search-input:focus {
       border-color: var(--acc);
-      box-shadow: 0 0 0 3px var(--acc-soft);
     }
 
+    /* Filter Chips */
     .chips {
+      max-width: 980px;
+      margin: 0 auto;
       display: flex;
       gap: 7px;
       overflow-x: auto;
@@ -237,166 +260,146 @@
       flex: none;
       border: 1px solid var(--chipb);
       background: var(--chip);
-      color: var(--dim);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font: 500 12.5px/1 'Inter', system-ui, sans-serif;
+      color: var(--tx);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
     }
 
     .chips button.on {
-      background: var(--acc);
       border-color: var(--acc);
-      color: var(--acc-tx);
+      background: var(--acc-soft);
+      color: var(--acc);
       font-weight: 600;
-      box-shadow: 0 4px 12px var(--acc-soft);
     }
 
-    /* =====================================================================
-       3. WOODEN BOOKCASE & VIBRANT SOLID-COLORED SPINES
-       ===================================================================== */
+    /* Main Wooden Bookcase */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 10px 8px;
+    }
+
     .cab {
-      margin: 10px 10px 16px;
-      padding: 6px 8px 14px;
-      border-radius: 12px;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 198, 105, 0.14) 0%, transparent 65%),
-        var(--cab-bg);
+      border-radius: 14px;
+      padding: 8px 10px 18px;
+      background: linear-gradient(180deg, var(--cab-back-1), var(--cab-back-2));
+      border: 5px solid var(--cab-border);
       box-shadow:
-        inset 0 0 0 5px var(--cab-border),
-        inset 0 0 28px rgba(0, 0, 0, 0.55),
-        0 10px 28px rgba(0, 0, 0, 0.45);
+        inset 0 0 28px rgba(0, 0, 0, 0.72),
+        0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
-    .row {
+    .shelf-row {
       position: relative;
       display: flex;
       align-items: flex-end;
-      gap: 3px;
-      padding: 26px 8px 0;
-      min-height: 162px;
-      margin-bottom: 14px;
-      background: radial-gradient(ellipse at 50% 0%, rgba(255, 195, 95, 0.22) 0%, rgba(255, 180, 70, 0.06) 48%, transparent 78%);
+      gap: calc(3px * var(--scale));
+      padding: calc(28px * var(--scale)) 6px 0;
+      min-height: calc(174px * var(--scale));
+      margin-bottom: calc(18px * var(--scale));
+      justify-content: flex-start;
     }
 
-    /* Bright warm amber LED strip casting rich golden glow onto spine tops */
-    .row::before {
+    /* Warm LED strip light under each plank */
+    .shelf-row::before {
       content: "";
       position: absolute;
-      left: 6px;
-      right: 6px;
+      left: 0;
+      right: 0;
       top: 0;
-      height: 36px;
-      border-top: 2.5px solid rgba(255, 224, 140, 0.92);
-      border-radius: 2px;
-      background: linear-gradient(180deg, rgba(255, 208, 110, 0.58) 0%, rgba(255, 186, 78, 0.20) 42%, transparent 100%);
-      box-shadow: 0 2px 14px rgba(255, 190, 82, 0.52);
+      height: calc(54px * var(--scale));
+      background:
+        linear-gradient(180deg, var(--led) 0%, var(--led) 2px, var(--led-glow) 6px, rgba(255, 190, 95, 0.16) 24px, transparent 100%);
       pointer-events: none;
-      z-index: 1;
+      opacity: 0.92;
     }
 
     /* Chamfered wooden shelf plank */
-    .row::after {
+    .shelf-row::after {
       content: "";
       position: absolute;
-      left: -4px;
-      right: -4px;
-      bottom: -11px;
-      height: 11px;
-      border-top: 1px solid rgba(255, 226, 178, 0.28);
-      background: var(--plank);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.72);
+      left: -6px;
+      right: -6px;
+      bottom: -14px;
+      height: 14px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--plank-top) 0%, var(--plank-mid) 42%, var(--plank-bot) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 240, 210, 0.35),
+        0 8px 16px rgba(0, 0, 0, 0.65);
     }
 
+    .shelf-row:last-child {
+      margin-bottom: 6px;
+    }
+
+    /* Vibrant Single-Color Spines */
     .sp {
       position: relative;
       flex: none;
-      width: var(--w, 100%);
-      height: var(--h, 100%);
+      width: calc(var(--w, 34px) * var(--scale));
+      height: calc(var(--h, 134px) * var(--scale));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 0 0 5px;
-      border-radius: 3px 3px 2px 2px;
-      cursor: pointer;
-      z-index: 2;
-      /* Glossy laminated 3D spine with bright left bevel & deep right contact shadow */
+      padding: 0 0 calc(5px * var(--scale));
+      border-radius: 3px 3px 1px 1px;
       background:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 18%, transparent 38%, rgba(0, 0, 0, 0.22) 78%, rgba(0, 0, 0, 0.56) 100%),
-        linear-gradient(180deg, rgba(255, 240, 200, 0.14) 0%, transparent 28%, rgba(0, 0, 0, 0.18) 100%),
-        linear-gradient(180deg, var(--c1), var(--c2));
+        linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 12%, transparent 32%, rgba(0, 0, 0, 0.16) 80%, rgba(0, 0, 0, 0.45) 100%),
+        linear-gradient(180deg, var(--c1) 0%, var(--c2) 100%);
       box-shadow:
-        inset 1px 0 0 rgba(255, 255, 255, 0.38),
-        inset -1px 0 0 rgba(0, 0, 0, 0.52),
-        inset 0 1px 0 rgba(255, 240, 200, 0.35),
-        2px 0 5px rgba(0, 0, 0, 0.55);
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        2px 0 5px rgba(0, 0, 0, 0.42);
       overflow: hidden;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-      user-select: none;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+
+    .sp:hover {
+      transform: translateY(-6px);
+      z-index: 4;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 8px 18px rgba(0, 0, 0, 0.55);
     }
 
     .sp.pull {
-      transform: translateY(-10px);
+      transform: translateY(-14px) scale(1.03);
+      z-index: 6;
     }
 
-    /* Currently playing: crisp warm spotlight glow */
-    .sp.playing {
-      box-shadow:
-        inset 1px 0 0 rgba(255, 255, 255, 0.5),
-        inset 0 0 0 1px rgba(251, 191, 36, 0.85),
-        0 0 16px rgba(245, 170, 50, 0.52);
-      filter: brightness(1.08) saturate(1.08);
-    }
-
-    /* Backlog: crisp diagonal shrink-wrap plastic sheen */
-    .sp.sealed::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.28) 48%, rgba(255, 255, 255, 0.08) 54%, transparent 70%);
-      pointer-events: none;
-    }
-
-    /* Done: stay bright & readable with subtle laminated wear sheen (no heavy dimming) */
-    .sp.done {
-      filter: brightness(0.98) saturate(1.02);
-    }
-
-    .sp.done::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        repeating-linear-gradient(125deg, transparent 0 9px, rgba(255, 255, 255, 0.05) 9px 10px),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 40%);
-      pointer-events: none;
-    }
-
-    .sp i {
-      font: 700 11px/21px 'Inter', sans-serif;
-      font-style: normal;
+    /* Platform logo header badge on spine */
+    .sp .p-badge {
+      font: 700 calc(11px * var(--scale)) / 1 'Inter', sans-serif;
       width: 100%;
-      height: 21px;
+      padding: calc(5px * var(--scale)) 0;
       text-align: center;
       color: #fff;
-      flex-shrink: 0;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      letter-spacing: 0.02em;
+      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+    }
+
+    .sp .p-badge.epic {
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.75);
     }
 
     .sp b {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
-      font: 700 14.5px 'Barlow Condensed', 'Arial Narrow', sans-serif;
-      letter-spacing: 0.07em;
+      font: 700 calc(14px * var(--scale)) / 1 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78);
+      color: #fffdf8;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
       margin: auto 0;
       white-space: nowrap;
-      max-height: 75%;
+      max-height: 70%;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -408,120 +411,146 @@
       gap: 2px;
     }
 
-    .done-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #fbbf24;
-      box-shadow: 0 0 6px rgba(251, 191, 36, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.35);
-    }
-
     .sp u {
       text-decoration: none;
-      font-size: 9px;
+      font-size: calc(8.5px * var(--scale));
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
       letter-spacing: 0.03em;
     }
 
-    .empty-state {
+    /* Status dots on spine */
+    .dot-playing {
+      width: calc(6px * var(--scale));
+      height: calc(6px * var(--scale));
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    .dot-done {
+      width: calc(7px * var(--scale));
+      height: calc(7px * var(--scale));
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.9);
+      position: relative;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.38); opacity: 0.65; }
+    }
+
+    /* Cellophane sheen for Backlog / Sealed */
+    .sp.sealed::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.28) 44%, rgba(255, 255, 255, 0.04) 54%, rgba(255, 255, 255, 0.16) 66%, transparent 78%);
+      pointer-events: none;
+    }
+
+    /* Subtle wear sheen for Done (stays bright and readable!) */
+    .sp.done::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(118deg, transparent 0 9px, rgba(255, 255, 255, 0.055) 9px 10px);
+      pointer-events: none;
+    }
+
+    .empty-msg {
+      padding: 46px 20px;
       text-align: center;
-      padding: 40px 20px;
       color: var(--dim);
       font-size: 14px;
     }
 
-    .foot {
-      margin: 0 18px 20px;
+    .foot-note {
+      max-width: 980px;
+      margin: 10px auto 0;
+      padding: 0 14px;
       color: var(--dim);
-      font-size: 12px;
-      line-height: 1.5;
+      font-size: 11.5px;
       text-align: center;
     }
 
-    /* =====================================================================
-       4. FLOATING BOTTOM GLASS NAVIGATION DOCK (iOS Tab Bar Style)
-       ===================================================================== */
+    /* Floating Bottom Glass Navigation Dock */
     .dock {
       position: fixed;
       left: 50%;
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
-      z-index: 15;
+      z-index: 28;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      background: var(--dock-bg);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 22px;
+      background: var(--panel);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--chipb);
-      box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      max-width: calc(100vw - 24px);
     }
 
-    .dock-btn {
+    .dock button {
       border: 0;
       background: transparent;
-      color: var(--tx);
-      border-radius: 999px;
-      padding: 8px 14px;
+      color: var(--dim);
+      border-radius: 15px;
+      padding: 7px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 2px;
-      font: 500 10px/1 'Inter', system-ui, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
       cursor: pointer;
-      min-width: 56px;
-      transition: transform 0.14s ease, color 0.15s ease, background 0.15s ease;
+      min-width: 58px;
+      transition: all 0.15s ease;
     }
 
-    .dock-btn span.ico {
-      font-size: 18px;
+    .dock button span.ico {
+      font-size: 16px;
       line-height: 1;
     }
 
-    .dock-btn.active {
-      color: var(--acc);
+    .dock button.on,
+    .dock button:hover {
+      color: var(--tx);
     }
 
-    .dock-btn:active {
-      transform: scale(0.92);
-    }
-
-    .dock-add {
-      background: linear-gradient(145deg, var(--acc), color-mix(in srgb, var(--acc) 78%, #000));
+    .dock button.add-btn {
+      background: var(--acc);
       color: var(--acc-tx);
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      padding: 0;
-      border-radius: 50%;
-      font-size: 26px;
-      font-weight: 500;
-      box-shadow: 0 6px 18px var(--acc-soft);
+      padding: 9px 15px;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--acc) 45%, transparent);
     }
 
-    /* =====================================================================
-       5. FULLSCREEN 6-SIDED 3D BOX VIEWER OVERLAY
-       ===================================================================== */
+    .dock button.add-btn:hover {
+      filter: brightness(1.06);
+      color: var(--acc-tx);
+    }
+
+    /* 3D Box Viewer Overlay */
     .ov {
       position: fixed;
       inset: 0;
-      z-index: 25;
+      z-index: 40;
       display: flex;
       flex-direction: column;
-      background: rgba(6, 6, 9, 0.86);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(7, 7, 10, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--stx);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.24s ease;
-      color: var(--stx);
       padding-top: env(safe-area-inset-top, 0px);
     }
 
@@ -530,21 +559,22 @@
       pointer-events: auto;
     }
 
-    .top {
+    .ov-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
+      justify-content: space-between;
+      padding: 12px 14px;
       gap: 8px;
     }
 
-    .top button {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.09);
+    .ov-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
       color: var(--stx);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font: 500 13px/1 'Inter', system-ui, sans-serif;
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -552,13 +582,13 @@
       flex: 1;
       display: grid;
       place-items: center;
-      perspective: 980px;
+      perspective: 1000px;
       touch-action: none;
       transition: transform 0.3s ease, opacity 0.3s ease;
-      --W: 184px;
-      --H: 262px;
-      --D: 28px;
-      overflow: hidden;
+      --W: 190px;
+      --H: 274px;
+      --D: 30px;
+      min-height: 290px;
     }
 
     .ov:not(.on) .stage,
@@ -581,29 +611,186 @@
       overflow: hidden;
     }
 
-    .front,
-    .back {
+    .front, .back {
       inset: 0;
       border-radius: 4px;
     }
 
     .front {
       transform: translateZ(calc(var(--D) / 2));
-      background: linear-gradient(160deg, var(--c1), var(--c2));
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      background: linear-gradient(155deg, var(--c1), var(--c2));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
     }
 
-    .back {
-      transform: rotateY(180deg) translateZ(calc(var(--D) / 2));
-      background: #ded6c9;
-      color: #231d16;
-      padding: 15px;
+    .front img.cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .front .fallback-copy {
+      position: absolute;
+      inset: 0;
+      padding: 36px 14px 16px;
       display: flex;
       flex-direction: column;
+      justify-content: flex-end;
+      background:
+        radial-gradient(circle at 75% 28%, rgba(255, 255, 255, 0.25), transparent 48%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.65));
     }
 
-    .left,
-    .right {
+    .front .fallback-copy h2 {
+      margin: 0 0 4px;
+      font: 700 26px/0.98 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .front .fallback-copy p {
+      margin: 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .front .tab {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font: 700 11px/1 'Inter', sans-serif;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .front .glare {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.55), transparent 54%);
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .wrap {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.24) 58%, rgba(255, 255, 255, 0.08));
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.36);
+      pointer-events: none;
+    }
+
+    .wrap em {
+      position: absolute;
+      left: 10px;
+      top: 36px;
+      background: #f5d142;
+      color: #211904;
+      font: 700 9.5px/1 'Inter', sans-serif;
+      font-style: normal;
+      padding: 5px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+      transform: rotate(-6deg);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .sealed .wrap {
+      display: block;
+    }
+
+    .worn .front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: repeating-linear-gradient(116deg, transparent 0 8px, rgba(255, 255, 255, 0.06) 8px 9px);
+      pointer-events: none;
+    }
+
+    /* Back face with screenshot, synopsis & live note */
+    .back {
+      transform: rotateY(180deg) translateZ(calc(var(--D) / 2));
+      background: linear-gradient(180deg, #e5ddd0, #d4cab9);
+      color: #221c15;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .back h3 {
+      margin: 0;
+      font: 700 19px/1 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+      color: #17120d;
+    }
+
+    .back .meta-line {
+      margin: 2px 0 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #574a3b;
+    }
+
+    .back .back-shot {
+      width: 100%;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      background: #231d16;
+    }
+
+    .back .syn {
+      font-size: 10.5px;
+      line-height: 1.3;
+      color: #2c241b;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .back .nt {
+      padding-top: 5px;
+      border-top: 1px solid rgba(0, 0, 0, 0.18);
+      font-size: 10px;
+      font-style: italic;
+      color: #3a2f24;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .back .back-hint {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 5px 6px;
+      border-radius: 6px;
+      background: rgba(24, 19, 14, 0.88);
+      color: #f8e5be;
+    }
+
+    .left, .right {
       width: var(--D);
       height: 100%;
       left: calc(50% - var(--D) / 2);
@@ -613,17 +800,25 @@
       transform: rotateY(-90deg) translateZ(calc(var(--W) / 2));
     }
 
-    .right {
-      transform: rotateY(90deg) translateZ(calc(var(--W) / 2));
-      background: var(--c2);
+    .left .sp {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      box-shadow: none;
     }
 
-    .top3,
-    .bot3 {
+    .right {
+      transform: rotateY(90deg) translateZ(calc(var(--W) / 2));
+      background: linear-gradient(180deg, var(--c1), var(--c2));
+      filter: brightness(0.76);
+    }
+
+    .top3, .bot3 {
       width: 100%;
       height: var(--D);
       top: calc(50% - var(--D) / 2);
       background: var(--c2);
+      filter: brightness(0.72);
     }
 
     .top3 {
@@ -634,201 +829,55 @@
       transform: rotateX(-90deg) translateZ(calc(var(--H) / 2));
     }
 
-    .front .cover-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    .front .art {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 70% 38%, rgba(255, 255, 255, 0.2), transparent 46%),
-        radial-gradient(circle at 20% 80%, rgba(0, 0, 0, 0.48), transparent 60%);
-      z-index: 0;
-    }
-
-    .front .tab {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 27px;
-      display: flex;
-      align-items: center;
-      padding: 0 11px;
-      font: 700 11px 'Inter', sans-serif;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #fff;
-      z-index: 3;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-    }
-
-    .front .fallback-copy {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .front h2 {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 34px;
-      margin: 0;
-      font: 700 27px/1 'Barlow Condensed', 'Arial Narrow', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
-      color: #fff;
-    }
-
-    .front p {
-      position: absolute;
-      left: 12px;
-      bottom: 14px;
-      margin: 0;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .front .glare {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.56), transparent 54%);
-      mix-blend-mode: soft-light;
-      pointer-events: none;
-    }
-
-    .wrap {
-      display: none;
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      background: linear-gradient(115deg, rgba(255, 255, 255, 0.14), transparent 40%, rgba(255, 255, 255, 0.22) 60%, rgba(255, 255, 255, 0.08));
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3);
-      pointer-events: none;
-    }
-
-    .wrap em {
-      position: absolute;
-      left: 10px;
-      top: 36px;
-      background: #e7c84a;
-      color: #241c06;
-      font: 700 10px/1 'Inter', sans-serif;
-      font-style: normal;
-      padding: 5px 7px;
-      border-radius: 3px;
-      letter-spacing: 0.05em;
-      transform: rotate(-6deg);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    }
-
-    .box.sealed .wrap {
-      display: block;
-    }
-
-    .box.worn .front::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      background:
-        repeating-linear-gradient(115deg, transparent 0 7px, rgba(255, 255, 255, 0.06) 7px 8px),
-        radial-gradient(circle, transparent 54%, rgba(0, 0, 0, 0.42));
-      pointer-events: none;
-    }
-
-    .back h3 {
-      margin: 0 0 6px;
-      font: 700 22px/1 'Barlow Condensed', 'Arial Narrow', sans-serif;
-      text-transform: uppercase;
-    }
-
-    .back p {
-      margin: 0 0 5px;
-      font-size: 12px;
-    }
-
-    .back .nt {
-      margin: 10px 0 0;
-      padding-top: 8px;
-      border-top: 1px solid rgba(0, 0, 0, 0.2);
-      font-size: 12px;
-      font-style: italic;
-      display: -webkit-box;
-      -webkit-line-clamp: 6;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      white-space: pre-wrap;
-    }
-
-    /* Refined Frosted Bottom Sheet */
+    /* Frosted Bottom Sheet inside Viewer */
     .sheet {
-      max-width: 560px;
+      background: var(--sheet);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px 20px 0 0;
+      padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      gap: 10px;
+      max-width: 640px;
       width: 100%;
       margin: 0 auto;
-      background: var(--sheet);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-radius: 24px 24px 0 0;
-      padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
-      display: grid;
-      gap: 11px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
     }
 
     .seg {
       display: flex;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 7px;
     }
 
     .seg button {
       flex: 1;
-      border: 0;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--stx);
       border-radius: 10px;
-      padding: 9px 6px;
-      font: 500 13px/1 'Inter', system-ui, sans-serif;
+      padding: 9px 4px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.18s, color 0.18s;
     }
 
     .seg button.on {
-      background: var(--acc);
-      color: var(--acc-tx);
-      font-weight: 600;
+      border-color: #f5a623;
+      background: rgba(245, 166, 35, 0.18);
+      color: #f5a623;
     }
 
     .sheet textarea {
       width: 100%;
-      height: 56px;
+      height: 54px;
       resize: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.06);
       color: var(--stx);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font: inherit;
+      border-radius: 10px;
+      padding: 9px 11px;
       font-size: 13px;
       outline: none;
-    }
-
-    .sheet textarea:focus {
-      border-color: var(--acc);
     }
 
     .sheet-actions {
@@ -836,41 +885,53 @@
       gap: 8px;
     }
 
-    .sheet .flip {
-      flex: 1;
+    .btn-gold {
+      flex: 1.2;
       border: 0;
-      background: var(--acc);
-      color: var(--acc-tx);
-      font: 700 14px/1 'Inter', system-ui, sans-serif;
-      border-radius: 12px;
-      padding: 13px;
+      background: #f5a623;
+      color: #1f1402;
+      font-weight: 700;
+      border-radius: 11px;
+      padding: 11px 10px;
+      font-size: 13px;
       cursor: pointer;
     }
 
-    .sheet .del-btn {
+    .btn-sec {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--stx);
+      font-weight: 600;
+      border-radius: 11px;
+      padding: 11px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-del {
       border: 1px solid rgba(239, 68, 68, 0.45);
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
-      border-radius: 12px;
-      padding: 0 16px;
-      font: 600 14px/1 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 13px;
       cursor: pointer;
     }
 
-    /* =====================================================================
-       6. MODALS (Add Game, Menu/Backup/Theme/Lang, Confirm)
-       ===================================================================== */
+    /* Modals (Add Game, Booklet/Info, Menu, Confirm) */
     .modal-ov {
       position: fixed;
       inset: 0;
-      z-index: 35;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      padding: 14px;
     }
 
     .modal-ov.on {
@@ -879,158 +940,263 @@
 
     .modal {
       width: 100%;
-      max-width: 420px;
-      max-height: 90vh;
+      max-width: 440px;
+      max-height: 88vh;
       overflow-y: auto;
-      background: var(--panel);
+      background: var(--panel-solid);
       color: var(--tx);
       border: 1px solid var(--chipb);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       display: grid;
-      gap: 13px;
+      gap: 12px;
     }
 
     .modal-hdr {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .modal-hdr h2 {
       margin: 0;
       font: 700 22px/1 'Barlow Condensed', sans-serif;
       letter-spacing: 0.04em;
-      text-transform: uppercase;
     }
 
     .field {
       display: grid;
-      gap: 5px;
+      gap: 4px;
     }
 
     .field label {
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--dim);
-      font-weight: 500;
     }
 
     .field input,
-    .field select {
+    .field select,
+    .field textarea {
+      width: 100%;
       border: 1px solid var(--chipb);
       background: var(--chip);
       color: var(--tx);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font: inherit;
+      border-radius: 10px;
+      padding: 9px 11px;
       font-size: 13px;
       outline: none;
     }
 
     .field input:focus,
-    .field select:focus {
+    .field select:focus,
+    .field textarea:focus {
       border-color: var(--acc);
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      gap: 9px;
     }
 
     .cover-preview-row {
       display: flex;
       gap: 10px;
       align-items: center;
+      background: var(--chip);
+      border: 1px solid var(--chipb);
+      border-radius: 12px;
+      padding: 8px;
     }
 
-    .cover-thumb {
-      width: 54px;
-      height: 78px;
+    .cover-preview-thumb {
+      width: 48px;
+      height: 68px;
       border-radius: 6px;
-      border: 1px solid var(--chipb);
-      background: var(--chip);
       object-fit: cover;
+      background: rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
     }
 
-    .color-row {
+    /* Autocomplete Dropdown */
+    .ac-wrap {
+      position: relative;
+    }
+
+    .ac-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 70;
+      max-height: 220px;
+      overflow-y: auto;
+      background: var(--panel-solid);
+      border: 1px solid var(--chipb);
+      border-radius: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+
+    .ac-list.open {
+      display: block;
+    }
+
+    .ac-item {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--chipb);
+      background: transparent;
+      color: var(--tx);
+      padding: 8px 10px;
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .color-row input[type="color"] {
-      padding: 2px;
-      height: 36px;
-      width: 52px;
+      gap: 9px;
+      text-align: left;
       cursor: pointer;
     }
 
-    .modal-btn {
-      border: 1px solid var(--chipb);
-      background: var(--chip);
-      color: var(--tx);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font: 600 13px/1 'Inter', sans-serif;
-      cursor: pointer;
-      width: 100%;
-      transition: transform 0.12s, border-color 0.15s;
+    .ac-item:last-child {
+      border-bottom: 0;
     }
 
-    .modal-btn:active {
-      transform: scale(0.97);
-    }
-
-    .modal-btn.on {
-      border-color: var(--acc);
-      color: var(--acc);
+    .ac-item:hover {
       background: var(--acc-soft);
     }
 
-    .modal-btn.primary {
+    .ac-item img {
+      width: 30px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: var(--chip);
+      flex-shrink: 0;
+    }
+
+    .ac-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ac-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ac-sub {
+      font-size: 10.5px;
+      color: var(--dim);
+    }
+
+    .ac-src {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--acc);
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent);
+    }
+
+    /* Color Swatches */
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .swatch.on {
+      border-color: var(--tx);
+      transform: scale(1.1);
+    }
+
+    /* Booklet Gallery */
+    .booklet-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .booklet-shots img {
+      width: 100%;
+      height: 98px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+    }
+
+    .booklet-shots img.full {
+      grid-column: 1 / -1;
+      height: 150px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
       background: var(--acc);
       color: var(--acc-tx);
-      border-color: transparent;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-size: 13.5px;
     }
 
-    .modal-btn.danger {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+    .btn-outline {
+      width: 100%;
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+      color: var(--tx);
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 13px;
     }
 
-    .divider {
-      height: 1px;
-      background: var(--chipb);
-      margin: 2px 0;
+    .btn-danger-outline {
+      width: 100%;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 13px;
     }
 
     .toast {
       position: fixed;
-      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      top: calc(74px + env(safe-area-inset-top, 0px));
       left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #1d1e24;
-      color: #f3ece2;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 9px 18px;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 90;
+      background: var(--panel-solid);
+      color: var(--tx);
+      border: 1px solid var(--acc);
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 45;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .toast.on {
@@ -1040,190 +1206,233 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Minimalist Glassmorphic Sticky Header -->
-    <header>
-      <div class="hdr-top">
-        <div class="brand">
-          <h1>
-            <span data-i18n="appTitle">МОЯ ПОЛКА</span>
-            <span class="count-badge" id="cnt">0</span>
-          </h1>
-        </div>
-        <div class="hdr-actions">
-          <button class="pill-btn" id="themeBtn" title="Theme">🌙</button>
-          <button class="pill-btn" id="langBtn" title="Language">RU</button>
-        </div>
+
+  <!-- Glassmorphic Sticky Header -->
+  <header class="hdr">
+    <div class="hdr-top">
+      <div class="brand">
+        <h1 data-i18n="appTitle">МОЯ ПОЛКА</h1>
+        <span class="count-badge" id="cnt">0</span>
       </div>
-
-      <div class="search-wrap" id="searchWrap">
-        <input type="search" id="searchInput" data-i18n-placeholder="searchPh" placeholder="Поиск по названию или жанру…" />
-        <button class="pill-btn" id="searchClearBtn">✕</button>
+      <div class="hdr-actions">
+        <div class="scale-seg" id="hdrScaleSeg" title="Shelf scale">
+          <button type="button" data-sc="0.82">S</button>
+          <button type="button" data-sc="1" class="on">M</button>
+          <button type="button" data-sc="1.22">L</button>
+        </div>
+        <button type="button" class="icon-btn" id="hdrSearchBtn" aria-label="Search">🔍</button>
+        <button type="button" class="icon-btn" id="hdrMenuBtn" aria-label="Menu">⚙️</button>
       </div>
+    </div>
 
-      <div class="chips" id="chips"></div>
-    </header>
+    <div class="search-wrap" id="searchWrap">
+      <input class="search-input" id="searchInput" type="search" placeholder="Поиск по названию или жанру…" />
+      <button type="button" class="icon-btn" id="clearSearchBtn">✕</button>
+    </div>
 
-    <!-- Main Wooden Bookcase -->
-    <main id="shelves"></main>
-    <p class="foot" id="footHint"></p>
-  </div>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <!-- Main Wooden Bookcase -->
+  <main id="shelves"></main>
+  <p class="foot-note" id="footNote" data-i18n="footHint">
+    Тап по корешку достаёт 3D-коробку. Тяните, чтобы крутить; двойной тап — переворот.
+  </p>
 
   <!-- Floating Bottom Glass Navigation Dock -->
-  <nav class="dock" aria-label="Primary actions">
-    <button class="dock-btn active" id="dockShelfBtn">
+  <nav class="dock" aria-label="Navigation">
+    <button type="button" class="on" id="dockShelfBtn">
       <span class="ico">📚</span>
       <span data-i18n="navShelf">Полка</span>
     </button>
-    <button class="dock-btn" id="searchToggleBtn">
+    <button type="button" id="dockSearchBtn">
       <span class="ico">🔍</span>
       <span data-i18n="navSearch">Поиск</span>
     </button>
-    <button class="dock-btn dock-add" id="addBtn" aria-label="Add game">+</button>
-    <button class="dock-btn" id="randomBtn">
+    <button type="button" class="add-btn" id="dockAddBtn">
+      <span class="ico">＋</span>
+      <span data-i18n="navAdd">Добавить</span>
+    </button>
+    <button type="button" id="dockRandomBtn">
       <span class="ico">🎲</span>
       <span data-i18n="navRandom">Случайно</span>
     </button>
-    <button class="dock-btn" id="backupBtn">
-      <span class="ico">⚙️</span>
+    <button type="button" id="dockMenuBtn">
+      <span class="ico">☰</span>
       <span data-i18n="navMenu">Меню</span>
     </button>
   </nav>
 
   <!-- 6-Sided 3D Box Viewer Overlay -->
-  <div class="ov" id="ov">
-    <div class="top">
-      <button id="x"></button>
-      <button id="tl"></button>
+  <div class="ov" id="ov" role="dialog" aria-modal="true">
+    <div class="ov-top">
+      <button type="button" class="ov-btn" id="closeBoxBtn" data-i18n="closeBox">✕ На полку</button>
+      <button type="button" class="ov-btn" id="gyroBtn" data-i18n="tiltOn">Наклон: вкл</button>
     </div>
     <div class="stage" id="stage">
       <div class="box" id="box"></div>
     </div>
     <div class="sheet">
       <div class="seg" id="seg">
-        <button data-s="backlog"></button>
-        <button data-s="playing"></button>
-        <button data-s="done"></button>
+        <button type="button" data-s="backlog" data-i18n="backlog">Очередь</button>
+        <button type="button" data-s="playing" data-i18n="playing">Играю</button>
+        <button type="button" data-s="done" data-i18n="done">Пройдено</button>
       </div>
-      <textarea id="note"></textarea>
+      <textarea id="noteInput" placeholder="Заметка на обороте коробки…"></textarea>
       <div class="sheet-actions">
-        <button class="flip" id="flip"></button>
-        <button class="del-btn" id="delGameBtn">🗑</button>
+        <button type="button" class="btn-sec" id="bookletBtn" data-i18n="btnBooklet">📖 Буклет</button>
+        <button type="button" class="btn-gold" id="flipBtn" data-i18n="flip">Перевернуть</button>
+        <button type="button" class="btn-del" id="deleteBoxBtn" data-i18n="btnDelete">🗑</button>
       </div>
     </div>
   </div>
 
-  <!-- Add Game Modal -->
-  <div class="modal-ov" id="addModal">
-    <form class="modal" id="addForm">
+  <!-- Booklet / Reference Info Modal -->
+  <div class="modal-ov" id="bookletModal">
+    <div class="modal">
       <div class="modal-hdr">
-        <h2 data-i18n="addTitle">Добавить игру</h2>
-        <button type="button" class="pill-btn" id="closeAddModal">✕</button>
+        <h2 id="bkTitle">GAME</h2>
+        <button type="button" class="icon-btn" id="closeBookletBtn">✕</button>
       </div>
-      <div class="field">
-        <label data-i18n="lblTitle">Название</label>
-        <input type="text" id="fTitle" required placeholder="Например: Mass Effect" />
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label data-i18n="lblYear">Год</label>
-          <input type="number" id="fYear" min="1980" max="2035" value="2024" required />
-        </div>
-        <div class="field">
-          <label data-i18n="lblGenre">Жанр</label>
-          <input type="text" id="fGenre" placeholder="RPG" />
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label data-i18n="lblPlatform">Платформа</label>
-          <select id="fPlatform">
-            <option value="s">Steam</option>
-            <option value="x">Xbox</option>
-            <option value="g">GOG</option>
-            <option value="e">Epic</option>
-          </select>
-        </div>
-        <div class="field">
-          <label data-i18n="lblStatus">Статус</label>
-          <select id="fStatus">
-            <option value="backlog">Очередь</option>
-            <option value="playing">Играю</option>
-            <option value="done">Пройдено</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label data-i18n="lblCoverUrl">URL обложки (необязательно)</label>
-        <div class="cover-preview-row">
-          <img id="fCoverPreview" class="cover-thumb" alt="" style="display:none;" />
-          <input type="url" id="fCoverUrl" style="flex:1;" placeholder="https://.../library_600x900.jpg" />
-        </div>
-      </div>
-      <div class="field">
-        <label data-i18n="lblSpineColor">Цвет корешка</label>
-        <div class="color-row">
-          <input type="color" id="fColor" value="#3b4d63" />
-          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--tx);font-size:13px;">
-            <input type="checkbox" id="fColorAuto" checked />
-            <span data-i18n="autoColor">Авто по названию</span>
-          </label>
-        </div>
-      </div>
-      <button type="submit" class="modal-btn primary" data-i18n="btnSaveGame">Поставить на полку</button>
-    </form>
+      <div id="bkMeta" style="font-size:12px;color:var(--dim);font-weight:600;"></div>
+      <div class="booklet-shots" id="bkShots"></div>
+      <p id="bkDesc" style="margin:0;font-size:13px;line-height:1.48;"></p>
+      <div id="bkNoteBox" style="background:var(--chip);border:1px solid var(--chipb);border-radius:10px;padding:9px 11px;font-size:12px;font-style:italic;color:var(--dim);"></div>
+      <a id="bkStoreLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align:center;text-decoration:none;display:block;" data-i18n="openStore">Открыть в магазине ↗</a>
+    </div>
   </div>
 
-  <!-- Menu / Theme / Language / Backup Modal -->
-  <div class="modal-ov" id="backupModal">
+  <!-- Smart Add Game Modal -->
+  <div class="modal-ov" id="addModal">
+    <div class="modal">
+      <div class="modal-hdr">
+        <h2 data-i18n="addTitle">Добавить игру</h2>
+        <button type="button" class="icon-btn" id="closeAddBtn">✕</button>
+      </div>
+      <form id="addForm" style="display:grid;gap:10px;">
+        <div class="field ac-wrap">
+          <label for="fTitle" data-i18n="lblTitle">Название (автопоиск Steam)</label>
+          <input type="text" id="fTitle" autocomplete="off" required placeholder="Начните вводить: Witcher, Elden, Portal…" />
+          <div class="ac-list" id="acList"></div>
+        </div>
+
+        <div class="cover-preview-row">
+          <img id="fPreviewImg" class="cover-preview-thumb" alt="Cover preview" src="" style="visibility:hidden;" />
+          <div style="min-width:0;flex:1;">
+            <div id="fPreviewStatus" style="font-size:12px;font-weight:600;color:var(--tx);" data-i18n="acHint">Выберите игру из списка для автозаполнения</div>
+            <div id="fPreviewSub" style="font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fPlatform" data-i18n="lblPlatform">Платформа</label>
+            <select id="fPlatform">
+              <option value="s">Steam</option>
+              <option value="x">Xbox</option>
+              <option value="g">GOG</option>
+              <option value="e">Epic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fStatus" data-i18n="lblStatus">Статус</label>
+            <select id="fStatus">
+              <option value="backlog" data-i18n="backlog">Очередь</option>
+              <option value="playing" data-i18n="playing">Играю</option>
+              <option value="done" data-i18n="done">Пройдено</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fYear" data-i18n="lblYear">Год</label>
+            <input type="number" id="fYear" min="1970" max="2035" value="2024" required />
+          </div>
+          <div class="field">
+            <label for="fGenre" data-i18n="lblGenre">Жанр</label>
+            <input type="text" id="fGenre" value="RPG" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fCover" data-i18n="lblCoverUrl">URL обложки</label>
+          <input type="url" id="fCover" placeholder="https://..." />
+        </div>
+
+        <div class="field">
+          <label for="fDesc" data-i18n="lblDesc">Краткое описание</label>
+          <textarea id="fDesc" rows="2" placeholder="Описание для оборота коробки…"></textarea>
+        </div>
+
+        <div class="field">
+          <label data-i18n="lblSpineColor">Цвет корешка</label>
+          <div class="swatches" id="colorSwatches"></div>
+        </div>
+
+        <button type="submit" class="btn-primary" data-i18n="btnSaveGame">Поставить на полку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Menu / Settings & Backup Modal -->
+  <div class="modal-ov" id="menuModal">
     <div class="modal">
       <div class="modal-hdr">
         <h2 data-i18n="menuTitle">Настройки и копия</h2>
-        <button type="button" class="pill-btn" id="closeBackupModal">✕</button>
+        <button type="button" class="icon-btn" id="closeMenuBtn">✕</button>
       </div>
 
       <div class="field">
         <label data-i18n="lblTheme">Тема оформления</label>
-        <div class="grid-3" id="themePicker">
-          <button type="button" class="modal-btn" data-theme-set="dark">🌙 <span data-i18n="thDark">Тёмная</span></button>
-          <button type="button" class="modal-btn" data-theme-set="light">☀️ <span data-i18n="thLight">Светлая</span></button>
-          <button type="button" class="modal-btn" data-theme-set="emerald">🌿 <span data-i18n="thEmerald">Изумруд</span></button>
+        <div class="grid-2" style="grid-template-columns:1fr 1fr 1fr;">
+          <button type="button" class="btn-outline theme-opt" data-theme-set="dark" data-i18n="thDark">Тёмная</button>
+          <button type="button" class="btn-outline theme-opt" data-theme-set="light" data-i18n="thLight">Светлая</button>
+          <button type="button" class="btn-outline theme-opt" data-theme-set="emerald" data-i18n="thEmerald">Изумруд</button>
         </div>
       </div>
 
       <div class="field">
         <label data-i18n="lblLang">Язык</label>
-        <div class="grid-3" id="langPicker">
-          <button type="button" class="modal-btn" data-lang-set="ru">RU</button>
-          <button type="button" class="modal-btn" data-lang-set="be">BE</button>
-          <button type="button" class="modal-btn" data-lang-set="en">EN</button>
+        <div class="grid-2" style="grid-template-columns:1fr 1fr 1fr;">
+          <button type="button" class="btn-outline lang-opt" data-lang-set="ru">RU</button>
+          <button type="button" class="btn-outline lang-opt" data-lang-set="be">BE</button>
+          <button type="button" class="btn-outline lang-opt" data-lang-set="en">EN</button>
         </div>
       </div>
 
-      <div class="divider"></div>
+      <div class="field">
+        <label data-i18n="lblScale">Масштаб полки</label>
+        <div class="grid-2" style="grid-template-columns:1fr 1fr 1fr;">
+          <button type="button" class="btn-outline scale-opt" data-sc="0.82">S</button>
+          <button type="button" class="btn-outline scale-opt" data-sc="1">M</button>
+          <button type="button" class="btn-outline scale-opt" data-sc="1.22">L</button>
+        </div>
+      </div>
 
-      <p style="margin:0;font-size:12.5px;color:var(--dim);" data-i18n="backupDesc">
-        Сохраните коллекцию в JSON-файл или восстановите из ранее сохранённой копии.
-      </p>
-      <button class="modal-btn primary" id="exportJsonBtn" data-i18n="btnExport">Скачать JSON</button>
-      <label class="modal-btn" style="text-align:center;display:block;">
-        <span data-i18n="btnImport">Загрузить JSON</span>
-        <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
-      </label>
-      <button class="modal-btn danger" id="resetDemoBtn" data-i18n="btnResetDemo">Сбросить к демо-коллекции</button>
+      <hr style="border:0;border-top:1px solid var(--chipb);width:100%;margin:2px 0;" />
+
+      <div style="display:grid;gap:8px;">
+        <button type="button" class="btn-primary" id="exportBtn" data-i18n="btnExport">⬇ Экспорт JSON</button>
+        <label class="btn-outline" style="text-align:center;display:block;cursor:pointer;">
+          <span data-i18n="btnImport">⬆ Импорт JSON</span>
+          <input type="file" id="importInput" accept="application/json,.json" hidden />
+        </label>
+        <button type="button" class="btn-danger-outline" id="resetDemoBtn" data-i18n="btnResetDemo">Сбросить к демо-коллекции</button>
+      </div>
     </div>
   </div>
 
-  <!-- In-app Confirmation Modal -->
+  <!-- Custom Confirm Modal (no native confirm()) -->
   <div class="modal-ov" id="confirmModal">
-    <div class="modal" style="max-width:320px;">
+    <div class="modal" style="max-width:340px;">
       <div class="modal-hdr">
-        <h2 id="confirmTitle">Подтверждение</h2>
+        <h2 data-i18n="confirmTitle">Подтверждение</h2>
       </div>
-      <p id="confirmText" style="margin:0;font-size:14px;color:var(--dim);"></p>
+      <p id="confirmText" style="margin:0;font-size:13.5px;color:var(--dim);"></p>
       <div class="grid-2">
-        <button class="modal-btn" id="confirmCancelBtn" data-i18n="btnCancel">Отмена</button>
-        <button class="modal-btn danger" id="confirmOkBtn" data-i18n="btnConfirm">Подтвердить</button>
+        <button type="button" class="btn-outline" id="confirmCancelBtn" data-i18n="btnCancel">Отмена</button>
+        <button type="button" class="btn-danger-outline" id="confirmOkBtn" data-i18n="btnConfirm">Подтвердить</button>
       </div>
     </div>
   </div>
@@ -1231,14 +1440,25 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // 1. I18N DICTIONARY (RU / BE / EN)
-    // =========================================================================
+    const STORAGE_KEY = 'shelf_pro_v2';
+    const PLATFORMS = {
+      s: { name: 'Steam', code: 'S', bg: '#2b4a63', storeUrl: (id, q) => id ? `https://store.steampowered.com/app/${id}` : `https://store.steampowered.com/search/?term=${encodeURIComponent(q)}` },
+      x: { name: 'Xbox', code: 'X', bg: '#107c10', storeUrl: (_, q) => `https://www.xbox.com/games/store/search?q=${encodeURIComponent(q)}` },
+      g: { name: 'GOG', code: 'G', bg: '#6a3fa0', storeUrl: (_, q) => `https://www.gog.com/games?query=${encodeURIComponent(q)}` },
+      e: { name: 'Epic', code: 'E', bg: '#2c2c34', storeUrl: (_, q) => `https://store.epicgames.com/browse?q=${encodeURIComponent(q)}` }
+    };
+
+    const SWATCH_HUES = [18, 38, 52, 145, 188, 212, 232, 272, 330, 355];
+
+    const steamCover = (id) => id ? `https://cdn.akamai.steamstatic.com/steam/apps/${id}/library_600x900.jpg` : '';
+    const steamHeader = (id) => id ? `https://cdn.akamai.steamstatic.com/steam/apps/${id}/header.jpg` : '';
+
     const I18N = {
       ru: {
         appTitle: 'МОЯ ПОЛКА',
         navShelf: 'Полка',
         navSearch: 'Поиск',
+        navAdd: 'Добавить',
         navRandom: 'Случайно',
         navMenu: 'Меню',
         searchPh: 'Поиск по названию или жанру…',
@@ -1246,56 +1466,59 @@
         backlog: 'Очередь',
         playing: 'Играю',
         done: 'Пройдено',
-        closeBox: '✕ Убрать на полку',
+        closeBox: '✕ На полку',
         tiltOn: 'Наклон: вкл',
         tiltOff: 'Наклон: выкл',
         notePh: 'Заметка на обороте коробки…',
-        flip: 'Перевернуть коробку',
+        flip: 'Перевернуть',
+        btnBooklet: '📖 Буклет',
+        btnDelete: '🗑',
         sealed: 'НЕ РАСПЕЧАТАНО',
-        statusLine: {
-          backlog: 'Статус: в очереди',
-          playing: 'Статус: играю',
-          done: 'Статус: пройдено ✓'
-        },
-        footHint: 'Тап по корешку вытаскивает 3D-коробку. Тяните, чтобы вращать; двойной тап — перевернуть.',
-        emptyState: 'По выбранному фильтру ничего не найдено.',
+        tapBackHint: 'Тап по обороту — буклет и скриншоты',
+        openStore: 'Открыть в магазине ↗',
+        footHint: 'Тап по корешку достаёт 3D-коробку. Тяните, чтобы крутить; двойной тап — переворот.',
+        empty: 'По выбранному фильтру ничего не найдено.',
         addTitle: 'Добавить игру',
-        lblTitle: 'Название',
-        lblYear: 'Год',
-        lblGenre: 'Жанр',
+        lblTitle: 'Название (автопоиск Steam)',
         lblPlatform: 'Платформа',
         lblStatus: 'Статус',
-        lblCoverUrl: 'URL обложки (необязательно)',
+        lblYear: 'Год',
+        lblGenre: 'Жанр',
+        lblCoverUrl: 'URL обложки',
+        lblDesc: 'Краткое описание',
         lblSpineColor: 'Цвет корешка',
-        autoColor: 'Авто по названию',
         btnSaveGame: 'Поставить на полку',
+        acHint: 'Выберите игру из списка для автозаполнения',
+        acSearching: 'Поиск в каталоге и Steam…',
+        acLoaded: 'Данные заполнены автоматически',
         menuTitle: 'Настройки и копия',
         lblTheme: 'Тема оформления',
         thDark: 'Тёмная',
         thLight: 'Светлая',
         thEmerald: 'Изумруд',
         lblLang: 'Язык',
-        backupDesc: 'Сохраните коллекцию в JSON-файл или восстановите из ранее сохранённой копии.',
-        btnExport: 'Скачать JSON',
-        btnImport: 'Загрузить JSON',
+        lblScale: 'Масштаб полки',
+        btnExport: '⬇ Экспорт JSON',
+        btnImport: '⬆ Импорт JSON',
         btnResetDemo: 'Сбросить к демо-коллекции',
-        btnCancel: 'Отмена',
-        btnConfirm: 'Удалить',
         confirmTitle: 'Подтверждение',
-        confirmDelete: 'Убрать игру с полки?',
-        confirmReset: 'Сбросить все изменения и вернуть демо-коллекцию из 36 игр?',
-        toastAdded: 'Игра добавлена на полку',
-        toastDeleted: 'Игра удалена с полки',
-        toastExported: 'Резервная копия скачана',
-        toastImported: 'Коллекция восстановлена',
-        toastImportErr: 'Ошибка чтения JSON-файла',
+        confirmDelete: 'Убрать эту игру с полки?',
+        confirmReset: 'Сбросить все изменения и вернуть демо-коллекцию?',
+        btnCancel: 'Отмена',
+        btnConfirm: 'Подтвердить',
+        toastAdded: 'Игра поставлена на полку',
+        toastDeleted: 'Игра удалена',
+        toastExported: 'JSON-копия скачана',
+        toastImported: 'Коллекция загружена',
+        toastImportErr: 'Ошибка чтения JSON',
         toastReset: 'Демо-коллекция восстановлена',
-        themeNames: { dark: 'Тёмная', light: 'Светлая', emerald: 'Изумруд' }
+        noNote: 'Личной заметки пока нет.'
       },
       be: {
         appTitle: 'МАЯ ПАЛІЦА',
         navShelf: 'Паліца',
         navSearch: 'Пошук',
+        navAdd: 'Дадаць',
         navRandom: 'Выпадкова',
         navMenu: 'Меню',
         searchPh: 'Пошук па назве або жанры…',
@@ -1303,56 +1526,59 @@
         backlog: 'Чарга',
         playing: 'Гуляю',
         done: 'Пройдзена',
-        closeBox: '✕ Вярнуць на паліцу',
+        closeBox: '✕ На паліцу',
         tiltOn: 'Нахіл: укл',
         tiltOff: 'Нахіл: выкл',
         notePh: 'Нататка на адвароце скрынкі…',
-        flip: 'Перавярнуць скрынку',
+        flip: 'Перавярнуць',
+        btnBooklet: '📖 Буклет',
+        btnDelete: '🗑',
         sealed: 'НЕ РАСПАКАВАНА',
-        statusLine: {
-          backlog: 'Статус: у чарзе',
-          playing: 'Статус: гуляю',
-          done: 'Статус: пройдзена ✓'
-        },
-        footHint: 'Тап па карэньчыку дастае 3D-скрынку. Цягніце, каб круціць; двайны тап — перавярнуць.',
-        emptyState: 'Па абраным фільтры нічога не знойдзена.',
+        tapBackHint: 'Тап па адвароце — буклет і скрыншоты',
+        openStore: 'Адкрыць у краме ↗',
+        footHint: 'Тап па карэньчыку дастае 3D-скрынку. Цягніце, каб круціць; падвойны тап — пераварот.',
+        empty: 'Па абраным фільтры нічога не знойдзена.',
         addTitle: 'Дадаць гульню',
-        lblTitle: 'Назва',
-        lblYear: 'Год',
-        lblGenre: 'Жанр',
+        lblTitle: 'Назва (аўтапошук Steam)',
         lblPlatform: 'Платформа',
         lblStatus: 'Статус',
-        lblCoverUrl: 'URL вокладкі (неабавязкова)',
+        lblYear: 'Год',
+        lblGenre: 'Жанр',
+        lblCoverUrl: 'URL вокладкі',
+        lblDesc: 'Кароткае апісанне',
         lblSpineColor: 'Колер карэньчыка',
-        autoColor: 'Аўта па назве',
         btnSaveGame: 'Паставіць на паліцу',
+        acHint: 'Абярыце гульню са спіса для аўтазапаўнення',
+        acSearching: 'Пошук у каталогу і Steam…',
+        acLoaded: 'Звесткі запоўнены аўтаматычна',
         menuTitle: 'Налады і копія',
         lblTheme: 'Тэма афармлення',
         thDark: 'Цёмная',
         thLight: 'Светлая',
         thEmerald: 'Смарагд',
         lblLang: 'Мова',
-        backupDesc: 'Захавайце калекцыю ў JSON-файл або адновіце з раней захаванай копіі.',
-        btnExport: 'Спампаваць JSON',
-        btnImport: 'Загрузіць JSON',
+        lblScale: 'Маштаб паліцы',
+        btnExport: '⬇ Экспарт JSON',
+        btnImport: '⬆ Імпарт JSON',
         btnResetDemo: 'Скінуць да дэма-калекцыі',
-        btnCancel: 'Адмена',
-        btnConfirm: 'Выдаліць',
         confirmTitle: 'Пацверджанне',
-        confirmDelete: 'Прыбраць гульню з паліцы?',
-        confirmReset: 'Скінуць усе змены і вярнуць дэма-калекцыю з 36 гульняў?',
-        toastAdded: 'Гульня дададзена на паліцу',
-        toastDeleted: 'Гульня выдалена з паліцы',
-        toastExported: 'Рэзервовая копія спампавана',
-        toastImported: 'Калекцыя адноўлена',
-        toastImportErr: 'Памылка чытання JSON-файла',
+        confirmDelete: 'Прыбраць гэтую гульню з паліцы?',
+        confirmReset: 'Скінуць усе змены і вярнуць дэма-калекцыю?',
+        btnCancel: 'Адмена',
+        btnConfirm: 'Пацвердзіць',
+        toastAdded: 'Гульня пастаўлена на паліцу',
+        toastDeleted: 'Гульня выдалена',
+        toastExported: 'JSON-копія спампавана',
+        toastImported: 'Калекцыя загружана',
+        toastImportErr: 'Памылка чытання JSON',
         toastReset: 'Дэма-калекцыя адноўлена',
-        themeNames: { dark: 'Цёмная', light: 'Светлая', emerald: 'Смарагд' }
+        noNote: 'Асабістай нататкі пакуль няма.'
       },
       en: {
         appTitle: 'MY SHELF',
         navShelf: 'Shelf',
         navSearch: 'Search',
+        navAdd: 'Add',
         navRandom: 'Random',
         navMenu: 'Menu',
         searchPh: 'Search by title or genre…',
@@ -1360,274 +1586,186 @@
         backlog: 'Backlog',
         playing: 'Playing',
         done: 'Done',
-        closeBox: '✕ Put back on shelf',
+        closeBox: '✕ Put Back',
         tiltOn: 'Tilt: on',
         tiltOff: 'Tilt: off',
         notePh: 'Note on the back cover…',
-        flip: 'Flip the box',
-        sealed: 'SEALED COPY',
-        statusLine: {
-          backlog: 'Status: backlog',
-          playing: 'Status: playing',
-          done: 'Status: completed ✓'
-        },
+        flip: 'Flip Box',
+        btnBooklet: '📖 Booklet',
+        btnDelete: '🗑',
+        sealed: 'UNSEALED COPY',
+        tapBackHint: 'Tap back face for booklet & screenshots',
+        openStore: 'Open in Store ↗',
         footHint: 'Tap a spine to pull out the 3D box. Drag to spin; double-tap to flip.',
-        emptyState: 'No games match the current filter.',
-        addTitle: 'Add a game',
-        lblTitle: 'Title',
-        lblYear: 'Year',
-        lblGenre: 'Genre',
+        empty: 'No games match the current filter.',
+        addTitle: 'Add a Game',
+        lblTitle: 'Title (Steam autocomplete)',
         lblPlatform: 'Platform',
         lblStatus: 'Status',
-        lblCoverUrl: 'Cover Image URL (optional)',
-        lblSpineColor: 'Spine color',
-        autoColor: 'Auto from title',
-        btnSaveGame: 'Place on shelf',
+        lblYear: 'Year',
+        lblGenre: 'Genre',
+        lblCoverUrl: 'Cover Image URL',
+        lblDesc: 'Short Description',
+        lblSpineColor: 'Spine Color',
+        btnSaveGame: 'Place on Shelf',
+        acHint: 'Pick a game from the list to auto-fill',
+        acSearching: 'Searching catalog & Steam…',
+        acLoaded: 'Game details auto-filled',
         menuTitle: 'Settings & Backup',
         lblTheme: 'Theme',
         thDark: 'Dark',
         thLight: 'Light',
         thEmerald: 'Emerald',
         lblLang: 'Language',
-        backupDesc: 'Download your entire collection as JSON or restore from a previous backup.',
-        btnExport: 'Download JSON',
-        btnImport: 'Import JSON',
-        btnResetDemo: 'Reset to demo collection',
-        btnCancel: 'Cancel',
-        btnConfirm: 'Confirm',
+        lblScale: 'Shelf Scale',
+        btnExport: '⬇ Export JSON',
+        btnImport: '⬆ Import JSON',
+        btnResetDemo: 'Reset to Demo',
         confirmTitle: 'Confirmation',
         confirmDelete: 'Remove this game from the shelf?',
-        confirmReset: 'Reset all changes and restore the 36-game demo collection?',
-        toastAdded: 'Game added to shelf',
+        confirmReset: 'Reset all changes and restore the demo collection?',
+        btnCancel: 'Cancel',
+        btnConfirm: 'Confirm',
+        toastAdded: 'Game placed on shelf',
         toastDeleted: 'Game removed',
-        toastExported: 'Backup downloaded',
+        toastExported: 'JSON backup downloaded',
         toastImported: 'Collection restored',
-        toastImportErr: 'Failed to read JSON file',
+        toastImportErr: 'Failed to parse JSON',
         toastReset: 'Demo collection restored',
-        themeNames: { dark: 'Dark', light: 'Light', emerald: 'Emerald' }
+        noNote: 'No personal note yet.'
       }
     };
 
-    // =========================================================================
-    // 2. PLATFORMS & 36 PRELOADED GAMES WITH STEAM POSTER URLS
-    // =========================================================================
-    const STORAGE_KEY = 'shelf.pro.v1';
-    const P = {
-      s: ['Steam', '#1b6aa5', 'S'],
-      x: ['Xbox', '#14a314', 'X'],
-      g: ['GOG', '#8638c7', 'G'],
-      e: ['Epic', '#2f3542', 'E']
-    };
+    const DEMO_GAMES = [
+      { id: 'g1', t: "Baldur's Gate III", y: 2023, p: 's', g: 'RPG', s: 'done', appId: 1086940, desc: 'Пошаговая ролевая игра по правилам D&D 5e с глубокой вариативностью и яркими спутниками.' },
+      { id: 'g2', t: 'Elden Ring', y: 2022, p: 'x', g: 'Action RPG', s: 'done', appId: 1245620, desc: 'Масштабный экшен-RPG в открытом Междуземье от FromSoftware и Джорджа Мартина.' },
+      { id: 'g3', t: 'Cyberpunk 2077', y: 2020, p: 'g', g: 'RPG', s: 'playing', appId: 1091500, desc: 'Футуристическая ролевая игра от первого лица в неоновом мегаполисе Найт-Сити.' },
+      { id: 'g4', t: 'The Witcher 3', y: 2015, p: 'g', g: 'RPG', s: 'done', appId: 292030, desc: 'Сюжетная RPG о ведьмаке Геральте из Ривии в огромном живом мире.' },
+      { id: 'g5', t: 'Hades II', y: 2024, p: 's', g: 'Roguelike', s: 'playing', appId: 1145350, desc: 'Динамичный рогалик в духе древнегреческих мифов с принцессой Мелиноей.' },
+      { id: 'g6', t: 'Alan Wake 2', y: 2023, p: 'e', g: 'Horror', s: 'done', appId: 108710, cover: 'https://upload.wikimedia.org/wikipedia/en/e/ed/Alan_Wake_2_box_art.jpg', desc: 'Психологический триллер о писателе Алане Уэйке и агенте ФБР Саге Андерсон.' },
+      { id: 'g7', t: 'Metro Exodus', y: 2019, p: 'e', g: 'FPS', s: 'done', appId: 412020, desc: 'Путешествие на поезде «Аврора» через постапокалиптическую пустошь.' },
+      { id: 'g8', t: 'Disco Elysium', y: 2019, p: 'g', g: 'RPG', s: 'done', appId: 632470, desc: 'Детективная изометрическая RPG с внутренними голосами-навыками.' },
+      { id: 'g9', t: 'Half-Life 2', y: 2004, p: 's', g: 'FPS', s: 'done', appId: 220, desc: 'Культовый научно-фантастический шутер Valve с грави-пушкой.' },
+      { id: 'g10', t: 'Deus Ex', y: 2000, p: 'g', g: 'Immersive Sim', s: 'backlog', appId: 6910, desc: 'Классика киберпанка и иммерсив-симов о глобальном заговоре.' },
+      { id: 'g11', t: 'Prey', y: 2017, p: 'x', g: 'Immersive Sim', s: 'backlog', appId: 480490, desc: 'Космический триллер на орбитальной станции «Талос-I», захваченной тифонами.' },
+      { id: 'g12', t: 'Dishonored 2', y: 2016, p: 's', g: 'Stealth', s: 'done', appId: 403640, desc: 'Стелс-экшен с мистическими способностями и гениальным левел-дизайном.' },
+      { id: 'g13', t: 'Hollow Knight', y: 2017, p: 's', g: 'Metroidvania', s: 'done', appId: 367520, desc: 'Рисованная метроидвания в подземном королевстве насекомых Халлоунест.' },
+      { id: 'g14', t: 'Celeste', y: 2018, p: 'e', g: 'Platformer', s: 'backlog', appId: 504230, desc: 'Точный и трогательный платформер о восхождении на гору Селеста.' },
+      { id: 'g15', t: 'Portal 2', y: 2011, p: 's', g: 'Puzzle', s: 'done', appId: 620, desc: 'Остроумная головоломка от первого лица с портальной пушкой.' },
+      { id: 'g16', t: 'Doom Eternal', y: 2020, p: 's', g: 'FPS', s: 'done', appId: 782330, desc: 'Сверхскоростной шутер про Палача Рока и битву с армиями Ада.' },
+      { id: 'g17', t: 'Control', y: 2019, p: 'e', g: 'Action', s: 'done', appId: 870780, desc: 'Сверхъестественный экшен в бруталистском Старейшем Доме.' },
+      { id: 'g18', t: 'Hades', y: 2020, p: 's', g: 'Roguelike', s: 'done', appId: 1145360, desc: 'Захватывающий побег Загрея из подземного царства Аида.' },
+      { id: 'g19', t: 'Outer Wilds', y: 2019, p: 'x', g: 'Adventure', s: 'backlog', appId: 753640, desc: 'Космическая загадка в солнечной системе, застрявшей в 22-минутной петле.' },
+      { id: 'g20', t: 'Return of the Obra Dinn', y: 2018, p: 'g', g: 'Detective', s: 'backlog', appId: 653530, desc: 'Монохромная детективная головоломка на борту корабля-призрака.' },
+      { id: 'g21', t: 'Death Stranding', y: 2019, p: 's', g: 'Action', s: 'playing', appId: 1850570, desc: 'Путешествие Сэма Бриджеса по расколотому миру ради связи между людьми.' },
+      { id: 'g22', t: 'Resident Evil 4', y: 2023, p: 's', g: 'Horror', s: 'done', appId: 2050650, desc: 'Современный ремейк культового survival horror с Леоном Кеннеди.' },
+      { id: 'g23', t: 'Starfield', y: 2023, p: 'x', g: 'RPG', s: 'backlog', appId: 1716740, desc: 'Космическая ролевая игра Bethesda с сотнями планет и кастомизацией кораблей.' },
+      { id: 'g24', t: 'Forza Horizon 5', y: 2021, p: 'x', g: 'Racing', s: 'playing', appId: 1551360, desc: 'Аркадные гонки в открытом мире солнечной Мексики.' },
+      { id: 'g25', t: 'Pentiment', y: 2022, p: 'x', g: 'Narrative', s: 'backlog', appId: 1205520, desc: 'Исторический детектив в стиле средневековой книжной миниатюры.' },
+      { id: 'g26', t: 'Hitman 3', y: 2021, p: 'e', g: 'Stealth', s: 'done', appId: 1659040, desc: 'Агент 47 завершает трилогию World of Assassination в экзотических локациях.' },
+      { id: 'g27', t: 'Alien: Isolation', y: 2014, p: 's', g: 'Horror', s: 'backlog', appId: 214490, desc: 'Напряжённый survival horror на станции «Севастополь» против Чужого.' },
+      { id: 'g28', t: 'Helldivers 2', y: 2024, p: 's', g: 'Shooter', s: 'playing', appId: 553850, desc: 'Кооперативный шутер от третьего лица за свободу Супер-Земли.' }
+    ].map((g) => ({
+      ...g,
+      cover: g.cover || steamCover(g.appId),
+      shots: g.appId ? [steamHeader(g.appId)] : [],
+      n: '',
+      hue: null
+    }));
 
-    const steamPoster = (appId) =>
-      appId ? `https://cdn.akamai.steamstatic.com/steam/apps/${appId}/library_600x900.jpg` : '';
+    const $ = (id) => document.getElementById(id);
 
-    const DEMO_RAW = [
-      ['Baldur’s Gate III', '2023', 's', 'RPG', 1086940],
-      ['Elden Ring', '2022', 'x', 'Action RPG', 1245620],
-      ['Hades II', '2024', 's', 'Roguelike', 1145350],
-      ['Metro Exodus', '2019', 'e', 'Shooter', 412020],
-      ['Disco Elysium', '2019', 'g', 'RPG', 632470],
-      ['Alan Wake 2', '2023', 'e', 'Horror', null],
-      ['Half-Life 2', '2004', 's', 'Shooter', 220],
-      ['Deus Ex', '2000', 'g', 'Immersive sim', 6910],
-      ['Prey', '2017', 'x', 'Immersive sim', 480490],
-      ['The Witcher 3', '2015', 'g', 'RPG', 292030],
-      ['Dishonored 2', '2016', 's', 'Stealth', 403640],
-      ['Cyberpunk 2077', '2020', 'g', 'RPG', 1091500],
-      ['Hollow Knight', '2017', 's', 'Metroidvania', 367520],
-      ['Celeste', '2018', 'e', 'Platformer', 504230],
-      ['Portal 2', '2011', 's', 'Puzzle', 620],
-      ['Doom Eternal', '2020', 's', 'Shooter', 782330],
-      ['Control', '2019', 'e', 'Action', 870780],
-      ['Hades', '2020', 's', 'Roguelike', 1145360],
-      ['Stardew Valley', '2016', 's', 'Sim', 413150],
-      ['Outer Wilds', '2019', 'x', 'Adventure', 753640],
-      ['Return of the Obra Dinn', '2018', 'g', 'Detective', 653530],
-      ['Death Stranding', '2019', 's', 'Action', 1850570],
-      ['Resident Evil 4', '2023', 's', 'Horror', 2050650],
-      ['Starfield', '2023', 'x', 'RPG', 1716740],
-      ['Forza Horizon 5', '2021', 'x', 'Racing', 1551360],
-      ['Halo Infinite', '2021', 'x', 'Shooter', 1240440],
-      ['Gears 5', '2019', 'x', 'Shooter', 1097840],
-      ['Pentiment', '2022', 'x', 'Narrative', 1205520],
-      ['Dying Light 2', '2022', 's', 'Action', 534380],
-      ['Hitman 3', '2021', 'e', 'Stealth', 1659040],
-      ['Alien: Isolation', '2014', 's', 'Horror', 214490],
-      ['Dead Space', '2023', 's', 'Horror', 1693980],
-      ['Helldivers 2', '2024', 's', 'Shooter', 553850],
-      ['Factorio', '2020', 's', 'Strategy', 427520],
-      ['Satisfactory', '2024', 'e', 'Sim', 526870],
-      ['Blair Witch', '2019', 'e', 'Horror', 1092660]
-    ];
-
-    const hs = (s) => {
-      let h = 7;
-      for (const c of s) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0;
+    const hashStr = (str) => {
+      let h = 17;
+      for (const ch of String(str || '')) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
       return Math.abs(h);
     };
 
-    const buildDemoGames = () =>
-      DEMO_RAW.map(([t, y, p, g, appId], i) => {
-        const defaultStatus = ['backlog', 'backlog', 'backlog', 'playing', 'done', 'done', 'done', 'done', 'done', 'done'][hs(t) % 10];
-        return {
-          id: 'g_' + i,
-          t,
-          y,
-          p,
-          g,
-          cover: steamPoster(appId),
-          s: defaultStatus,
-          n: '',
-          color: ''
-        };
-      });
-
-    // =========================================================================
-    // 3. STATE MANAGEMENT & PERSISTENCE
-    // =========================================================================
     let state = {
-      games: buildDemoGames(),
+      games: [],
       theme: 'dark',
-      lang: 'ru'
+      lang: 'ru',
+      scale: 1
     };
 
-    const loadState = () => {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.games)) {
-          state.games = parsed.games;
-          state.theme = ['dark', 'light', 'emerald'].includes(parsed.theme) ? parsed.theme : 'dark';
-          state.lang = ['ru', 'be', 'en'].includes(parsed.lang) ? parsed.lang : 'ru';
-        }
-      } catch (e) {
-        console.warn('Could not read localStorage:', e);
-      }
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let selectedGame = null;
+    let selectedHue = 38;
+    let pendingConfirm = null;
+    let acPickedMeta = { appId: null, shots: [], storeUrl: '' };
+
+    const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
+
+    const spineVars = (g) => {
+      const h = g.hue !== null && g.hue !== undefined ? g.hue : hashStr(g.t) % 360;
+      return `--c1:hsl(${h} 66% 42%);--c2:hsl(${(h + 24) % 360} 70% 21%)`;
+    };
+
+    const showToast = (msg) => {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('on');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('on'), 1900);
     };
 
     const saveState = () => {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('Could not write localStorage:', e);
-      }
+      } catch (e) {}
     };
 
-    const $ = (id) => document.getElementById(id);
-    const t = (key) => I18N[state.lang][key];
-
-    const col = (g) => {
-      if (g.color) {
-        return `--c1:color-mix(in srgb, ${g.color} 92%, #fff);--c2:color-mix(in srgb, ${g.color} 68%, #000)`;
-      }
-      const h = hs(g.t) % 360;
-      const sat1 = 58 + (hs(g.t + 's') % 15); // 58–72% vibrant saturation
-      const lit1 = 34 + (hs(g.t + 'l') % 12); // 34–45% bright top gradient
-      const sat2 = Math.min(76, sat1 + 4);
-      const lit2 = 18 + (hs(g.t + 'b') % 9);  // 18–26% rich bottom gradient
-      return `--c1:hsl(${h} ${sat1}% ${lit1}%);--c2:hsl(${(h + 24) % 360} ${sat2}% ${lit2}%)`;
+    const loadState = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.games) && parsed.games.length) {
+            state = {
+              games: parsed.games,
+              theme: parsed.theme || 'dark',
+              lang: parsed.lang || 'ru',
+              scale: parsed.scale || 1
+            };
+            return;
+          }
+        }
+      } catch (e) {}
+      state.games = JSON.parse(JSON.stringify(DEMO_GAMES));
+      saveState();
     };
 
-    let flt = 'all';
-    let searchQuery = '';
-    let cur = null;
-
-    // 3D physics state
-    let R = { y: 90, x: -6 }, target = null, vel = 0, drag = false, lx = 0, ly = 0, moved = 0, t0 = 0, lastTap = 0;
-    let ty = 0, tx = 0, gyro = true, raf = 0;
-
-    // =========================================================================
-    // 4. UI HELPERS: TOAST & IN-APP CONFIRM MODAL
-    // =========================================================================
-    let toastTimer = null;
-    const showToast = (msg) => {
-      const el = $('toast');
-      el.textContent = msg;
-      el.classList.add('on');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
-    };
-
-    let confirmCallback = null;
-    const openConfirm = (text, onOk) => {
-      $('confirmTitle').textContent = t('confirmTitle');
-      $('confirmText').textContent = text;
-      confirmCallback = onOk;
-      $('confirmModal').classList.add('on');
-    };
-
-    $('confirmCancelBtn').onclick = () => {
-      $('confirmModal').classList.remove('on');
-      confirmCallback = null;
-    };
-    $('confirmOkBtn').onclick = () => {
-      $('confirmModal').classList.remove('on');
-      if (confirmCallback) confirmCallback();
-      confirmCallback = null;
-    };
-
-    // =========================================================================
-    // 5. I18N & THEME APPLICATION
-    // =========================================================================
-    const syncPickers = () => {
-      document.querySelectorAll('[data-theme-set]').forEach((b) => {
-        b.classList.toggle('on', b.dataset.themeSet === state.theme);
-      });
-      document.querySelectorAll('[data-lang-set]').forEach((b) => {
-        b.classList.toggle('on', b.dataset.langSet === state.lang);
-      });
-    };
-
-    const applyTheme = () => {
+    const applyThemeAndLang = () => {
       document.documentElement.setAttribute('data-theme', state.theme);
-      const icons = { dark: '🌙', light: '☀️', emerald: '🌿' };
-      $('themeBtn').textContent = icons[state.theme] || '🌙';
-      syncPickers();
-    };
-
-    const applyI18n = () => {
       document.documentElement.lang = state.lang;
-      $('langBtn').textContent = state.lang.toUpperCase();
+      document.documentElement.style.setProperty('--scale', state.scale);
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+        el.textContent = t(el.dataset.i18n);
       });
-      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        if (I18N[state.lang][key]) el.placeholder = I18N[state.lang][key];
+      $('searchInput').placeholder = t('searchPh');
+      $('noteInput').placeholder = t('notePh');
+      $('gyroBtn').textContent = gyroOn ? t('tiltOn') : t('tiltOff');
+
+      document.querySelectorAll('#hdrScaleSeg button, .scale-opt').forEach((b) => {
+        b.classList.toggle('on', Number(b.dataset.sc) === Number(state.scale));
       });
-
-      $('footHint').textContent = t('footHint');
-      $('x').textContent = t('closeBox');
-      $('tl').textContent = gyro ? t('tiltOn') : t('tiltOff');
-      $('note').placeholder = t('notePh');
-      $('flip').textContent = t('flip');
-
-      const segBtns = $('seg').querySelectorAll('button');
-      segBtns[0].textContent = t('backlog');
-      segBtns[1].textContent = t('playing');
-      segBtns[2].textContent = t('done');
-
-      const fSel = $('fStatus').options;
-      if (fSel.length >= 3) {
-        fSel[0].textContent = t('backlog');
-        fSel[1].textContent = t('playing');
-        fSel[2].textContent = t('done');
-      }
+      document.querySelectorAll('.theme-opt').forEach((b) => {
+        b.style.borderColor = b.dataset.themeSet === state.theme ? 'var(--acc)' : 'var(--chipb)';
+        b.style.color = b.dataset.themeSet === state.theme ? 'var(--acc)' : 'var(--tx)';
+      });
+      document.querySelectorAll('.lang-opt').forEach((b) => {
+        b.style.borderColor = b.dataset.langSet === state.lang ? 'var(--acc)' : 'var(--chipb)';
+        b.style.color = b.dataset.langSet === state.lang ? 'var(--acc)' : 'var(--tx)';
+      });
 
       renderChips();
-      syncPickers();
-      if (cur && $('ov').classList.contains('on')) syncBoxUI();
+      drawShelves();
     };
 
-    // =========================================================================
-    // 6. RENDERING SHELVES & CHIPS
-    // =========================================================================
     const renderChips = () => {
-      const FL = [
+      const filters = [
         ['all', t('all')],
         ['s', 'Steam'],
         ['x', 'Xbox'],
@@ -1637,143 +1775,154 @@
         ['playing', t('playing')],
         ['done', t('done')]
       ];
-      $('chips').innerHTML = FL.map(
-        ([k, lbl]) => `<button data-f="${k}" class="${flt === k ? 'on' : ''}">${lbl}</button>`
-      ).join('');
+      $('chips').innerHTML = filters
+        .map(([k, label]) => `<button type="button" data-f="${k}" class="${activeFilter === k ? 'on' : ''}">${label}</button>`)
+        .join('');
+    };
+
+    const spineHtml = (g, forBoxSide = false) => {
+      const p = PLATFORMS[g.p] || PLATFORMS.s;
+      const h = hashStr(g.t);
+      const sizeStyle = forBoxSide ? '' : `--w:${29 + (h % 11)}px;--h:${126 + (h % 16)}px;`;
+      const dot =
+        g.s === 'playing'
+          ? '<span class="dot-playing"></span>'
+          : g.s === 'done'
+          ? '<span class="dot-done"></span>'
+          : '';
+      return `
+        <div class="sp ${g.s === 'backlog' ? 'sealed' : ''} ${g.s === 'done' ? 'done' : ''}" data-id="${g.id}" style="${sizeStyle}${spineVars(g)}">
+          <div class="p-badge ${g.p === 'e' ? 'epic' : ''}" style="background:${p.bg}">${p.code}</div>
+          <b>${g.t}</b>
+          <div class="sp-foot">${dot}<u>${g.y}</u></div>
+        </div>
+      `;
     };
 
     const getFiltered = () => {
       const q = searchQuery.trim().toLowerCase();
       return state.games.filter((g) => {
-        const matchFlt =
-          flt === 'all' ||
-          g.p === flt ||
-          (flt === 'backlog' && g.s === 'backlog') ||
-          (flt === 'playing' && g.s === 'playing') ||
-          (flt === 'done' && g.s === 'done');
-        if (!matchFlt) return false;
-        if (!q) return true;
-        return (
-          (g.t || '').toLowerCase().includes(q) ||
-          (g.g || '').toLowerCase().includes(q) ||
-          String(g.y || '').includes(q)
-        );
+        if (activeFilter !== 'all') {
+          if (['s', 'x', 'g', 'e'].includes(activeFilter) && g.p !== activeFilter) return false;
+          if (['backlog', 'playing', 'done'].includes(activeFilter) && g.s !== activeFilter) return false;
+        }
+        if (q && !g.t.toLowerCase().includes(q) && !(g.g || '').toLowerCase().includes(q) && !String(g.y).includes(q)) {
+          return false;
+        }
+        return true;
       });
     };
 
-    const spineHtml = (g, full = false) => {
-      const h = hs(g.t);
-      const sty = full ? col(g) : `--w:${26 + (h % 12)}px;--h:${118 + (h % 16)}px;${col(g)}`;
-      const cls = ['sp'];
-      if (g.s === 'backlog') cls.push('sealed');
-      if (g.s === 'playing') cls.push('playing');
-      if (g.s === 'done') cls.push('done');
-      const plat = P[g.p] || P.s;
-      const epicBorder = g.p === 'e' ? 'border-bottom:1.5px solid rgba(255,255,255,0.65);' : '';
-      const dot = g.s === 'done' ? '<span class="done-dot" title="Done"></span>' : '';
-      return `<div class="${cls.join(' ')}" data-id="${g.id}" style="${sty}"><i style="background:${plat[1]};${epicBorder}">${plat[2]}</i><b>${g.t}</b><div class="sp-foot">${dot}<u>${g.y}</u></div></div>`;
-    };
+    const drawShelves = () => {
+      const list = getFiltered();
+      $('cnt').textContent = list.length;
 
-    const draw = () => {
-      renderChips();
-      const L = getFiltered();
-      $('cnt').textContent = L.length;
-
-      if (L.length === 0) {
-        $('shelves').innerHTML = `<div class="cab"><div class="empty-state">${t('emptyState')}</div></div>`;
+      if (!list.length) {
+        $('shelves').innerHTML = `<div class="cab"><div class="empty-msg">${t('empty')}</div></div>`;
         return;
       }
 
-      const containerW = Math.min(window.innerWidth, 760);
-      const W = Math.max(240, containerW - 60);
+      const maxW = Math.min(window.innerWidth, 980) - 52;
       const rows = [[]];
-      let w = 0;
-      L.forEach((g) => {
-        const sw = 28 + (hs(g.t) % 12) + 3;
-        if (w + sw > W && rows[rows.length - 1].length) {
+      let curW = 0;
+
+      list.forEach((g) => {
+        const w = (29 + (hashStr(g.t) % 11) + 3) * state.scale;
+        if (curW + w > maxW && rows[rows.length - 1].length > 0) {
           rows.push([]);
-          w = 0;
+          curW = 0;
         }
         rows[rows.length - 1].push(g);
-        w += sw;
+        curW += w;
       });
 
       $('shelves').innerHTML = `<div class="cab">${rows
-        .map((r) => `<div class="row">${r.map((g) => spineHtml(g)).join('')}</div>`)
+        .map((row) => `<div class="shelf-row">${row.map((g) => spineHtml(g)).join('')}</div>`)
         .join('')}</div>`;
     };
 
     // =========================================================================
-    // 7. 6-SIDED 3D BOX VIEWER
+    // 3D BOX VIEWER + GYROSCOPE + INERTIA
     // =========================================================================
+    let R = { y: 90, x: -6 };
+    let targetY = null;
+    let vel = 0;
+    let drag = false;
+    let lx = 0, ly = 0, moved = 0, t0 = 0, lastTap = 0;
+    let gyroOn = true, ty = 0, tx = 0, raf = 0;
+
     const box = $('box');
     const stage = $('stage');
 
+    const renderBackFace = (g) => {
+      const back = box.querySelector('.back');
+      if (!back || !g) return;
+      const p = PLATFORMS[g.p] || PLATFORMS.s;
+      const shot = (g.shots && g.shots[0]) || (g.appId ? steamHeader(g.appId) : g.cover) || '';
+      const syn = g.desc || `${g.t} (${g.y}) — ${g.g || 'PC Game'} (${p.name}).`;
+      back.innerHTML = `
+        <div>
+          <h3>${g.t}</h3>
+          <div class="meta-line">${g.y} · ${p.name} · ${g.g || 'PC'} · ${t(g.s)}</div>
+          ${shot ? `<img class="back-shot" src="${shot}" alt="${g.t}" onerror="this.style.display='none'" />` : ''}
+          <div class="syn">${syn}</div>
+          ${g.n ? `<div class="nt">“${g.n}”</div>` : ''}
+        </div>
+        <div class="back-hint">${t('tapBackHint')}</div>
+      `;
+    };
+
+    const syncBoxState = () => {
+      if (!selectedGame) return;
+      box.classList.toggle('sealed', selectedGame.s === 'backlog');
+      box.classList.toggle('worn', selectedGame.s === 'done');
+      $('noteInput').value = selectedGame.n || '';
+      document.querySelectorAll('#seg button').forEach((b) => {
+        b.classList.toggle('on', b.dataset.s === selectedGame.s);
+      });
+      const leftFace = box.querySelector('.left');
+      if (leftFace) leftFace.innerHTML = spineHtml(selectedGame, true);
+      renderBackFace(selectedGame);
+    };
+
     const openBox = (id) => {
-      cur = state.games.find((g) => g.id === id);
-      if (!cur) return;
-      const g = cur;
-      const plat = P[g.p] || P.s;
+      const g = state.games.find((x) => x.id === id);
+      if (!g) return;
+      selectedGame = g;
+      const p = PLATFORMS[g.p] || PLATFORMS.s;
 
-      box.setAttribute('style', col(g));
-      const imgTag = g.cover
-        ? `<img class="cover-img" src="${g.cover}" alt="${g.t}" onerror="this.style.display='none'" />`
-        : '';
-
+      box.setAttribute('style', spineVars(g));
       box.innerHTML = `
         <div class="f front">
-          <div class="art"></div>
           <div class="fallback-copy">
             <h2>${g.t}</h2>
-            <p>${g.y} · ${g.g || ''}</p>
+            <p>${g.y} · ${g.g || 'PC'}</p>
           </div>
-          ${imgTag}
-          <div class="tab" style="background:${plat[1]}">${plat[0]}</div>
+          ${g.cover ? `<img class="cover-img" src="${g.cover}" alt="${g.t}" onerror="this.style.display='none'" />` : ''}
+          <div class="tab" style="background:${p.bg}"><span>${p.name}</span><span>${g.y}</span></div>
           <div class="wrap"><em>${t('sealed')}</em></div>
           <div class="glare"></div>
         </div>
-        <div class="f back">
-          <h3>${g.t}</h3>
-          <p>${g.y} · ${plat[0]}</p>
-          <p>${g.g || ''}</p>
-          <p id="bst"></p>
-          <div class="nt" id="bnt"></div>
-        </div>
-        <div class="f left">${spineHtml(g, true)}</div>
+        <div class="f back"></div>
+        <div class="f left"></div>
         <div class="f right"></div>
         <div class="f top3"></div>
         <div class="f bot3"></div>
       `;
 
+      syncBoxState();
       R = { y: 90, x: -6 };
-      target = -14;
+      targetY = -14;
       vel = 0;
-      syncBoxUI();
       $('ov').classList.remove('out');
       $('ov').classList.add('on');
-      try {
-        navigator.vibrate && navigator.vibrate(12);
-      } catch (e) {}
+      try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
       cancelAnimationFrame(raf);
       loop();
     };
 
-    const syncBoxUI = () => {
-      if (!cur) return;
-      box.classList.toggle('sealed', cur.s === 'backlog');
-      box.classList.toggle('worn', cur.s === 'done');
-      const wrapEm = box.querySelector('.wrap em');
-      if (wrapEm) wrapEm.textContent = t('sealed');
-      $('bst').textContent = I18N[state.lang].statusLine[cur.s] || '';
-      $('bnt').textContent = cur.n || '';
-      $('note').value = cur.n || '';
-      $('seg')
-        .querySelectorAll('button')
-        .forEach((b) => b.classList.toggle('on', b.dataset.s === cur.s));
-    };
-
     const closeBox = () => {
-      target = Math.round((R.y - 90) / 360) * 360 + 90;
+      targetY = Math.round((R.y - 90) / 360) * 360 + 90;
       vel = 0;
       $('ov').classList.add('out');
       setTimeout(() => {
@@ -1782,160 +1931,337 @@
       }, 300);
     };
 
-    const flip = () => {
-      target = (Math.round(R.y / 180) + 1) * 180;
+    const flipBox = () => {
+      targetY = (Math.round(R.y / 180) + 1) * 180;
       vel = 0;
     };
 
     const loop = () => {
       if (!drag) {
-        if (target !== null) {
-          R.y += (target - R.y) * 0.14;
-          if (Math.abs(target - R.y) < 0.1) {
-            R.y = target;
-            target = null;
+        if (targetY !== null) {
+          R.y += (targetY - R.y) * 0.14;
+          if (Math.abs(targetY - R.y) < 0.12) {
+            R.y = targetY;
+            targetY = null;
           }
         } else {
           R.y += vel;
-          vel *= 0.95;
-          if (Math.abs(vel) < 0.02) vel = 0;
+          vel *= 0.94;
+          if (Math.abs(vel) < 0.03) vel = 0;
         }
-        R.x += (-6 - R.x) * 0.06;
+        R.x += (-6 - R.x) * 0.07;
       }
       const y = R.y + ty;
       const x = R.x + tx;
       box.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`;
       const fr = box.querySelector('.front');
       if (fr) {
-        const r = (y * Math.PI) / 180;
-        fr.style.setProperty('--gx', `${50 - Math.sin(r) * 60 - ty * 1.4}%`);
+        const rad = (y * Math.PI) / 180;
+        fr.style.setProperty('--gx', `${50 - Math.sin(rad) * 58 - ty * 1.4}%`);
         fr.style.setProperty('--gy', `${30 + x * 1.2}%`);
       }
       raf = requestAnimationFrame(loop);
     };
 
+    const openBooklet = (g) => {
+      if (!g) return;
+      const p = PLATFORMS[g.p] || PLATFORMS.s;
+      $('bkTitle').textContent = g.t;
+      $('bkMeta').textContent = `${g.y} · ${p.name} · ${g.g || 'PC'} · ${t(g.s)}`;
+      $('bkDesc').textContent = g.desc || `${g.t} — ${g.g || 'PC Game'} (${g.y}).`;
+      $('bkNoteBox').textContent = g.n ? `“${g.n}”` : t('noNote');
+      $('bkStoreLink').href = g.storeUrl || p.storeUrl(g.appId, g.t);
+
+      const shotUrls = [];
+      if (g.appId) shotUrls.push(steamHeader(g.appId));
+      if (g.shots && g.shots.length) g.shots.forEach((s) => { if (!shotUrls.includes(s)) shotUrls.push(s); });
+      if (g.cover && !shotUrls.includes(g.cover)) shotUrls.push(g.cover);
+
+      $('bkShots').innerHTML = shotUrls
+        .slice(0, 3)
+        .map((url, idx) => `<img src="${url}" alt="${g.t}" class="${idx === 0 ? 'full' : ''}" onerror="this.style.display='none'" />`)
+        .join('');
+
+      $('bookletModal').classList.add('on');
+    };
+
     // =========================================================================
-    // 8. EVENTS & INTERACTIONS
+    // SMART ADD GAME AUTOCOMPLETE (Steam Store via proxy + local catalog + Wiki)
     // =========================================================================
+    let acTimer = null;
+    let acSeq = 0;
+
+    const renderSwatches = () => {
+      $('colorSwatches').innerHTML = SWATCH_HUES.map(
+        (h) => `<button type="button" class="swatch ${selectedHue === h ? 'on' : ''}" data-hue="${h}" style="background:hsl(${h} 66% 42%)"></button>`
+      ).join('');
+    };
+
+    const setPreview = (coverUrl, status, sub) => {
+      const img = $('fPreviewImg');
+      if (coverUrl) {
+        img.src = coverUrl;
+        img.style.visibility = 'visible';
+      } else {
+        img.style.visibility = 'hidden';
+      }
+      if (status) $('fPreviewStatus').textContent = status;
+      if (sub) $('fPreviewSub').textContent = sub;
+    };
+
+    const applyPickedGame = async (item) => {
+      $('fTitle').value = item.t;
+      $('fYear').value = item.y || new Date().getFullYear();
+      $('fGenre').value = item.g || 'Action';
+      if (item.p && PLATFORMS[item.p]) $('fPlatform').value = item.p;
+      if (item.cover) $('fCover').value = item.cover;
+      if (item.desc) $('fDesc').value = item.desc;
+
+      acPickedMeta = {
+        appId: item.appId || null,
+        shots: item.shots || (item.appId ? [steamHeader(item.appId)] : []),
+        storeUrl: item.storeUrl || ''
+      };
+
+      setPreview(item.cover || steamHeader(item.appId), t('acLoaded'), `${item.t} · ${item.y || ''} · ${item.g || ''}`);
+      $('acList').classList.remove('open');
+
+      // Try enriching description/screenshots via Wikipedia REST summary if missing
+      if (!item.desc) {
+        try {
+          const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.t)}`);
+          if (wikiRes.ok) {
+            const w = await wikiRes.json();
+            if (w.extract && !$('fDesc').value) {
+              $('fDesc').value = w.extract.slice(0, 220);
+            }
+          }
+        } catch (e) {}
+      }
+    };
+
+    const runAutocomplete = async (query) => {
+      const q = query.trim();
+      if (q.length < 2) {
+        $('acList').classList.remove('open');
+        return;
+      }
+      const seq = ++acSeq;
+      const localMatches = DEMO_GAMES.filter((g) => g.t.toLowerCase().includes(q.toLowerCase())).slice(0, 4);
+
+      const renderAc = (items) => {
+        if (!items.length) {
+          $('acList').classList.remove('open');
+          return;
+        }
+        $('acList').innerHTML = items
+          .slice(0, 7)
+          .map(
+            (it, idx) => `
+            <button type="button" class="ac-item" data-idx="${idx}">
+              <img src="${it.cover || steamHeader(it.appId) || ''}" alt="" onerror="this.style.display='none'" />
+              <div class="ac-meta">
+                <div class="ac-title">${it.t}</div>
+                <div class="ac-sub">${it.y || ''} ${it.g ? '· ' + it.g : ''}</div>
+              </div>
+              <span class="ac-src">${it.src || 'Catalog'}</span>
+            </button>
+          `
+          )
+          .join('');
+        $('acList').querySelectorAll('.ac-item').forEach((btn) => {
+          btn.onclick = () => applyPickedGame(items[Number(btn.dataset.idx)]);
+        });
+        $('acList').classList.add('open');
+      };
+
+      renderAc(localMatches);
+      $('fPreviewStatus').textContent = t('acSearching');
+
+      // Query Steam Store Search through allorigins proxy with graceful timeout
+      try {
+        const langParam = state.lang === 'en' ? 'english' : 'russian';
+        const targetUrl = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&l=${langParam}&cc=RU`;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3800);
+        const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok || seq !== acSeq) return;
+        const data = await res.json();
+        if (!Array.isArray(data.items) || seq !== acSeq) return;
+
+        const seen = new Set(localMatches.map((m) => m.t.toLowerCase()));
+        const merged = [...localMatches];
+        data.items.slice(0, 6).forEach((it) => {
+          if (!it.name || seen.has(it.name.toLowerCase())) return;
+          seen.add(it.name.toLowerCase());
+          merged.push({
+            t: it.name,
+            y: new Date().getFullYear(),
+            p: 's',
+            g: 'PC Game',
+            appId: it.id,
+            cover: steamCover(it.id),
+            shots: [steamHeader(it.id)],
+            storeUrl: `https://store.steampowered.com/app/${it.id}`,
+            desc: '',
+            src: 'Steam'
+          });
+        });
+        renderAc(merged);
+      } catch (e) {
+        // Silently keep local catalog results when proxy is unavailable
+      }
+    };
+
+    // =========================================================================
+    // CUSTOM CONFIRM & EVENTS
+    // =========================================================================
+    const askConfirm = (msg, onOk) => {
+      $('confirmText').textContent = msg;
+      pendingConfirm = onOk;
+      $('confirmModal').classList.add('on');
+    };
+
+    $('confirmCancelBtn').onclick = () => $('confirmModal').classList.remove('on');
+    $('confirmOkBtn').onclick = () => {
+      $('confirmModal').classList.remove('on');
+      if (pendingConfirm) pendingConfirm();
+      pendingConfirm = null;
+    };
+
+    // Header & Filter clicks
     $('chips').onclick = (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      flt = b.dataset.f;
-      draw();
+      activeFilter = b.dataset.f;
+      renderChips();
+      drawShelves();
     };
 
     $('shelves').onclick = (e) => {
       const sp = e.target.closest('.sp');
       if (!sp) return;
       sp.classList.add('pull');
-      const id = sp.dataset.id;
       setTimeout(() => {
         sp.classList.remove('pull');
-        openBox(id);
-      }, 160);
+        openBox(sp.dataset.id);
+      }, 150);
+    };
+
+    const toggleSearch = () => {
+      const w = $('searchWrap');
+      w.classList.toggle('open');
+      if (w.classList.contains('open')) $('searchInput').focus();
+    };
+
+    $('hdrSearchBtn').onclick = toggleSearch;
+    $('dockSearchBtn').onclick = toggleSearch;
+    $('searchInput').oninput = (e) => {
+      searchQuery = e.target.value;
+      drawShelves();
+    };
+    $('clearSearchBtn').onclick = () => {
+      searchQuery = '';
+      $('searchInput').value = '';
+      $('searchWrap').classList.remove('open');
+      drawShelves();
     };
 
     $('dockShelfBtn').onclick = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      $('searchWrap').classList.remove('open');
     };
 
-    $('searchToggleBtn').onclick = () => {
-      const wrap = $('searchWrap');
-      wrap.classList.toggle('open');
-      if (wrap.classList.contains('open')) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        $('searchInput').focus();
-      }
-    };
-
-    $('searchInput').oninput = (e) => {
-      searchQuery = e.target.value;
-      draw();
-    };
-
-    $('searchClearBtn').onclick = () => {
-      searchQuery = '';
-      $('searchInput').value = '';
-      draw();
-    };
-
-    $('themeBtn').onclick = () => {
-      const order = ['dark', 'light', 'emerald'];
-      state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
-      applyTheme();
-      saveState();
-      showToast(I18N[state.lang].themeNames[state.theme]);
-    };
-
-    $('langBtn').onclick = () => {
-      const order = ['ru', 'be', 'en'];
-      state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
-      applyI18n();
-      draw();
-      saveState();
-    };
-
-    $('themePicker').onclick = (e) => {
-      const b = e.target.closest('[data-theme-set]');
-      if (!b) return;
-      state.theme = b.dataset.themeSet;
-      applyTheme();
-      saveState();
-    };
-
-    $('langPicker').onclick = (e) => {
-      const b = e.target.closest('[data-lang-set]');
-      if (!b) return;
-      state.lang = b.dataset.langSet;
-      applyI18n();
-      draw();
-      saveState();
-    };
-
-    $('randomBtn').onclick = () => {
-      const L = getFiltered();
-      const pool = L.length ? L : state.games;
+    $('dockRandomBtn').onclick = () => {
+      const pool = getFiltered();
       if (!pool.length) return;
       const pick = pool[Math.floor(Math.random() * pool.length)];
       openBox(pick.id);
     };
 
-    $('seg').onclick = (e) => {
-      const b = e.target.closest('button');
-      if (!b || !cur) return;
-      cur.s = b.dataset.s;
-      saveState();
-      syncBoxUI();
-      const left = box.querySelector('.left');
-      if (left) left.innerHTML = spineHtml(cur, true);
-      draw();
+    $('dockAddBtn').onclick = () => {
+      $('addForm').reset();
+      acPickedMeta = { appId: null, shots: [], storeUrl: '' };
+      setPreview('', t('acHint'), '—');
+      renderSwatches();
+      $('addModal').classList.add('on');
+    };
+    $('closeAddBtn').onclick = () => $('addModal').classList.remove('on');
+
+    $('fTitle').oninput = (e) => {
+      clearTimeout(acTimer);
+      acTimer = setTimeout(() => runAutocomplete(e.target.value), 260);
+    };
+    $('fCover').oninput = (e) => setPreview(e.target.value.trim(), null, null);
+    $('colorSwatches').onclick = (e) => {
+      const sw = e.target.closest('.swatch');
+      if (!sw) return;
+      selectedHue = Number(sw.dataset.hue);
+      renderSwatches();
     };
 
-    $('note').oninput = (e) => {
-      if (!cur) return;
-      cur.n = e.target.value;
+    $('addForm').onsubmit = (e) => {
+      e.preventDefault();
+      const title = $('fTitle').value.trim();
+      if (!title) return;
+      state.games.unshift({
+        id: 'g_' + Date.now(),
+        t: title,
+        y: Number($('fYear').value) || 2024,
+        p: $('fPlatform').value,
+        g: $('fGenre').value.trim() || 'PC',
+        s: $('fStatus').value,
+        cover: $('fCover').value.trim() || (acPickedMeta.appId ? steamCover(acPickedMeta.appId) : ''),
+        appId: acPickedMeta.appId,
+        shots: acPickedMeta.shots,
+        storeUrl: acPickedMeta.storeUrl,
+        desc: $('fDesc').value.trim(),
+        n: '',
+        hue: selectedHue
+      });
       saveState();
-      $('bnt').textContent = cur.n;
+      $('addModal').classList.remove('on');
+      drawShelves();
+      showToast(t('toastAdded'));
     };
 
-    $('flip').onclick = flip;
-    $('x').onclick = closeBox;
+    // Viewer controls
+    $('closeBoxBtn').onclick = closeBox;
+    $('flipBtn').onclick = flipBox;
+    $('bookletBtn').onclick = () => openBooklet(selectedGame);
+    $('closeBookletBtn').onclick = () => $('bookletModal').classList.remove('on');
 
-    $('delGameBtn').onclick = () => {
-      if (!cur) return;
-      openConfirm(t('confirmDelete'), () => {
-        state.games = state.games.filter((g) => g.id !== cur.id);
+    $('deleteBoxBtn').onclick = () => {
+      if (!selectedGame) return;
+      askConfirm(t('confirmDelete'), () => {
+        state.games = state.games.filter((g) => g.id !== selectedGame.id);
         saveState();
         closeBox();
-        draw();
+        drawShelves();
         showToast(t('toastDeleted'));
       });
     };
 
+    $('seg').onclick = (e) => {
+      const b = e.target.closest('button');
+      if (!b || !selectedGame) return;
+      selectedGame.s = b.dataset.s;
+      saveState();
+      syncBoxState();
+      drawShelves();
+    };
+
+    $('noteInput').oninput = (e) => {
+      if (!selectedGame) return;
+      selectedGame.n = e.target.value;
+      saveState();
+      renderBackFace(selectedGame);
+    };
+
+    // Stage drag, flip & back-face booklet tap
     stage.onpointerdown = (e) => {
       drag = true;
-      target = null;
+      targetY = null;
       vel = 0;
       lx = e.clientX;
       ly = e.clientY;
@@ -1943,7 +2269,6 @@
       t0 = Date.now();
       stage.setPointerCapture(e.pointerId);
     };
-
     stage.onpointermove = (e) => {
       if (!drag) return;
       const dx = e.clientX - lx;
@@ -1953,9 +2278,8 @@
       moved += Math.abs(dx) + Math.abs(dy);
       R.y += dx * 0.55;
       vel = dx * 0.55;
-      R.x = Math.max(-30, Math.min(30, R.x - dy * 0.25));
+      R.x = Math.max(-32, Math.min(32, R.x - dy * 0.25));
     };
-
     stage.onpointerup = (e) => {
       drag = false;
       if (moved < 8 && Date.now() - t0 < 300) {
@@ -1963,8 +2287,12 @@
           closeBox();
           return;
         }
+        if (e.target.closest('.back')) {
+          openBooklet(selectedGame);
+          return;
+        }
         if (Date.now() - lastTap < 320) {
-          flip();
+          flipBox();
           lastTap = 0;
         } else {
           lastTap = Date.now();
@@ -1972,113 +2300,75 @@
       }
     };
 
-    $('tl').onclick = async () => {
-      if (
-        typeof DeviceOrientationEvent !== 'undefined' &&
-        typeof DeviceOrientationEvent.requestPermission === 'function'
-      ) {
-        try {
-          await DeviceOrientationEvent.requestPermission();
-        } catch (e) {}
+    // Gyroscope tilt
+    $('gyroBtn').onclick = async () => {
+      if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) {
+        try { await DeviceOrientationEvent.requestPermission(); } catch (e) {}
       }
-      gyro = !gyro;
-      $('tl').textContent = gyro ? t('tiltOn') : t('tiltOff');
-      if (!gyro) {
-        tx = 0;
-        ty = 0;
-      }
+      gyroOn = !gyroOn;
+      $('gyroBtn').textContent = gyroOn ? t('tiltOn') : t('tiltOff');
+      if (!gyroOn) { tx = 0; ty = 0; }
     };
 
     addEventListener('deviceorientation', (e) => {
-      if (!gyro || e.gamma == null) return;
+      if (!gyroOn || e.gamma == null) return;
       ty = Math.max(-25, Math.min(25, e.gamma)) * 0.35;
       tx = Math.max(-25, Math.min(25, (e.beta || 45) - 45)) * -0.25;
     });
 
-    addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if ($('confirmModal').classList.contains('on')) $('confirmModal').classList.remove('on');
-        else if ($('addModal').classList.contains('on')) $('addModal').classList.remove('on');
-        else if ($('backupModal').classList.contains('on')) $('backupModal').classList.remove('on');
-        else if ($('ov').classList.contains('on')) closeBox();
-      }
+    // Menu, Theme, Language, Scale & JSON Backup
+    const openMenu = () => $('menuModal').classList.add('on');
+    $('hdrMenuBtn').onclick = openMenu;
+    $('dockMenuBtn').onclick = openMenu;
+    $('closeMenuBtn').onclick = () => $('menuModal').classList.remove('on');
+
+    document.querySelectorAll('.theme-opt').forEach((b) => {
+      b.onclick = () => {
+        state.theme = b.dataset.themeSet;
+        saveState();
+        applyThemeAndLang();
+      };
     });
 
-    addEventListener('resize', draw);
-
-    $('addBtn').onclick = () => {
-      $('addForm').reset();
-      $('fCoverPreview').style.display = 'none';
-      $('fColorAuto').checked = true;
-      $('addModal').classList.add('on');
-    };
-    $('closeAddModal').onclick = () => $('addModal').classList.remove('on');
-    $('fCoverUrl').oninput = (e) => {
-      const url = e.target.value.trim();
-      const img = $('fCoverPreview');
-      if (url) {
-        img.src = url;
-        img.style.display = 'block';
-        img.onerror = () => (img.style.display = 'none');
-      } else {
-        img.style.display = 'none';
-      }
-    };
-
-    $('addForm').onsubmit = (e) => {
-      e.preventDefault();
-      const title = $('fTitle').value.trim();
-      if (!title) return;
-      const newGame = {
-        id: 'g_' + Date.now(),
-        t: title,
-        y: $('fYear').value || '2024',
-        g: $('fGenre').value.trim() || 'Game',
-        p: $('fPlatform').value,
-        s: $('fStatus').value,
-        cover: $('fCoverUrl').value.trim(),
-        n: '',
-        color: $('fColorAuto').checked ? '' : $('fColor').value
+    document.querySelectorAll('.lang-opt').forEach((b) => {
+      b.onclick = () => {
+        state.lang = b.dataset.langSet;
+        saveState();
+        applyThemeAndLang();
       };
-      state.games.unshift(newGame);
-      saveState();
-      $('addModal').classList.remove('on');
-      draw();
-      showToast(t('toastAdded'));
-    };
+    });
 
-    $('backupBtn').onclick = () => {
-      syncPickers();
-      $('backupModal').classList.add('on');
-    };
-    $('closeBackupModal').onclick = () => $('backupModal').classList.remove('on');
+    document.querySelectorAll('#hdrScaleSeg button, .scale-opt').forEach((b) => {
+      b.onclick = () => {
+        state.scale = Number(b.dataset.sc);
+        saveState();
+        applyThemeAndLang();
+      };
+    });
 
-    $('exportJsonBtn').onclick = () => {
+    $('exportBtn').onclick = () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `shelf-pro-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.href = url;
+      a.download = 'my_shelf_backup.json';
       a.click();
-      URL.revokeObjectURL(a.href);
+      URL.revokeObjectURL(url);
       showToast(t('toastExported'));
     };
 
-    $('importJsonInput').onchange = (e) => {
-      const file = e.target.files[0];
+    $('importInput').onchange = (e) => {
+      const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
+          const parsed = JSON.parse(String(reader.result));
           if (parsed && Array.isArray(parsed.games)) {
-            state.games = parsed.games;
-            if (parsed.theme) state.theme = parsed.theme;
-            if (parsed.lang) state.lang = parsed.lang;
+            state = { ...state, ...parsed };
             saveState();
-            applyTheme();
-            applyI18n();
-            draw();
-            $('backupModal').classList.remove('on');
+            applyThemeAndLang();
+            $('menuModal').classList.remove('on');
             showToast(t('toastImported'));
           } else {
             showToast(t('toastImportErr'));
@@ -2088,24 +2378,36 @@
         }
       };
       reader.readAsText(file);
-      e.target.value = '';
     };
 
     $('resetDemoBtn').onclick = () => {
-      openConfirm(t('confirmReset'), () => {
-        state.games = buildDemoGames();
+      askConfirm(t('confirmReset'), () => {
+        state.games = JSON.parse(JSON.stringify(DEMO_GAMES));
         saveState();
-        draw();
-        $('backupModal').classList.remove('on');
+        applyThemeAndLang();
+        $('menuModal').classList.remove('on');
         showToast(t('toastReset'));
       });
     };
 
+    // Global keyboard & resize handling
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if ($('confirmModal').classList.contains('on')) $('confirmModal').classList.remove('on');
+        else if ($('bookletModal').classList.contains('on')) $('bookletModal').classList.remove('on');
+        else if ($('addModal').classList.contains('on')) $('addModal').classList.remove('on');
+        else if ($('menuModal').classList.contains('on')) $('menuModal').classList.remove('on');
+        else if ($('ov').classList.contains('on')) closeBox();
+      }
+    });
+    addEventListener('resize', drawShelves);
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.ac-wrap')) $('acList').classList.remove('open');
+    });
+
     // Boot
     loadState();
-    applyTheme();
-    applyI18n();
-    draw();
+    applyThemeAndLang();
   </script>
 </body>
 </html>
