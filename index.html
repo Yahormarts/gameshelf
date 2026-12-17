@@ -1187,38 +1187,6 @@
       white-space: nowrap;
     }
 
-    .bk-spinner {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border: 2px solid var(--chipb);
-      border-top-color: var(--acc);
-      border-radius: 50%;
-      animation: bkSpin 0.7s linear infinite;
-      vertical-align: -2px;
-      margin-right: 6px;
-    }
-
-    @keyframes bkSpin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Shimmer Skeleton for Loading Screenshots */
-    .bk-skeleton {
-      width: 100%;
-      height: 162px;
-      border-radius: 10px;
-      border: 1px solid var(--chipb);
-      background: linear-gradient(90deg, var(--chip) 25%, rgba(255, 255, 255, 0.14) 50%, var(--chip) 75%);
-      background-size: 200% 100%;
-      animation: bkShimmer 1.2s ease-in-out infinite;
-    }
-
-    @keyframes bkShimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
     /* Fullscreen Lightbox for Screenshots */
     .lightbox-ov {
       position: fixed;
@@ -1520,19 +1488,20 @@
         </div>
       </div>
 
-      <div class="grid-2">
-        <button type="button" class="btn-outline" id="exportBtn" data-i18n="btnExport">⬇ Экспорт JSON</button>
-        <label class="btn-outline" style="text-align:center;display:grid;place-items:center;cursor:pointer;">
-          <span data-i18n="btnImport">⬆ Импорт JSON</span>
-          <input type="file" id="importInput" accept="application/json" style="display:none;" />
-        </label>
-      </div>
+      <hr style="border:0;border-top:1px solid var(--chipb);width:100%;margin:2px 0;" />
 
-      <button type="button" class="btn-danger-outline" id="resetDemoBtn" data-i18n="btnResetDemo">Сбросить к демо-коллекции</button>
+      <div style="display:grid;gap:8px;">
+        <button type="button" class="btn-primary" id="exportBtn" data-i18n="btnExport">⬇ Экспорт JSON</button>
+        <label class="btn-outline" style="text-align:center;display:block;cursor:pointer;">
+          <span data-i18n="btnImport">⬆ Импорт JSON</span>
+          <input type="file" id="importInput" accept="application/json,.json" hidden />
+        </label>
+        <button type="button" class="btn-danger-outline" id="resetDemoBtn" data-i18n="btnResetDemo">Сбросить к демо-коллекции</button>
+      </div>
     </div>
   </div>
 
-  <!-- Custom Confirm Modal -->
+  <!-- Custom Confirm Modal (no native confirm()) -->
   <div class="modal-ov" id="confirmModal">
     <div class="modal" style="max-width:340px;">
       <div class="modal-hdr">
@@ -1541,7 +1510,7 @@
       <p id="confirmText" style="margin:0;font-size:13.5px;color:var(--dim);"></p>
       <div class="grid-2">
         <button type="button" class="btn-outline" id="confirmCancelBtn" data-i18n="btnCancel">Отмена</button>
-        <button type="button" class="btn-primary" id="confirmOkBtn" data-i18n="btnConfirm">Подтвердить</button>
+        <button type="button" class="btn-danger-outline" id="confirmOkBtn" data-i18n="btnConfirm">Подтвердить</button>
       </div>
     </div>
   </div>
@@ -1549,130 +1518,39 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'my_shelf_3d_pro_v2';
-    const YEAR_RE = /\b(19[7-9]\d|20[0-3]\d)\b/;
+    const STORAGE_KEY = 'shelf_pro_v3';
+    const YEAR_RE = /\b(19\d{2}|20\d{2})\b/;
 
     const PLATFORMS = {
-      s: { name: 'Steam', code: 'S', bg: '#1b2838', storeUrl: (id, t) => id ? `https://store.steampowered.com/app/${id}` : `https://store.steampowered.com/search/?term=${encodeURIComponent(t)}` },
-      x: { name: 'Xbox', code: 'X', bg: '#107c10', storeUrl: (_, t) => `https://www.xbox.com/search?q=${encodeURIComponent(t)}` },
-      g: { name: 'GOG', code: 'G', bg: '#5a2e7a', storeUrl: (_, t) => `https://www.gog.com/games?query=${encodeURIComponent(t)}` },
-      e: { name: 'Epic', code: 'E', bg: '#202227', storeUrl: (_, t) => `https://store.epicgames.com/browse?q=${encodeURIComponent(t)}` }
+      s: { name: 'Steam', code: 'S', bg: '#2b4a63', storeUrl: (id, q) => id ? `https://store.steampowered.com/app/${id}` : `https://store.steampowered.com/search/?term=${encodeURIComponent(q)}` },
+      x: { name: 'Xbox', code: 'X', bg: '#107c10', storeUrl: (_, q) => `https://www.xbox.com/games/store/search?q=${encodeURIComponent(q)}` },
+      g: { name: 'GOG', code: 'G', bg: '#6a3fa0', storeUrl: (_, q) => `https://www.gog.com/games?query=${encodeURIComponent(q)}` },
+      e: { name: 'Epic', code: 'E', bg: '#2c2c34', storeUrl: (_, q) => `https://store.epicgames.com/browse?q=${encodeURIComponent(q)}` }
     };
 
-    const SWATCH_HUES = [18, 38, 120, 165, 205, 228, 265, 310, 345];
+    const SWATCH_HUES = [18, 38, 52, 145, 188, 212, 232, 272, 330, 355];
 
-    const steamCover = (appId) => appId ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/library_600x900.jpg` : '';
-    const steamHeader = (appId) => appId ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/header.jpg` : '';
+    const steamCover = (id) => id ? `https://cdn.akamai.steamstatic.com/steam/apps/${id}/library_600x900.jpg` : '';
+    const steamHeader = (id) => id ? `https://cdn.akamai.steamstatic.com/steam/apps/${id}/header.jpg` : '';
 
-    // Fast parallel CORS proxy race (Promise.any + strict timeout + optional external AbortSignal)
-    const fetchViaProxies = async (targetUrl, timeoutMs = 3500, externalSignal = null) => {
+    // Reliable multi-proxy CORS fetcher for Steam Store endpoints
+    const fetchViaProxies = async (targetUrl, timeoutMs = 4500) => {
       const proxies = [
-        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
         `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
         `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
       ];
-
-      const fetchOne = async (proxyUrl) => {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-        const onExternalAbort = () => ctrl.abort();
-        if (externalSignal) {
-          if (externalSignal.aborted) {
-            clearTimeout(timer);
-            throw new Error('Aborted');
-          }
-          externalSignal.addEventListener('abort', onExternalAbort, { once: true });
-        }
+      for (const proxyUrl of proxies) {
         try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), timeoutMs);
           const res = await fetch(proxyUrl, { signal: ctrl.signal });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const text = await res.text();
-          if (!text || text.trim()[0] !== '{') throw new Error('Invalid JSON');
-          return JSON.parse(text);
-        } finally {
           clearTimeout(timer);
-          if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
-        }
-      };
-
-      try {
-        return await Promise.any(proxies.map(fetchOne));
-      } catch (e) {
-        return null;
-      }
-    };
-
-    // Detect if text contains Cyrillic characters
-    const hasCyrillic = (text) => /[а-яёіў]/i.test(String(text || ''));
-
-    // Translate text via Google Translate free endpoint, with graceful fallback to MyMemory
-    const translateText = async (text, sourceLang, targetLang) => {
-      const clean = String(text || '').trim().slice(0, 480);
-      if (!clean || sourceLang === targetLang) return clean;
-
-      // 1) Try Google Translate free endpoint
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 3500);
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
-        const res = await fetch(url, { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && Array.isArray(data[0])) {
-            const joined = data[0].map((seg) => (seg && seg[0]) || '').join('').trim();
-            if (joined) return joined;
-          }
-        }
-      } catch (e) {}
-
-      // 2) Fallback to MyMemory free translation API
-      const ctrl2 = new AbortController();
-      const timer2 = setTimeout(() => ctrl2.abort(), 4000);
-      try {
-        const src = sourceLang || (hasCyrillic(clean) ? 'ru' : 'en');
-        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${src}|${targetLang}`;
-        const res = await fetch(url, { signal: ctrl2.signal });
-        if (!res.ok) return null;
-        const data = await res.json();
-        const translated = data && data.responseData && data.responseData.translatedText;
-        if (!translated || /MYMEMORY WARNING/i.test(translated)) return null;
-        return translated;
-      } catch (e) {
-        return null;
-      } finally {
-        clearTimeout(timer2);
-      }
-    };
-
-    // Return best cached description for the requested UI language
-    const getDisplayDesc = (g, lang = state.lang) => {
-      if (!g) return '';
-      if (g.descByLang && g.descByLang[lang]) return g.descByLang[lang];
-      return g.desc || `${g.t} — ${g.g || 'PC Game'} (${g.y}).`;
-    };
-
-    // Ensure description is translated & cached for the current UI language
-    const ensureTranslatedDesc = async (g, targetLang = state.lang) => {
-      if (!g) return null;
-      g.descByLang = g.descByLang || {};
-      if (g.descByLang[targetLang]) return g.descByLang[targetLang];
-
-      const base = g.descByLang.ru || g.descByLang.en || g.desc || '';
-      if (!base) return null;
-
-      let sourceLang = hasCyrillic(base) ? 'ru' : 'en';
-      if (sourceLang === targetLang) {
-        g.descByLang[targetLang] = base;
-        saveState();
-        return base;
-      }
-
-      const translated = await translateText(base, sourceLang, targetLang);
-      if (translated) {
-        g.descByLang[targetLang] = translated;
-        saveState();
-        return translated;
+          if (!res.ok) continue;
+          const text = await res.text();
+          if (!text || text.trim()[0] !== '{') continue;
+          return JSON.parse(text);
+        } catch (e) {}
       }
       return null;
     };
@@ -1740,9 +1618,7 @@
         shotsLoading: 'Загрузка скриншотов из Steam…',
         shotsLoaded: 'Реальные скриншоты из Steam (тап для увеличения)',
         shotsUnavailable: 'Показан баннер. Скриншоты Steam недоступны.',
-        btnLoadShots: 'Загрузить скриншоты',
-        translating: 'Переводим…',
-        acLocalOnly: 'Локальные совпадения'
+        btnLoadShots: 'Загрузить скриншоты'
       },
       be: {
         appTitle: 'МАЯ ПАЛІЦА',
@@ -1806,9 +1682,7 @@
         shotsLoading: 'Загрузка скрыншотаў са Steam…',
         shotsLoaded: 'Рэальныя скрыншоты са Steam (тап для павелічэння)',
         shotsUnavailable: 'Паказаны банэр. Скрыншоты Steam недаступныя.',
-        btnLoadShots: 'Загрузіць скрыншоты',
-        translating: 'Перакладаем…',
-        acLocalOnly: 'Лакальныя супадзенні'
+        btnLoadShots: 'Загрузіць скрыншоты'
       },
       en: {
         appTitle: 'MY SHELF',
@@ -1872,9 +1746,7 @@
         shotsLoading: 'Loading Steam screenshots…',
         shotsLoaded: 'Steam gameplay screenshots (tap to zoom)',
         shotsUnavailable: 'Showing header banner. Steam screenshots unavailable.',
-        btnLoadShots: 'Load screenshots',
-        translating: 'Translating…',
-        acLocalOnly: 'Local matches'
+        btnLoadShots: 'Load screenshots'
       }
     };
 
@@ -2095,66 +1967,54 @@
     };
 
     // =========================================================================
-    // ENRICH GAME WITH REAL STEAM SCREENSHOTS, METADATA & AUTO-TRANSLATION
+    // ENRICH GAME WITH REAL STEAM SCREENSHOTS & METADATA (cached in localStorage)
     // =========================================================================
     const enrichGameFromSteam = async (g, force = false) => {
-      if (!g) return false;
-      g.descByLang = g.descByLang || {};
+      if (!g || !g.appId) return false;
       const existingReal = getRealShots(g);
-      const targetLang = state.lang;
+      if (!force && existingReal.length > 0) return true;
+
+      const langParam = state.lang === 'en' ? 'english' : 'russian';
+      const appUrl = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(g.appId)}&l=${langParam}`;
+      const json = await fetchViaProxies(appUrl, 4800);
+      const detail = json && json[g.appId] && json[g.appId].success ? json[g.appId].data : null;
 
       let updated = false;
-      if (g.appId && (force || existingReal.length === 0 || !g.descByLang[targetLang])) {
-        const langParam = targetLang === 'en' ? 'english' : 'russian';
-        const appUrl = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(g.appId)}&l=${langParam}`;
-        const json = await fetchViaProxies(appUrl, 3500);
-        const detail = json && json[g.appId] && json[g.appId].success ? json[g.appId].data : null;
-
-        if (detail) {
-          if (detail.release_date && detail.release_date.date) {
-            const m = String(detail.release_date.date).match(YEAR_RE);
-            if (m) {
-              g.y = Number(m[0]);
-              updated = true;
-            }
-          }
-          if (Array.isArray(detail.genres) && detail.genres.length) {
-            g.g = detail.genres.map((x) => x.description).slice(0, 2).join(', ');
+      if (detail) {
+        if (detail.release_date && detail.release_date.date) {
+          const m = String(detail.release_date.date).match(YEAR_RE);
+          if (m) {
+            g.y = Number(m[0]);
             updated = true;
           }
-          if (detail.short_description) {
-            const cleanDesc = detail.short_description.replace(/<[^>]+>/g, '').trim().slice(0, 320);
-            const steamLang = hasCyrillic(cleanDesc) ? 'ru' : 'en';
-            g.descByLang[steamLang] = cleanDesc;
-            if (!g.desc || g.desc.length < 40) g.desc = cleanDesc;
+        }
+        if (Array.isArray(detail.genres) && detail.genres.length) {
+          g.g = detail.genres.map((x) => x.description).slice(0, 2).join(', ');
+          updated = true;
+        }
+        if (detail.short_description && (!g.desc || g.desc.length < 40)) {
+          g.desc = detail.short_description.replace(/<[^>]+>/g, '').trim().slice(0, 260);
+          updated = true;
+        }
+        if (Array.isArray(detail.screenshots) && detail.screenshots.length) {
+          const realShots = detail.screenshots
+            .slice(0, 6)
+            .map((s) => s.path_full || s.path_thumbnail)
+            .filter(Boolean);
+          if (realShots.length) {
+            g.shots = realShots;
             updated = true;
-          }
-          if (Array.isArray(detail.screenshots) && detail.screenshots.length) {
-            const realShots = detail.screenshots
-              .slice(0, 6)
-              .map((s) => s.path_full || s.path_thumbnail)
-              .filter(Boolean);
-            if (realShots.length) {
-              g.shots = realShots;
-              updated = true;
-            }
           }
         }
       }
 
-      if (updated) saveState();
-
-      // Auto-translate to BE or if description language doesn't match UI language
-      if (!g.descByLang[targetLang]) {
-        const tr = await ensureTranslatedDesc(g, targetLang);
-        if (tr) updated = true;
+      if (updated) {
+        saveState();
+        if (selectedGame && selectedGame.id === g.id) {
+          renderBackFace(g);
+        }
+        drawShelves();
       }
-
-      if (updated && selectedGame && selectedGame.id === g.id) {
-        renderBackFace(g);
-      }
-      if (updated) drawShelves();
-
       return getRealShots(g).length > 0;
     };
 
@@ -2177,13 +2037,13 @@
       const p = PLATFORMS[g.p] || PLATFORMS.s;
       const realShots = getRealShots(g);
       const previewShot = realShots[0] || '';
-      const syn = getDisplayDesc(g);
+      const syn = g.desc || `${g.t} (${g.y}) — ${g.g || 'PC Game'} (${p.name}).`;
 
       back.innerHTML = `
         <div>
           <h3>${g.t}</h3>
           <div class="meta-line">${g.y} · ${p.name} · ${g.g || 'PC'} · ${t(g.s)}</div>
-          ${previewShot ? `<img class="back-shot" src="${previewShot}" alt="${g.t}" draggable="false" style="pointer-events:none;" onerror="this.style.display='none'" />` : ''}
+          ${previewShot ? `<img class="back-shot" src="${previewShot}" alt="${g.t}" onerror="this.style.display='none'" />` : ''}
           <div class="syn ${previewShot ? '' : 'tall'}">${syn}</div>
           ${g.n ? `<div class="nt">“${g.n}”</div>` : ''}
         </div>
@@ -2196,90 +2056,13 @@
       box.classList.toggle('sealed', selectedGame.s === 'backlog');
       box.classList.toggle('worn', selectedGame.s === 'done');
       box.classList.toggle('playing-glow', selectedGame.s === 'playing');
-      renderBackFace(selectedGame);
-      const leftFace = box.querySelector('.left');
-      if (leftFace) leftFace.innerHTML = spineHtml(selectedGame, true);
       $('noteInput').value = selectedGame.n || '';
       document.querySelectorAll('#seg button').forEach((b) => {
         b.classList.toggle('on', b.dataset.s === selectedGame.s);
       });
-    };
-    const renderBookletContent = (g, statusText = '', showRetry = false, isLoading = false) => {
-      if (!g) return;
-      const p = PLATFORMS[g.p] || PLATFORMS.s;
-      $('bkTitle').textContent = g.t;
-      $('bkMeta').textContent = `${g.y || '—'} · ${p.name} · ${g.g || 'PC'} · ${t(g.s)}`;
-      $('bkDesc').textContent = getDisplayDesc(g);
-      $('bkNoteBox').textContent = g.n ? `“${g.n}”` : t('noNote');
-      $('bkStoreLink').href = g.storeUrl || p.storeUrl(g.appId, g.t);
-
-      const realShots = getRealShots(g);
-      const shotsEl = $('bkShots');
-      const statusEl = $('bkShotsStatus');
-
-      if (realShots.length > 0) {
-        shotsEl.classList.remove('single');
-        shotsEl.innerHTML = realShots
-          .map((url) => `<img src="${url}" alt="${g.t}" data-zoom="${url}" onerror="this.style.display='none'" />`)
-          .join('');
-        statusEl.innerHTML = isLoading
-          ? `<span class="bk-spinner"></span>${statusText || t('translating')}`
-          : t('shotsLoaded');
-        $('bkRetryBtn').style.display = 'none';
-      } else if (isLoading && g.appId) {
-        shotsEl.classList.add('single');
-        shotsEl.innerHTML = `<div class="bk-skeleton" aria-hidden="true"></div>`;
-        statusEl.innerHTML = `<span class="bk-spinner"></span>${statusText || t('shotsLoading')}`;
-        $('bkRetryBtn').style.display = 'none';
-      } else {
-        // Show only ONE clean banner image without duplicating cover & hero
-        const singleBanner = g.appId ? steamHeader(g.appId) : (g.cover || '');
-        shotsEl.classList.add('single');
-        shotsEl.innerHTML = singleBanner
-          ? `<img src="${singleBanner}" alt="${g.t}" data-zoom="${singleBanner}" onerror="this.style.display='none'" />`
-          : '';
-        statusEl.innerHTML = isLoading
-          ? `<span class="bk-spinner"></span>${statusText || t('translating')}`
-          : (statusText || (g.appId ? t('shotsUnavailable') : ''));
-        $('bkRetryBtn').style.display = showRetry && g.appId ? 'inline-block' : 'none';
-      }
-    };
-
-    const openBooklet = async (g) => {
-      if (!g) return;
-      const hasReal = getRealShots(g).length > 0;
-      const hasLocalizedDesc = g.descByLang && g.descByLang[state.lang];
-      const needWork = (!hasReal && g.appId) || !hasLocalizedDesc;
-
-      renderBookletContent(
-        g,
-        !hasReal && g.appId ? t('shotsLoading') : (!hasLocalizedDesc ? t('translating') : ''),
-        false,
-        needWork
-      );
-      $('bookletModal').classList.add('on');
-
-      if (needWork) {
-        const ok = await enrichGameFromSteam(g, !hasReal);
-        if ($('bookletModal').classList.contains('on') && selectedGame && selectedGame.id === g.id) {
-          renderBookletContent(g, ok ? '' : t('shotsUnavailable'), !ok && !!g.appId, false);
-        }
-      }
-    };
-
-    $('bkShots').onclick = (e) => {
-      const img = e.target.closest('img[data-zoom]');
-      if (!img) return;
-      $('lightboxImg').src = img.dataset.zoom;
-      $('lightboxModal').classList.add('on');
-    };
-    $('lightboxModal').onclick = () => $('lightboxModal').classList.remove('on');
-
-    $('bkRetryBtn').onclick = async () => {
-      if (!selectedGame) return;
-      renderBookletContent(selectedGame, t('shotsLoading'), false, true);
-      const ok = await enrichGameFromSteam(selectedGame, true);
-      renderBookletContent(selectedGame, ok ? '' : t('shotsUnavailable'), !ok, false);
+      const leftFace = box.querySelector('.left');
+      if (leftFace) leftFace.innerHTML = spineHtml(selectedGame, true);
+      renderBackFace(selectedGame);
     };
 
     const openBox = (id) => {
@@ -2363,12 +2146,72 @@
       raf = requestAnimationFrame(loop);
     };
 
+    const renderBookletContent = (g, statusText = '', showRetry = false) => {
+      if (!g) return;
+      const p = PLATFORMS[g.p] || PLATFORMS.s;
+      $('bkTitle').textContent = g.t;
+      $('bkMeta').textContent = `${g.y} · ${p.name} · ${g.g || 'PC'} · ${t(g.s)}`;
+      $('bkDesc').textContent = g.desc || `${g.t} — ${g.g || 'PC Game'} (${g.y}).`;
+      $('bkNoteBox').textContent = g.n ? `“${g.n}”` : t('noNote');
+      $('bkStoreLink').href = g.storeUrl || p.storeUrl(g.appId, g.t);
+
+      const realShots = getRealShots(g);
+      const shotsEl = $('bkShots');
+
+      if (realShots.length > 0) {
+        shotsEl.classList.remove('single');
+        shotsEl.innerHTML = realShots
+          .map((url) => `<img src="${url}" alt="${g.t}" data-zoom="${url}" onerror="this.style.display='none'" />`)
+          .join('');
+        $('bkShotsStatus').textContent = t('shotsLoaded');
+        $('bkRetryBtn').style.display = 'none';
+      } else {
+        // Show only ONE clean banner image without duplicating cover & hero
+        const singleBanner = g.appId ? steamHeader(g.appId) : (g.cover || '');
+        shotsEl.classList.add('single');
+        shotsEl.innerHTML = singleBanner
+          ? `<img src="${singleBanner}" alt="${g.t}" data-zoom="${singleBanner}" onerror="this.style.display='none'" />`
+          : '';
+        $('bkShotsStatus').textContent = statusText || (g.appId ? t('shotsUnavailable') : '');
+        $('bkRetryBtn').style.display = showRetry && g.appId ? 'inline-block' : 'none';
+      }
+    };
+
+    const openBooklet = async (g) => {
+      if (!g) return;
+      const hasReal = getRealShots(g).length > 0;
+      renderBookletContent(g, hasReal ? '' : t('shotsLoading'), false);
+      $('bookletModal').classList.add('on');
+
+      if (!hasReal && g.appId) {
+        const ok = await enrichGameFromSteam(g, true);
+        if ($('bookletModal').classList.contains('on') && selectedGame && selectedGame.id === g.id) {
+          renderBookletContent(g, ok ? '' : t('shotsUnavailable'), !ok);
+        }
+      }
+    };
+
+    $('bkShots').onclick = (e) => {
+      const img = e.target.closest('img[data-zoom]');
+      if (!img) return;
+      $('lightboxImg').src = img.dataset.zoom;
+      $('lightboxModal').classList.add('on');
+    };
+    $('lightboxModal').onclick = () => $('lightboxModal').classList.remove('on');
+
+    $('bkRetryBtn').onclick = async () => {
+      if (!selectedGame) return;
+      renderBookletContent(selectedGame, t('shotsLoading'), false);
+      const ok = await enrichGameFromSteam(selectedGame, true);
+      renderBookletContent(selectedGame, ok ? '' : t('shotsUnavailable'), !ok);
+    };
+
     // =========================================================================
-    // SMART ADD GAME AUTOCOMPLETE (Steam Store via proxy race + AbortController)
+    // SMART ADD GAME AUTOCOMPLETE (Steam Store via proxy chain + local + Wiki)
     // =========================================================================
     let acTimer = null;
     let acSeq = 0;
-    let acAbortCtrl = null;
+
     const renderSwatches = () => {
       $('colorSwatches').innerHTML = SWATCH_HUES.map(
         (h) => `<button type="button" class="swatch ${selectedHue === h ? 'on' : ''}" data-hue="${h}" style="background:hsl(${h} 66% 42%)"></button>`
@@ -2411,7 +2254,7 @@
       if (item.appId) {
         const langParam = state.lang === 'en' ? 'english' : 'russian';
         const appUrl = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(item.appId)}&l=${langParam}`;
-        const json = await fetchViaProxies(appUrl, 3500);
+        const json = await fetchViaProxies(appUrl, 4800);
         const detail = json && json[item.appId] && json[item.appId].success ? json[item.appId].data : null;
         if (detail) {
           if (detail.release_date && detail.release_date.date) {
@@ -2460,16 +2303,11 @@
 
     const runAutocomplete = async (query) => {
       const q = query.trim();
-      if (acAbortCtrl) {
-        try { acAbortCtrl.abort(); } catch (e) {}
-        acAbortCtrl = null;
-      }
       if (q.length < 2) {
         $('acList').classList.remove('open');
         return;
       }
       const seq = ++acSeq;
-      acAbortCtrl = new AbortController();
       const localMatches = DEMO_GAMES.filter((g) => g.t.toLowerCase().includes(q.toLowerCase())).slice(0, 4);
 
       const renderAc = (items) => {
@@ -2485,7 +2323,7 @@
               <img src="${it.cover || steamHeader(it.appId) || ''}" alt="" onerror="this.style.display='none'" />
               <div class="ac-meta">
                 <div class="ac-title">${it.t}</div>
-                <div class="ac-sub">${it.y || '—'} ${it.g ? '· ' + it.g : ''}</div>
+                <div class="ac-sub">${it.y || ''} ${it.g ? '· ' + it.g : ''}</div>
               </div>
               <span class="ac-src">${it.src || 'Catalog'}</span>
             </button>
@@ -2503,12 +2341,8 @@
 
       const langParam = state.lang === 'en' ? 'english' : 'russian';
       const targetUrl = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&l=${langParam}&cc=RU`;
-      const data = await fetchViaProxies(targetUrl, 3000, acAbortCtrl.signal);
-      if (seq !== acSeq) return;
-      if (!data || !Array.isArray(data.items)) {
-        $('fPreviewStatus').textContent = localMatches.length ? t('acLocalOnly') : t('acHint');
-        return;
-      }
+      const data = await fetchViaProxies(targetUrl, 4000);
+      if (!data || !Array.isArray(data.items) || seq !== acSeq) return;
 
       const seen = new Set(localMatches.map((m) => m.t.toLowerCase()));
       const merged = [...localMatches];
@@ -2529,7 +2363,6 @@
         });
       });
       renderAc(merged);
-      $('fPreviewStatus').textContent = t('acLoaded');
     };
 
     // =========================================================================
@@ -2622,11 +2455,10 @@
       e.preventDefault();
       const title = $('fTitle').value.trim();
       if (!title) return;
-      const yearVal = Number($('fYear').value);
       state.games.unshift({
         id: 'g_' + Date.now(),
         t: title,
-        y: yearVal > 0 ? yearVal : '',
+        y: Number($('fYear').value) || new Date().getFullYear(),
         p: $('fPlatform').value,
         g: $('fGenre').value.trim() || 'PC',
         s: $('fStatus').value,
@@ -2709,27 +2541,15 @@
         try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
         captured = false;
       }
-      if (moved <= 6 && Date.now() - t0 < 340) {
+      if (moved < 8 && Date.now() - t0 < 340) {
         const hit = document.elementFromPoint(e.clientX, e.clientY);
         const insideBox = hit && hit.closest('.box');
         if (!insideBox) {
           closeBox();
           return;
         }
-        // Only open Booklet (never fullscreen lightbox) when tapping the back face
         if (hit.closest('.back') || hit.closest('[data-open-booklet]')) {
-          if (Date.now() - lastTap < 320) {
-            flipBox();
-            lastTap = 0;
-          } else {
-            lastTap = Date.now();
-            setTimeout(() => {
-              if (lastTap !== 0 && Date.now() - lastTap >= 310) {
-                openBooklet(selectedGame);
-                lastTap = 0;
-              }
-            }, 320);
-          }
+          openBooklet(selectedGame);
           return;
         }
         if (Date.now() - lastTap < 320) {
@@ -2776,10 +2596,6 @@
         state.lang = b.dataset.langSet;
         saveState();
         applyThemeAndLang();
-        if (selectedGame) renderBackFace(selectedGame);
-        if ($('bookletModal').classList.contains('on') && selectedGame) {
-          openBooklet(selectedGame);
-        }
       };
     });
 
