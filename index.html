@@ -2011,7 +2011,7 @@
 
     const applyPickedGame = async (item) => {
       $('fTitle').value = item.t;
-      $('fYear').value = item.y || new Date().getFullYear();
+      $('fYear').value = item.y || '';
       $('fGenre').value = item.g || 'Action';
       if (item.p && PLATFORMS[item.p]) $('fPlatform').value = item.p;
       if (item.cover) $('fCover').value = item.cover;
@@ -2023,11 +2023,68 @@
         storeUrl: item.storeUrl || ''
       };
 
-      setPreview(item.cover || steamHeader(item.appId), t('acLoaded'), `${item.t} · ${item.y || ''} · ${item.g || ''}`);
+      setPreview(
+        item.cover || steamHeader(item.appId),
+        item.appId && !item.y ? t('acSearching') : t('acLoaded'),
+        `${item.t}${item.y ? ' · ' + item.y : ''}${item.g ? ' · ' + item.g : ''}`
+      );
       $('acList').classList.remove('open');
 
-      // Try enriching description/screenshots via Wikipedia REST summary if missing
-      if (!item.desc) {
+      const yearRe = /\b(19|20)\d{2}\b/;
+
+      // Fetch real release year, genres, description & screenshots from Steam appdetails
+      if (item.appId) {
+        const langParam = state.lang === 'en' ? 'english' : 'russian';
+        const appUrl = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(item.appId)}&l=${langParam}`;
+        const proxies = [
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(appUrl)}`,
+          `https://corsproxy.io/?${encodeURIComponent(appUrl)}`
+        ];
+        for (const proxyUrl of proxies) {
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 4500);
+            const res = await fetch(proxyUrl, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const json = await res.json();
+            const detail = json && json[item.appId] && json[item.appId].success ? json[item.appId].data : null;
+            if (!detail) continue;
+
+            if (detail.release_date && detail.release_date.date) {
+              const m = String(detail.release_date.date).match(yearRe);
+              if (m) {
+                $('fYear').value = m[0];
+              }
+            }
+            if (Array.isArray(detail.genres) && detail.genres.length) {
+              $('fGenre').value = detail.genres.map((g) => g.description).slice(0, 2).join(', ');
+            }
+            if (detail.short_description && !$('fDesc').value) {
+              const cleanDesc = detail.short_description.replace(/<[^>]+>/g, '').trim();
+              $('fDesc').value = cleanDesc.slice(0, 260);
+            }
+            if (Array.isArray(detail.screenshots) && detail.screenshots.length) {
+              const fetchedShots = detail.screenshots
+                .slice(0, 4)
+                .map((s) => s.path_full || s.path_thumbnail)
+                .filter(Boolean);
+              if (fetchedShots.length) {
+                acPickedMeta.shots = fetchedShots;
+              }
+            }
+            setPreview(
+              $('fCover').value || steamHeader(item.appId),
+              t('acLoaded'),
+              `${$('fTitle').value}${$('fYear').value ? ' · ' + $('fYear').value : ''}${$('fGenre').value ? ' · ' + $('fGenre').value : ''}`
+            );
+            break;
+          } catch (e) {}
+        }
+      }
+
+      // Try enriching description & release year via Wikipedia REST summary if missing
+      if (!$('fDesc').value || !$('fYear').value) {
         try {
           const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.t)}`);
           if (wikiRes.ok) {
@@ -2035,6 +2092,18 @@
             if (w.extract && !$('fDesc').value) {
               $('fDesc').value = w.extract.slice(0, 220);
             }
+            if (!$('fYear').value) {
+              const sourceText = `${w.extract || ''} ${w.description || ''}`;
+              const m = sourceText.match(yearRe);
+              if (m) {
+                $('fYear').value = m[0];
+              }
+            }
+            setPreview(
+              $('fCover').value || steamHeader(item.appId),
+              t('acLoaded'),
+              `${$('fTitle').value}${$('fYear').value ? ' · ' + $('fYear').value : ''}${$('fGenre').value ? ' · ' + $('fGenre').value : ''}`
+            );
           }
         } catch (e) {}
       }
@@ -2097,7 +2166,7 @@
           seen.add(it.name.toLowerCase());
           merged.push({
             t: it.name,
-            y: new Date().getFullYear(),
+            y: '',
             p: 's',
             g: 'PC Game',
             appId: it.id,
@@ -2259,15 +2328,16 @@
     };
 
     // Stage drag, flip & back-face booklet tap
+    let captured = false;
     stage.onpointerdown = (e) => {
       drag = true;
+      captured = false;
       targetY = null;
       vel = 0;
       lx = e.clientX;
       ly = e.clientY;
       moved = 0;
       t0 = Date.now();
-      stage.setPointerCapture(e.pointerId);
     };
     stage.onpointermove = (e) => {
       if (!drag) return;
@@ -2276,18 +2346,27 @@
       lx = e.clientX;
       ly = e.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
+      if (!captured && moved > 5) {
+        try { stage.setPointerCapture(e.pointerId); captured = true; } catch (err) {}
+      }
       R.y += dx * 0.55;
       vel = dx * 0.55;
       R.x = Math.max(-32, Math.min(32, R.x - dy * 0.25));
     };
     stage.onpointerup = (e) => {
       drag = false;
-      if (moved < 8 && Date.now() - t0 < 300) {
-        if (!e.target.closest('.box')) {
+      if (captured) {
+        try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+        captured = false;
+      }
+      if (moved < 8 && Date.now() - t0 < 320) {
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        const insideBox = hit && hit.closest('.box');
+        if (!insideBox) {
           closeBox();
           return;
         }
-        if (e.target.closest('.back')) {
+        if (hit.closest('.back')) {
           openBooklet(selectedGame);
           return;
         }
