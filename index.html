@@ -1,75 +1,69 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Моя Полка — Цифровая коллекция игр</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Моя полка — Shelf Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Game Spine 3D & Tactile Styling (Solid Monochromatic Finishes) */
-    .game-spine {
-      position: relative;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, filter 0.3s ease;
-      transform-origin: bottom center;
-      cursor: pointer;
-      user-select: none;
-      border-radius: 3px 3px 1px 1px;
-      box-shadow:
-        -2px 0 4px rgba(0, 0, 0, 0.7),
-        2px 0 5px rgba(0, 0, 0, 0.6),
-        inset 1px 0 1px rgba(255, 255, 255, 0.22),
-        inset -2px 0 3px rgba(0, 0, 0, 0.55);
+    /* =====================================================================
+       1. THEME TOKENS (Dark graphite, Light warm paper, Night emerald)
+       ===================================================================== */
+    :root {
+      color-scheme: dark;
+      --bg: #0e0e11;
+      --tx: #f2efe9;
+      --dim: #8d8a84;
+      --chip: #1b1b20;
+      --chipb: rgba(255, 255, 255, 0.12);
+      --acc: #f2a33a;
+      --acc-tx: #1b1202;
+      --panel: #17171b;
+      --sheet: #17130f;
+      --stx: #f3ece2;
+      --cab-bg: linear-gradient(#1d130b, #120c07);
+      --cab-border: #3b2818;
+      --plank: linear-gradient(#7a5533, #3a2616);
+      --led: rgba(255, 190, 110, 0.36);
+      --danger: #ef4444;
     }
 
-    .game-spine:hover {
-      transform: translateY(-6px) scale(1.02);
-      z-index: 12;
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #ece7df;
+      --tx: #1b1713;
+      --dim: #6f665b;
+      --chip: rgba(255, 255, 255, 0.72);
+      --chipb: rgba(0, 0, 0, 0.12);
+      --acc: #d98a1c;
+      --acc-tx: #ffffff;
+      --panel: #f7f3ed;
+      --sheet: #1d1814;
+      --stx: #f3ece2;
+      --cab-bg: linear-gradient(#261a10, #160e08);
+      --cab-border: #593f28;
+      --plank: linear-gradient(#8e653f, #4c331e);
+      --led: rgba(255, 204, 130, 0.42);
     }
 
-    /* Currently playing games slightly pulled forward with spotlight */
-    .game-spine.is-playing {
-      transform: translateY(-4px);
-      box-shadow:
-        0 0 16px rgba(245, 158, 11, 0.45),
-        -3px 0 8px rgba(0, 0, 0, 0.85),
-        3px 0 8px rgba(0, 0, 0, 0.85),
-        inset 0 0 0 1px rgba(251, 191, 36, 0.55);
-    }
-
-    /* Matte plastic texture for Standard / Deluxe */
-    .edition-matte::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
-      background-size: 3px 3px;
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    /* Steelbook metallic sheen */
-    .edition-steelbook::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.28) 46%, rgba(255,255,255,0.02) 56%, rgba(255,255,255,0.14) 100%);
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    /* Big Box retro cardboard crease & grain */
-    .edition-bigbox {
-      border-left: 2px solid rgba(255, 240, 210, 0.28);
-      border-right: 2px solid rgba(0, 0, 0, 0.7);
-      box-shadow:
-        -3px 0 6px rgba(0, 0, 0, 0.8),
-        2px 0 6px rgba(0, 0, 0, 0.65),
-        inset 3px 0 0 rgba(0, 0, 0, 0.18),
-        inset -3px 0 0 rgba(255, 255, 255, 0.08);
+    :root[data-theme="emerald"] {
+      color-scheme: dark;
+      --bg: #081210;
+      --tx: #e8f3f0;
+      --dim: #7fa098;
+      --chip: #0f211d;
+      --chipb: rgba(167, 243, 208, 0.14);
+      --acc: #34d399;
+      --acc-tx: #052e1e;
+      --panel: #0d1d19;
+      --sheet: #0c1815;
+      --stx: #e8f3f0;
+      --cab-bg: linear-gradient(#12201b, #09120f);
+      --cab-border: #1e3b31;
+      --plank: linear-gradient(#315247, #172a23);
+      --led: rgba(52, 211, 153, 0.28);
     }
 
     * {
@@ -77,2544 +71,1738 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
     body {
       margin: 0;
-      background-color: #0b0c0e;
-      color: #f3f4f6;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--tx);
+      font: 14px/1.35 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .font-display {
-      font-family: 'Space Grotesk', sans-serif;
+    /* =====================================================================
+       2. HEADER, ACTION BAR & FILTER CHIPS
+       ===================================================================== */
+    header {
+      padding: 12px 14px 8px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+      border-bottom: 1px solid var(--chipb);
     }
 
-    .font-spine {
-      font-family: 'Oswald', sans-serif;
+    .hdr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Hide scrollbars cleanly while keeping scrollability */
-    .no-scrollbar::-webkit-scrollbar {
+    h1 {
+      margin: 0;
+      font: 700 24px/1 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    h1 small {
+      color: var(--acc);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+      color: var(--tx);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font: 600 12px/1 'Inter', system-ui, sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn.primary {
+      background: var(--acc);
+      color: var(--acc-tx);
+      border-color: transparent;
+    }
+
+    .search-wrap {
+      margin-top: 8px;
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    .search-wrap.open {
+      display: flex;
+      gap: 6px;
+    }
+
+    .search-wrap input {
+      flex: 1;
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+      color: var(--tx);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--acc);
+    }
+
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
       scrollbar-width: none;
     }
 
-    /* Realistic wooden cabinet & LED shelf lighting */
-    .cabinet-shell {
-      background:
-        linear-gradient(90deg, #1b130e 0%, #2d2018 18px, #161417 24px, #161417 calc(100% - 24px), #2d2018 calc(100% - 18px), #1b130e 100%);
-      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.85);
+    .chips::-webkit-scrollbar {
+      display: none;
     }
 
-    .shelf-bay {
-      position: relative;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0.05) 48%, rgba(10, 10, 12, 0.72) 100%),
-        linear-gradient(180deg, #1d1815 0%, #131215 100%);
-      border-top: 2px solid rgba(251, 191, 36, 0.45);
-      box-shadow:
-        inset 0 12px 24px -6px rgba(245, 158, 11, 0.34),
-        inset 0 -18px 24px -8px rgba(0, 0, 0, 0.92);
-    }
-
-    /* Warm LED strip at top of each shelf */
-    .shelf-led-strip {
-      position: absolute;
-      top: 0;
-      left: 16px;
-      right: 16px;
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(245,158,11,0.15) 0%, rgba(253,224,71,0.95) 20%, rgba(253,224,71,0.95) 80%, rgba(245,158,11,0.15) 100%);
-      box-shadow: 0 2px 14px 3px rgba(245, 158, 11, 0.65);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* Wooden plank below each row */
-    .shelf-plank {
-      height: 18px;
-      background: linear-gradient(180deg, #543b2c 0%, #3b281d 45%, #231710 100%);
-      border-top: 1px solid rgba(255, 224, 178, 0.18);
-      box-shadow:
-        0 10px 18px rgba(0, 0, 0, 0.8),
-        inset 0 2px 3px rgba(255, 255, 255, 0.08);
-      position: relative;
-      z-index: 15;
-    }
-
-    /* Game Spine 3D & Tactile Styling */
-    .game-spine {
-      position: relative;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, filter 0.3s ease;
-      transform-origin: bottom center;
+    .chips button {
+      flex: none;
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+      color: var(--tx);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font: 500 13px/1 'Inter', system-ui, sans-serif;
       cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .chips button.on {
+      border-color: var(--acc);
+      color: var(--acc);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       3. WOODEN BOOKCASE & SOLID-COLORED SPINES
+       ===================================================================== */
+    .cab {
+      margin: 10px 10px 16px;
+      padding: 6px 8px 14px;
+      border-radius: 10px;
+      background: var(--cab-bg);
+      box-shadow: inset 0 0 0 5px var(--cab-border), 0 8px 24px #0006;
+    }
+
+    .row {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      padding: 22px 6px 0;
+      min-height: 158px;
+      margin-bottom: 12px;
+    }
+
+    /* Soft warm top LED backlighting */
+    .row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 28px;
+      background: linear-gradient(var(--led), transparent);
+      pointer-events: none;
+    }
+
+    /* Wooden shelf plank */
+    .row::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: -10px;
+      height: 10px;
+      background: var(--plank);
+      box-shadow: 0 5px 9px #000a;
+    }
+
+    .sp {
+      position: relative;
+      flex: none;
+      width: var(--w, 100%);
+      height: var(--h, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0 4px;
+      border-radius: 2px;
+      cursor: pointer;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.14), transparent 32%, rgba(0, 0, 0, 0.38)),
+        linear-gradient(var(--c1), var(--c2));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
       user-select: none;
-      border-radius: 3px 3px 1px 1px;
+    }
+
+    .sp.pull {
+      transform: translateY(-10px);
+    }
+
+    /* Currently playing: warm subtle highlight on spine */
+    .sp.playing {
       box-shadow:
-        -2px 0 4px rgba(0, 0, 0, 0.7),
-        2px 0 5px rgba(0, 0, 0, 0.6),
-        inset 1px 0 1px rgba(255, 255, 255, 0.24),
-        inset -2px 0 3px rgba(0, 0, 0, 0.55);
+        inset 0 0 0 1px rgba(242, 163, 58, 0.65),
+        0 0 12px rgba(242, 163, 58, 0.28);
+      filter: brightness(1.08);
     }
 
-    .game-spine:hover {
-      transform: translateY(-6px) scale(1.02);
-      z-index: 12;
-    }
-
-    /* Currently playing games slightly pulled forward with spotlight */
-    .game-spine.is-playing {
-      transform: translateY(-4px);
-      box-shadow:
-        0 0 16px rgba(245, 158, 11, 0.45),
-        -3px 0 8px rgba(0, 0, 0, 0.85),
-        3px 0 8px rgba(0, 0, 0, 0.85),
-        inset 0 0 0 1px rgba(251, 191, 36, 0.55);
-    }
-
-    /* Steelbook metallic sheen */
-    .edition-steelbook::after {
-      content: '';
+    /* Backlog: subtle diagonal plastic wrap sheen */
+    .sp.sealed::after {
+      content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, rgba(255,255,255,0) 20%, rgba(255,255,255,0.22) 48%, rgba(255,255,255,0) 75%);
+      background: linear-gradient(100deg, transparent 34%, rgba(255, 255, 255, 0.22) 50%, transparent 66%);
       pointer-events: none;
-      border-radius: inherit;
     }
 
-    /* Big Box retro cardboard crease */
-    .edition-bigbox {
-      border-left: 2px solid rgba(255, 240, 210, 0.25);
-      border-right: 2px solid rgba(0, 0, 0, 0.65);
+    /* Done: slightly dimmed spine */
+    .sp.done {
+      filter: brightness(0.86);
     }
 
-    .vertical-title {
+    .sp i {
+      font: 700 11px/20px 'Inter', sans-serif;
+      font-style: normal;
+      width: 100%;
+      height: 20px;
+      text-align: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .sp b {
       writing-mode: vertical-rl;
-      text-orientation: mixed;
-      letter-spacing: 0.06em;
+      transform: rotate(180deg);
+      font: 700 14px 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #f3ece2;
+      margin: auto 0;
+      white-space: nowrap;
+      max-height: 76%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Pulled-out 3D Front Cover Box */
-    .pulled-box-3d {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow:
-        -12px 14px 28px rgba(0, 0, 0, 0.85),
-        0 0 28px rgba(245, 158, 11, 0.28);
+    .sp u {
+      text-decoration: none;
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.03em;
     }
 
-    .pulled-box-spine-edge {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: -14px;
-      width: 14px;
-      transform-origin: right center;
-      transform: skewY(-18deg);
-      filter: brightness(0.72);
-      border-radius: 3px 0 0 3px;
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--dim);
+      font-size: 14px;
     }
 
-    /* Realistic CD/DVD Optical Disc */
-    .optical-disc {
-      position: relative;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at center, transparent 15%, rgba(20, 22, 28, 0.95) 15.5%, rgba(20, 22, 28, 0.95) 23%, transparent 23.5%),
-        conic-gradient(
-          from 25deg,
-          rgba(255,255,255,0.08) 0deg,
-          rgba(56,189,248,0.28) 45deg,
-          rgba(245,158,11,0.32) 95deg,
-          rgba(255,255,255,0.12) 140deg,
-          rgba(168,85,247,0.28) 205deg,
-          rgba(52,211,153,0.25) 270deg,
-          rgba(255,255,255,0.08) 360deg
-        ),
-        #1e2129;
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.75),
-        inset 0 0 0 2px rgba(255, 255, 255, 0.16),
-        inset 0 0 24px rgba(0, 0, 0, 0.65);
-      cursor: grab;
+    .foot {
+      margin: 0 14px 32px;
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       4. FULLSCREEN 6-SIDED 3D BOX VIEWER OVERLAY
+       ===================================================================== */
+    .ov {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      background: rgba(8, 8, 11, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+      color: var(--stx);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .ov.on {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      gap: 8px;
+    }
+
+    .top button {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--stx);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font: 500 13px/1 'Inter', system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .stage {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      perspective: 960px;
       touch-action: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      --W: 176px;
+      --H: 252px;
+      --D: 26px;
+      overflow: hidden;
     }
 
-    .optical-disc:active {
-      cursor: grabbing;
+    .ov:not(.on) .stage,
+    .ov.out .stage {
+      transform: scale(0.62);
+      opacity: 0;
     }
 
-    .disc-center-ring {
+    .box {
+      position: relative;
+      width: var(--W);
+      height: var(--H);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .f {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 31%;
-      height: 31%;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: radial-gradient(circle, #0e1014 44%, rgba(255,255,255,0.28) 46%, rgba(30,34,42,0.85) 68%, rgba(255,255,255,0.35) 100%);
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.9);
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .front,
+    .back {
+      inset: 0;
+      border-radius: 3px;
+    }
+
+    .front {
+      transform: translateZ(calc(var(--D) / 2));
+      background: linear-gradient(160deg, var(--c1), var(--c2));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .back {
+      transform: rotateY(180deg) translateZ(calc(var(--D) / 2));
+      background: #dbd2c5;
+      color: #231d16;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .left,
+    .right {
+      width: var(--D);
+      height: 100%;
+      left: calc(50% - var(--D) / 2);
+    }
+
+    .left {
+      transform: rotateY(-90deg) translateZ(calc(var(--W) / 2));
+    }
+
+    .right {
+      transform: rotateY(90deg) translateZ(calc(var(--W) / 2));
+      background: var(--c2);
+    }
+
+    .top3,
+    .bot3 {
+      width: 100%;
+      height: var(--D);
+      top: calc(50% - var(--D) / 2);
+      background: var(--c2);
+    }
+
+    .top3 {
+      transform: rotateX(90deg) translateZ(calc(var(--H) / 2));
+    }
+
+    .bot3 {
+      transform: rotateX(-90deg) translateZ(calc(var(--H) / 2));
+    }
+
+    /* Front cover real art + fallback */
+    .front .cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .front .art {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 38%, rgba(255, 255, 255, 0.2), transparent 46%),
+        radial-gradient(circle at 20% 80%, rgba(0, 0, 0, 0.48), transparent 60%);
+      z-index: 0;
+    }
+
+    .front .tab {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font: 700 12px 'Inter', sans-serif;
+      color: #fff;
+      z-index: 3;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .front .fallback-copy {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .front h2 {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 34px;
+      margin: 0;
+      font: 700 26px/1 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      color: #fff;
+    }
+
+    .front p {
+      position: absolute;
+      left: 12px;
+      bottom: 14px;
+      margin: 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Dynamic radial glare driven by drag & gyroscope */
+    .front .glare {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.52), transparent 54%);
+      mix-blend-mode: soft-light;
       pointer-events: none;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 14px rgba(245, 158, 11, 0.45); }
-      50% { box-shadow: 0 0 26px rgba(245, 158, 11, 0.85); }
+    /* Sealed plastic wrap + yellow sticker */
+    .wrap {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.14), transparent 40%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0.08));
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.28);
+      pointer-events: none;
     }
 
-    .shuffle-highlight {
-      animation: pulseGlow 1.2s infinite ease-in-out;
+    .wrap em {
+      position: absolute;
+      left: 10px;
+      top: 34px;
+      background: #e7c84a;
+      color: #241c06;
+      font: 700 10px/1 'Inter', sans-serif;
+      font-style: normal;
+      padding: 5px 7px;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+      transform: rotate(-6deg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
     }
 
-    /* Device-orientation tilt for the pulled-out game case */
-    .pulled-box-3d {
-      transform: perspective(900px) rotateX(var(--box-tilt-x, 0deg)) rotateY(var(--box-tilt-y, 0deg));
-      transform-style: preserve-3d;
-      transition: transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1);
-    }
-    .pulled-box-3d.is-motion-active {
-      transition: transform 90ms linear;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .pulled-box-3d { transition: none !important; }
+    .box.sealed .wrap {
+      display: block;
     }
 
-    /* Theme overrides: preserve the wooden cabinet and per-game cover artwork. */
-    body[data-theme="light"] {
-      background: #e9ebef !important;
-      color: #20232a !important;
-    }
-    body[data-theme="light"] #appShell {
-      background: #f7f8fa !important;
-      color: #20232a !important;
-      border-color: #d7dbe2 !important;
-      box-shadow: 0 0 50px rgba(20,25,35,.12) !important;
-    }
-    body[data-theme="light"] #appShell header,
-    body[data-theme="light"] #appShell nav {
-      background: rgba(248,249,251,.96) !important;
-      border-color: #d9dde5 !important;
-    }
-    body[data-theme="light"] #appShell [class*="bg-[#121316]"],
-    body[data-theme="light"] #appShell [class*="bg-[#1a1c22]"],
-    body[data-theme="light"] #appShell [class*="bg-[#1c1e24]"],
-    body[data-theme="light"] #appShell [class*="bg-[#17191f]"],
-    body[data-theme="light"] #appShell [class*="bg-[#13151a]"],
-    body[data-theme="light"] #appShell [class*="bg-[#22252e]"],
-    body[data-theme="light"] #appShell [class*="bg-[#23262f]"],
-    body[data-theme="light"] #appShell [class*="bg-[#252832]"],
-    body[data-theme="light"] #appShell [class*="bg-[#1a1c24]"],
-    body[data-theme="light"] #appShell [class*="bg-[#20232b]"],
-    body[data-theme="light"] #appShell [class*="bg-[#181a20]"],
-    body[data-theme="light"] #appShell [class*="bg-[#1e2028]"] {
-      background-color: #ffffff !important;
-      color: #252a33 !important;
-    }
-    body[data-theme="light"] #appShell [class*="text-gray-100"],
-    body[data-theme="light"] #appShell [class*="text-gray-200"],
-    body[data-theme="light"] #appShell [class*="text-gray-300"],
-    body[data-theme="light"] #appShell [class*="text-white"] {
-      color: #303641 !important;
-    }
-    body[data-theme="light"] #appShell [class*="text-gray-400"],
-    body[data-theme="light"] #appShell [class*="text-gray-500"] {
-      color: #687180 !important;
-    }
-    body[data-theme="light"] #appShell [class*="border-white/"] {
-      border-color: #dce1e8 !important;
-    }
-    body[data-theme="light"] #appShell input,
-    body[data-theme="light"] #appShell textarea,
-    body[data-theme="light"] #appShell select {
-      background-color: #fff !important;
-      color: #252a33 !important;
-      border-color: #d5dae2 !important;
-    }
-    body[data-theme="light"] #appShell .cabinet-shell {
-      /* Keep the collector's wooden shelf identity in every theme. */
-      background: linear-gradient(90deg, #5b4030 0%, #79583f 18px, #30251f 24px, #30251f calc(100% - 24px), #79583f calc(100% - 18px), #5b4030 100%) !important;
-    }
-    body[data-theme="oled"] {
-      background: #000 !important;
-      color: #f5f5f5 !important;
-    }
-    body[data-theme="oled"] #appShell {
-      background: #050505 !important;
-      border-color: #171717 !important;
-      box-shadow: none !important;
-    }
-    body[data-theme="oled"] #appShell header,
-    body[data-theme="oled"] #appShell nav {
-      background: rgba(5,5,5,.96) !important;
-    }
-    body[data-theme="oled"] #appShell [class*="bg-[#121316]"],
-    body[data-theme="oled"] #appShell [class*="bg-[#1a1c22]"],
-    body[data-theme="oled"] #appShell [class*="bg-[#1c1e24]"],
-    body[data-theme="oled"] #appShell [class*="bg-[#17191f]"],
-    body[data-theme="oled"] #appShell [class*="bg-[#13151a]"] {
-      background-color: #050505 !important;
+    /* Done/worn subtle scratched overlay */
+    .box.worn .front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background:
+        repeating-linear-gradient(115deg, transparent 0 7px, rgba(255, 255, 255, 0.06) 7px 8px),
+        radial-gradient(circle, transparent 54%, rgba(0, 0, 0, 0.42));
+      pointer-events: none;
     }
 
+    .back h3 {
+      margin: 0 0 6px;
+      font: 700 22px/1 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .back p {
+      margin: 0 0 5px;
+      font-size: 12px;
+    }
+
+    .back .nt {
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0, 0, 0, 0.2);
+      font-size: 12px;
+      font-style: italic;
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-wrap;
+    }
+
+    /* Bottom sheet controls inside 3D viewer */
+    .sheet {
+      background: var(--sheet);
+      border-radius: 18px 18px 0 0;
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .seg {
+      display: flex;
+      gap: 8px;
+    }
+
+    .seg button {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--stx);
+      border-radius: 10px;
+      padding: 9px 4px;
+      font: 500 13px/1 'Inter', system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .seg button.on {
+      border-color: var(--acc);
+      color: var(--acc);
+      font-weight: 600;
+    }
+
+    .sheet textarea {
+      width: 100%;
+      height: 54px;
+      resize: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--stx);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .sheet textarea:focus {
+      border-color: var(--acc);
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sheet .flip {
+      flex: 1;
+      border: 0;
+      background: var(--acc);
+      color: var(--acc-tx);
+      font: 700 14px/1 'Inter', system-ui, sans-serif;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .sheet .del-btn {
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 0 14px;
+      font: 600 13px/1 'Inter', system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       5. MODALS (Add Game, Backup Export/Import, Confirm Dialog)
+       ===================================================================== */
+    .modal-ov {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-ov.on {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--panel);
+      color: var(--tx);
+      border: 1px solid var(--chipb);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-hdr h2 {
+      margin: 0;
+      font: 700 20px/1 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--dim);
+      font-weight: 500;
+    }
+
+    .field input,
+    .field select {
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+      color: var(--tx);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--acc);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cover-preview-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cover-thumb {
+      width: 54px;
+      height: 78px;
+      border-radius: 6px;
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .color-row input[type="color"] {
+      padding: 2px;
+      height: 36px;
+      width: 52px;
+      cursor: pointer;
+    }
+
+    .modal-btn {
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+      color: var(--tx);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font: 600 13px/1 'Inter', sans-serif;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .modal-btn.primary {
+      background: var(--acc);
+      color: var(--acc-tx);
+      border-color: transparent;
+    }
+
+    .modal-btn.danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1d1e24;
+      color: #f3ece2;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 40;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.on {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
-<body class="min-h-screen flex justify-center bg-[#0b0c0e] text-gray-100">
+<body>
 
-  <!-- Main App Container: Mobile-first centered frame on desktop, expandable to full width -->
-  <div id="appShell" class="w-full max-w-[460px] min-h-screen bg-[#121316] flex flex-col relative shadow-[0_0_60px_rgba(0,0,0,0.9)] border-x border-white/5 transition-all duration-300">
-
-    <!-- Top App Header -->
-    <header class="sticky top-0 z-30 bg-[#121316]/95 backdrop-blur-md border-b border-white/10 px-4 pt-3.5 pb-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <!-- Brand / Shelf Title -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
-            <i class="fa-solid fa-compact-disc text-[#121316] text-base"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 class="font-display font-bold text-base sm:text-lg tracking-wide text-gray-100 truncate">МОЯ ПОЛКА</h1>
-              <span id="gameCountBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">0</span>
-            </div>
-            <p class="text-[11px] text-gray-400 truncate">Цифровая витрина ПК-изданий</p>
-          </div>
-        </div>
-
-        <!-- Action Icons -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="refreshAllCoversBtn" title="Обновить все обложки" class="w-9 h-9 rounded-xl bg-[#1c1e24] hover:bg-[#252830] border border-white/10 flex items-center justify-center text-amber-400 transition">
-            <i id="refreshAllCoversIcon" class="fa-solid fa-wand-magic-sparkles text-xs"></i>
-          </button>
-
-          <button id="toggleSearchBtn" title="Поиск игры" class="w-9 h-9 rounded-xl bg-[#1c1e24] hover:bg-[#252830] border border-white/10 flex items-center justify-center text-gray-300 transition">
-            <i class="fa-solid fa-magnifying-glass text-sm"></i>
-          </button>
-
-          <!-- View Toggle: Корешки / Витрина -->
-          <div class="bg-[#1c1e24] p-0.5 rounded-xl border border-white/10 flex items-center">
-            <button id="viewSpinesBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-500 text-[#121316]" title="Вид: Корешки">
-              <i class="fa-solid fa-bars-staggered mr-1"></i>Корешки
-            </button>
-            <button id="viewShowcaseBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-gray-200" title="Вид: Витрина">
-              <i class="fa-solid fa-table-cells-large mr-1"></i>Витрина
-            </button>
-          </div>
-
-          <!-- Desktop Width Expand Toggle -->
-          <button id="toggleWidthBtn" title="На всю ширину / Мобильный вид" class="hidden md:flex w-9 h-9 rounded-xl bg-[#1c1e24] hover:bg-[#252830] border border-white/10 items-center justify-center text-gray-300 transition">
-            <i id="widthIcon" class="fa-solid fa-up-right-and-down-left-from-center text-xs"></i>
-          </button>
-
-          <!-- Appearance and language preferences -->
-          <div class="flex items-center gap-1">
-            <label class="sr-only" for="themeSelect">Цветовая схема</label>
-            <select id="themeSelect" aria-label="Цветовая схема" title="Цветовая схема" class="h-9 max-w-[82px] rounded-xl bg-[#1c1e24] text-[10px] text-gray-200 border border-white/10 px-1.5 focus:outline-none focus:border-amber-500">
-              <option value="dark">🌙 Dark</option>
-              <option value="light">☀️ Light</option>
-              <option value="oled">⬛ OLED</option>
-            </select>
-            <label class="sr-only" for="languageSelect">Язык</label>
-            <select id="languageSelect" aria-label="Язык" title="Язык интерфейса" class="h-9 max-w-[72px] rounded-xl bg-[#1c1e24] text-[10px] text-gray-200 border border-white/10 px-1.5 focus:outline-none focus:border-amber-500">
-              <option value="ru">RU</option>
-              <option value="be">BE</option>
-              <option value="en">EN</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Collapsible Search Input -->
-      <div id="searchBarWrapper" class="hidden mt-2.5">
-        <div class="relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Найти игру по названию, тегу или году..."
-            class="w-full bg-[#1c1e24] text-sm text-gray-100 placeholder-gray-500 pl-8 pr-8 py-2 rounded-xl border border-white/10 focus:outline-none focus:border-amber-500/60"
-          />
-          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xs p-1">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Filter Pills Row -->
-      <div id="filterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 pb-0.5">
-        <!-- Rendered via JS -->
-      </div>
-    </header>
-
-    <!-- Main Shelf Viewport -->
-    <main class="flex-1 pb-24">
-      <!-- Shelf Mode: Wooden Shelves with LED Backlighting -->
-      <div id="shelfCabinet" class="cabinet-shell min-h-full">
-        <!-- Shelves rendered dynamically via JS -->
-      </div>
-
-      <!-- Showcase Grid Mode: Front Covers Gallery -->
-      <div id="showcaseGrid" class="hidden p-4 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-        <!-- Front cover cards rendered dynamically via JS -->
-      </div>
-
-      <!-- Empty State -->
-      <div id="emptyState" class="hidden py-20 px-6 text-center">
-        <div class="w-16 h-16 rounded-2xl bg-[#1c1e24] border border-white/10 flex items-center justify-center mx-auto mb-4 text-amber-500/80">
-          <i class="fa-solid fa-box-open text-2xl"></i>
-        </div>
-        <h3 class="font-display font-bold text-lg text-gray-200 mb-1">На этой полке пусто</h3>
-        <p class="text-sm text-gray-400 mb-5">Попробуйте сбросить фильтры или добавьте новое цифровое издание в коллекцию.</p>
-        <button id="resetFiltersBtn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#121316] font-semibold text-sm transition">
-          Показать все игры
-        </button>
-      </div>
-    </main>
-
-    <!-- Floating Bottom Action Dock -->
-    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[436px] z-30 bg-[#1a1c22]/95 backdrop-blur-lg border border-white/10 rounded-2xl px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.85)] flex items-center justify-between gap-2">
-      <button id="randomPickBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-[#242730] hover:bg-[#2d313d] active:scale-[0.98] border border-amber-500/30 text-amber-400 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-        <i class="fa-solid fa-dice text-base"></i>
-        <span>Случайная игра</span>
-      </button>
-
-      <button id="openAddModalBtn" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-[0.98] text-[#121316] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/25 transition shrink-0">
-        <i class="fa-solid fa-plus"></i>
-        <span>Добавить</span>
-      </button>
-    </nav>
-
-    <!-- ========================================================= -->
-    <!-- POPOVER: Random Game Shuffle Filter ("Случайная игра")    -->
-    <!-- ========================================================= -->
-    <div id="randomPopoverBackdrop" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="w-full max-w-[400px] bg-[#1a1c22] border border-white/15 rounded-2xl p-5 shadow-2xl">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
-              <i class="fa-solid fa-shuffle"></i>
-            </span>
-            <h3 class="font-display font-bold text-base text-white">Достать игру на вечер</h3>
-          </div>
-          <button id="closeRandomPopoverBtn" class="text-gray-400 hover:text-white p-1.5">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <p class="text-xs text-gray-400 mb-3.5">Выберите откуда вытянуть случайную коробку с полки:</p>
-
-        <div class="grid grid-cols-2 gap-2 mb-4">
-          <button data-random-scope="backlog" class="random-scope-btn active-scope px-3 py-2.5 rounded-xl border border-amber-500 bg-amber-500/15 text-amber-300 text-xs font-semibold text-left">
-            <i class="fa-solid fa-hourglass-half mr-1.5"></i>Из бэклога
-          </button>
-          <button data-random-scope="all" class="random-scope-btn px-3 py-2.5 rounded-xl border border-white/10 bg-[#23262f] text-gray-300 text-xs font-semibold text-left">
-            <i class="fa-solid fa-layer-group mr-1.5"></i>Со всей полки
-          </button>
-          <button data-random-scope="playing" class="random-scope-btn px-3 py-2.5 rounded-xl border border-white/10 bg-[#23262f] text-gray-300 text-xs font-semibold text-left">
-            <i class="fa-solid fa-play mr-1.5"></i>Из начатых
-          </button>
-          <button data-random-scope="short" class="random-scope-btn px-3 py-2.5 rounded-xl border border-white/10 bg-[#23262f] text-gray-300 text-xs font-semibold text-left">
-            <i class="fa-solid fa-bolt mr-1.5"></i>Свежие (&lt; 5 ч)
-          </button>
-        </div>
-
-        <button id="executeRandomPickBtn" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#121316] font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-amber-500/20">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>Вытянуть коробку!</span>
-        </button>
+  <!-- Top Header & Controls -->
+  <header>
+    <div class="hdr-top">
+      <h1><span data-i18n="appTitle">МОЯ ПОЛКА</span><small id="cnt"></small></h1>
+      <div class="hdr-actions">
+        <button class="icon-btn" id="searchToggleBtn" title="Search">🔍</button>
+        <button class="icon-btn" id="randomBtn" title="Random">🎲</button>
+        <button class="icon-btn" id="themeBtn" title="Theme">🌙</button>
+        <button class="icon-btn" id="langBtn" title="Language">RU</button>
+        <button class="icon-btn" id="backupBtn" title="Backup">💾</button>
+        <button class="icon-btn primary" id="addBtn">+ <span data-i18n="addShort">Добавить</span></button>
       </div>
     </div>
+    <div class="search-wrap" id="searchWrap">
+      <input type="search" id="searchInput" data-i18n-placeholder="searchPh" placeholder="Поиск по названию или жанру…" />
+      <button class="icon-btn" id="searchClearBtn">✕</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </header>
 
-    <!-- ========================================================= -->
-    <!-- DRAWER / MODAL 1: Pulled-Out 3D Box Preview               -->
-    <!-- ========================================================= -->
-    <div id="boxPreviewModal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="w-full max-w-[400px] bg-gradient-to-b from-[#20232b] to-[#141519] border border-white/15 rounded-3xl p-5 shadow-2xl relative">
-        <!-- Top Bar -->
-        <div class="flex items-center justify-between mb-2">
-          <span id="previewEditionBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
-            Standard Edition
-          </span>
-          <button id="closeBoxPreviewBtn" title="Закрыть предпросмотр" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-300 transition">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
+  <!-- Main Bookcase Container -->
+  <main id="shelves"></main>
+  <p class="foot" id="footHint"></p>
 
-        <!-- 3D Pulled Box Visual (2:3 Aspect Ratio with Real Cover Art) -->
-        <div class="flex flex-col items-center justify-center my-2 py-2 gap-2">
-          <div id="pulledBox3D" class="pulled-box-3d w-[204px] h-[306px] rounded-r-xl rounded-l-sm overflow-visible relative select-none" style="will-change: transform;">
-
-            <!-- Left 3D Solid Spine Thickness -->
-            <div id="pulledBoxSpineEdge" class="pulled-box-spine-edge"></div>
-
-            <!-- Front Cover Box -->
-            <div id="pulledBoxFront" class="w-full h-full rounded-r-xl rounded-l-sm overflow-hidden flex flex-col justify-between p-3.5 border border-white/25 relative bg-[#181a20]">
-              <!-- Real Cover Image Layer -->
-              <img id="previewCoverImg" src="" alt="" class="absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-300" />
-
-              <!-- Fallback Typography Layer (shown if cover image fails) -->
-              <div id="previewFallbackLayer" class="hidden absolute inset-0 z-0 flex flex-col items-center justify-center p-4 text-center">
-                <div id="previewCoverIcon" class="w-14 h-14 mx-auto mb-2.5 rounded-2xl bg-black/35 backdrop-blur-xs border border-white/20 flex items-center justify-center text-2xl text-white shadow-inner">
-                  <i class="fa-solid fa-dragon"></i>
-                </div>
-                <h2 id="previewGameTitle" class="font-spine font-bold text-2xl uppercase leading-tight tracking-wide text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                  BALDUR'S GATE 3
-                </h2>
-              </div>
-
-              <!-- Subtle top/bottom vignette & plastic case gloss -->
-              <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-transparent to-black/80 pointer-events-none z-[1]"></div>
-              <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/20 pointer-events-none z-[1]"></div>
-
-              <!-- Platform Top Header -->
-              <div class="relative z-10 flex items-center justify-between">
-                <span id="previewPlatformPill" class="px-2.5 py-1 rounded-md text-[11px] font-bold flex items-center gap-1.5 shadow-md backdrop-blur-xs">
-                  <!-- Icon + Name -->
-                </span>
-                <span id="previewYearText" class="text-xs font-bold text-white/90 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
-                  2023
-                </span>
-              </div>
-
-              <!-- Bottom Box Strip -->
-              <div class="relative z-10 pt-2">
-                <p id="previewBottomTitle" class="font-spine font-bold text-base uppercase tracking-wide text-white leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] mb-1.5 line-clamp-1">
-                  BALDUR'S GATE 3
-                </p>
-                <div class="flex items-center justify-between text-[11px] font-semibold text-white/95 pt-1.5 border-t border-white/20">
-                  <span id="previewStatusLabel">Пройдено</span>
-                  <span id="previewHoursLabel">142 ч.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button id="enableMotionBtn" type="button" class="text-[11px] text-gray-400 hover:text-amber-400 transition inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 bg-white/5">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-            <span id="motionButtonLabel">Включить наклон телефона</span>
-          </button>
-        </div>
-
-        <!-- Quick Meta & Tags -->
-        <div id="previewTagsRow" class="flex flex-wrap justify-center gap-1.5 mt-3 mb-4">
-          <!-- Tags injected via JS -->
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex items-center gap-2.5">
-          <button id="openInsideCaseBtn" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-[#121316] font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition">
-            <i class="fa-solid fa-book-open"></i>
-            <span>Открыть коробку</span>
-          </button>
-          <button id="cycleStatusQuickBtn" title="Быстро сменить статус" class="py-3 px-3.5 rounded-xl bg-[#252832] hover:bg-[#2f3340] border border-white/10 text-gray-200 text-sm font-semibold transition">
-            <i class="fa-solid fa-arrows-rotate"></i>
-          </button>
-        </div>
+  <!-- 6-Sided 3D Box Viewer Overlay -->
+  <div class="ov" id="ov">
+    <div class="top">
+      <button id="x"></button>
+      <button id="tl"></button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="box" id="box"></div>
+    </div>
+    <div class="sheet">
+      <div class="seg" id="seg">
+        <button data-s="backlog"></button>
+        <button data-s="playing"></button>
+        <button data-s="done"></button>
+      </div>
+      <textarea id="note"></textarea>
+      <div class="sheet-actions">
+        <button class="flip" id="flip"></button>
+        <button class="del-btn" id="delGameBtn">🗑</button>
       </div>
     </div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 2: Inside the Opened Game Case (Notes + Disc)       -->
-    <!-- ========================================================= -->
-    <div id="insideCaseModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-      <div class="w-full max-w-[780px] max-h-[92vh] overflow-y-auto bg-[#17191f] border border-white/15 rounded-3xl shadow-2xl relative">
-        <!-- Case Header -->
-        <div class="sticky top-0 z-20 bg-[#17191f]/95 backdrop-blur-md border-b border-white/10 px-5 py-3.5 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span id="casePlatformBadge" class="px-2 py-0.5 rounded text-[11px] font-bold shrink-0">Steam</span>
-            <h3 id="caseTitle" class="font-display font-bold text-base sm:text-lg text-white truncate">GAME TITLE</h3>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="deleteGameBtn" title="Удалить игру с полки" class="w-8 h-8 rounded-full bg-red-500/10 hover:bg-red-500/25 border border-red-500/30 flex items-center justify-center text-red-400 transition">
-              <i class="fa-solid fa-trash-can text-xs"></i>
-            </button>
-            <button id="closeInsideCaseBtn" title="Закрыть коробку" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-300 transition">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Two-Half Open Case Layout (Left: Cover Jacket + Notes & Status | Right: Physical Disc) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/10">
-
-          <!-- LEFT HALF: Inside Cover Jacket, Status, Notes -->
-          <div class="p-5 flex flex-col justify-between gap-4 bg-gradient-to-br from-[#1b1d24] to-[#14151a]">
-            <!-- Cover Mini Jacket + Edition Info -->
-            <div class="flex items-center gap-3.5 bg-[#121316]/80 p-3 rounded-2xl border border-white/10">
-              <div id="caseMiniCoverWrap" class="w-16 h-24 rounded-lg overflow-hidden shrink-0 border border-white/20 shadow-lg relative bg-[#1e2028] flex items-center justify-center">
-                <img id="caseMiniCoverImg" src="" alt="" class="w-full h-full object-cover" />
-                <i id="caseMiniCoverFallbackIcon" class="hidden fa-solid fa-gamepad text-white/70 text-lg"></i>
-              </div>
-              <div class="min-w-0 flex-1 space-y-1.5">
-                <div>
-                  <span class="block text-[10px] text-gray-500 uppercase">Формат издания</span>
-                  <span id="caseEditionText" class="text-xs font-semibold text-amber-400">Deluxe Edition</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <div>
-                    <span class="block text-[10px] text-gray-500 uppercase">Год выхода</span>
-                    <span id="caseYearText" class="text-xs font-semibold text-gray-200">2023</span>
-                  </div>
-                  <div>
-                    <span class="block text-[10px] text-gray-500 uppercase">Корешок</span>
-                    <div class="flex items-center gap-1.5 mt-0.5">
-                      <span id="caseSpineColorDot" class="w-3.5 h-3.5 rounded-full border border-white/30 inline-block"></span>
-                      <button type="button" id="caseSyncSpineColorBtn" class="text-[10px] text-amber-400 hover:underline">Под обложку</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">Статус прохождения</label>
-              <div id="caseStatusSelector" class="grid grid-cols-2 gap-1.5">
-                <button data-status="Бэклог" class="case-status-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-white/10 bg-[#22252e] text-gray-300 transition">Бэклог</button>
-                <button data-status="Играю" class="case-status-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-white/10 bg-[#22252e] text-gray-300 transition">Играю</button>
-                <button data-status="Пройдено" class="case-status-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-white/10 bg-[#22252e] text-gray-300 transition">Пройдено</button>
-                <button data-status="Заброшено" class="case-status-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-white/10 bg-[#22252e] text-gray-300 transition">Заброшено</button>
-              </div>
-            </div>
-
-            <!-- Collector Personal Notes -->
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="caseNotesInput" class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-                  <i class="fa-solid fa-pen-nib text-amber-400 mr-1"></i>Заметки коллекционера
-                </label>
-                <span id="notesSavedToast" class="text-[11px] text-emerald-400 opacity-0 transition-opacity">Сохранено</span>
-              </div>
-              <textarea
-                id="caseNotesInput"
-                rows="3"
-                placeholder="Впечатления, билд персонажа, какие DLC установлены..."
-                class="w-full bg-[#121316] text-xs sm:text-sm text-gray-200 placeholder-gray-600 p-3 rounded-xl border border-white/10 focus:outline-none focus:border-amber-500/50 resize-none"
-              ></textarea>
-            </div>
-          </div>
-
-          <!-- RIGHT HALF: Interactive Optical Disc Tray -->
-          <div class="p-5 flex flex-col items-center justify-between bg-[#13151a] relative overflow-hidden">
-            <div class="w-full flex items-center justify-between text-[11px] text-gray-400 mb-2">
-              <span><i class="fa-solid fa-compact-disc text-amber-400 mr-1"></i>Оптический носитель</span>
-              <span class="text-gray-500">Покрутите диск пальцем</span>
-            </div>
-
-            <!-- Spinning Interactive Disc -->
-            <div class="relative my-2 flex items-center justify-center">
-              <!-- Circular Progress SVG Ring around Disc -->
-              <svg class="w-[216px] h-[216px] -rotate-90 pointer-events-none" viewBox="0 0 220 220">
-                <circle cx="110" cy="110" r="102" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="5" />
-                <circle id="discProgressCircle" cx="110" cy="110" r="102" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-dasharray="641" stroke-dashoffset="160" />
-              </svg>
-
-              <!-- The Disc itself -->
-              <div id="interactiveDisc" class="optical-disc w-[192px] h-[192px] absolute flex items-center justify-center">
-                <!-- Disc Printed Label with Real Cover Art -->
-                <div id="discArtOverlay" class="w-[86%] h-[86%] rounded-full flex flex-col items-center justify-between py-3.5 px-3 text-center border border-white/20 relative overflow-hidden">
-                  <img id="discCoverImg" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-85 pointer-events-none" />
-                  <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/75 pointer-events-none"></div>
-                  <span id="discPlatformLabel" class="relative z-10 text-[9px] font-bold uppercase tracking-widest text-white/95 bg-black/55 px-2 py-0.5 rounded-full">PC DISC</span>
-                  <span id="discTitleLabel" class="relative z-10 font-spine font-bold text-xs uppercase tracking-wider text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] line-clamp-1 px-2 mt-auto">GAME</span>
-                </div>
-                <div class="disc-center-ring"></div>
-              </div>
-            </div>
-
-            <!-- Playtime & Achievement Controls -->
-            <div class="w-full mt-3 space-y-2.5 bg-[#1a1c24] p-3.5 rounded-2xl border border-white/10">
-              <div class="flex items-center justify-between">
-                <span class="text-xs text-gray-400">Наиграно времени</span>
-                <div class="flex items-center gap-2">
-                  <button id="decreaseHoursBtn" class="w-6 h-6 rounded-md bg-white/5 hover:bg-white/15 text-xs text-gray-300">-</button>
-                  <span id="caseHoursValue" class="text-sm font-bold text-white min-w-[48px] text-center">45 ч.</span>
-                  <button id="increaseHoursBtn" class="w-6 h-6 rounded-md bg-white/5 hover:bg-white/15 text-xs text-gray-300">+</button>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex items-center justify-between text-xs mb-1">
-                  <span class="text-gray-400">Прогресс / Достижения</span>
-                  <span id="caseCompletionValue" class="font-bold text-amber-400">75%</span>
-                </div>
-                <input id="caseCompletionSlider" type="range" min="0" max="100" value="75" class="w-full accent-amber-500 h-1.5 bg-gray-700 rounded-lg cursor-pointer" />
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 3: Add New Game to Shelf ("+ Добавить")             -->
-    <!-- ========================================================= -->
-    <div id="addGameModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-4">
-      <form id="addGameForm" class="w-full max-w-[440px] max-h-[92vh] overflow-y-auto bg-[#1a1c22] border border-white/15 rounded-3xl p-5 shadow-2xl space-y-3.5">
-        <div class="flex items-center justify-between">
-          <h3 class="font-display font-bold text-lg text-white">Добавить издание на полку</h3>
-          <button type="button" id="closeAddModalBtn" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-300">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <!-- Game Title + Cover Search Button -->
-        <div>
-          <label class="block text-xs font-semibold text-gray-300 mb-1">Название игры *</label>
-          <div class="flex gap-2">
-            <input id="newTitleInput" type="text" required placeholder="Например: Mass Effect Legendary Edition" class="flex-1 bg-[#121316] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-amber-500" />
-            <button type="button" id="searchCoverBtn" class="px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-xs font-semibold shrink-0 flex items-center gap-1.5 transition">
-              <i id="searchCoverIcon" class="fa-solid fa-magnifying-glass"></i>
-              <span>Найти обложку</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Live Cover Preview & Search Candidates -->
-        <div class="bg-[#121316] border border-white/10 rounded-2xl p-3 space-y-2.5">
-          <div class="flex items-start gap-3">
-            <!-- 2:3 Poster Preview Box -->
-            <div id="newCoverPreviewBox" class="w-[74px] h-[110px] rounded-lg overflow-hidden border border-white/15 shrink-0 bg-[#1c1e26] flex items-center justify-center relative">
-              <img id="newCoverPreviewImg" src="" alt="" class="hidden w-full h-full object-cover" />
-              <div id="newCoverPlaceholder" class="text-center p-1.5">
-                <i class="fa-solid fa-image text-gray-600 text-lg mb-1 block"></i>
-                <span class="text-[9px] text-gray-500 leading-tight block">Постер 2:3</span>
-              </div>
-            </div>
-
-            <!-- Cover Controls: URL / File Upload / Auto Accent -->
-            <div class="flex-1 min-w-0 space-y-2">
-              <div class="flex items-center justify-between">
-                <span id="coverSearchStatusText" class="text-[11px] text-gray-400 truncate">Введите название для поиска</span>
-              </div>
-
-              <input
-                id="newCoverUrlInput"
-                type="url"
-                placeholder="Или вставьте прямой URL обложки..."
-                class="w-full bg-[#1a1c22] text-xs text-gray-200 placeholder-gray-500 px-2.5 py-1.5 rounded-lg border border-white/10 focus:outline-none focus:border-amber-500"
-              />
-
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-[#23262f] hover:bg-[#2c303b] border border-white/10 text-[11px] text-gray-200 font-medium inline-flex items-center gap-1 transition">
-                  <i class="fa-solid fa-upload text-amber-400"></i>
-                  <span>С устройства</span>
-                  <input id="newCoverFileInput" type="file" accept="image/*" class="hidden" />
-                </label>
-
-                <button type="button" id="extractAccentFromCoverBtn" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-[11px] text-amber-300 font-medium inline-flex items-center gap-1 transition">
-                  <i class="fa-solid fa-eye-dropper"></i>
-                  <span>Взять акцент с обложки</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Found Cover Variants Strip -->
-          <div id="coverCandidatesRow" class="hidden pt-1.5 border-t border-white/10">
-            <span class="block text-[10px] text-gray-400 mb-1.5">Найденные варианты обложек (нажмите для выбора):</span>
-            <div id="coverCandidatesList" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-              <!-- Thumbnails injected via JS -->
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Платформа</label>
-            <select id="newPlatformInput" class="w-full bg-[#121316] text-sm text-white px-3 py-2 rounded-xl border border-white/10 focus:outline-none focus:border-amber-500">
-              <option value="Steam">Steam</option>
-              <option value="Xbox">Xbox PC</option>
-              <option value="GOG">GOG.com</option>
-              <option value="Epic">Epic Games Store</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Статус</label>
-            <select id="newStatusInput" class="w-full bg-[#121316] text-sm text-white px-3 py-2 rounded-xl border border-white/10 focus:outline-none focus:border-amber-500">
-              <option value="Бэклог">Бэклог</option>
-              <option value="Играю">Играю</option>
-              <option value="Пройдено">Пройдено</option>
-              <option value="Заброшено">Заброшено</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Формат</label>
-            <select id="newEditionInput" class="w-full bg-[#121316] text-xs text-white px-2.5 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-amber-500">
-              <option value="Standard">Standard</option>
-              <option value="Deluxe">Deluxe</option>
-              <option value="Steelbook">Steelbook</option>
-              <option value="Big Box">Big Box</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Год</label>
-            <input id="newYearInput" type="number" value="2024" min="1985" max="2030" class="w-full bg-[#121316] text-sm text-white px-3 py-2 rounded-xl border border-white/10 focus:outline-none focus:border-amber-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Часов</label>
-            <input id="newHoursInput" type="number" value="0" min="0" max="9999" class="w-full bg-[#121316] text-sm text-white px-3 py-2 rounded-xl border border-white/10 focus:outline-none focus:border-amber-500" />
-          </div>
-        </div>
-
-        <!-- Solid Spine Color Picker + Custom Hex Eyedropper -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-semibold text-gray-300">Одноцветный корешок</label>
-            <label class="cursor-pointer text-[11px] text-amber-400 hover:underline flex items-center gap-1">
-              <i class="fa-solid fa-palette"></i>
-              <span>Свой цвет</span>
-              <input id="customSpineColorPicker" type="color" value="#eab308" class="w-0 h-0 opacity-0 absolute" />
-            </label>
-          </div>
-          <div id="colorSwatches" class="flex items-center gap-2 flex-wrap">
-            <!-- Swatches injected via JS -->
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-gray-300 mb-1">Заметка (необязательно)</label>
-          <input id="newNotesInput" type="text" placeholder="Куплено на распродаже, пройти зимой..." class="w-full bg-[#121316] text-sm text-white px-3.5 py-2 rounded-xl border border-white/10 focus:outline-none focus:border-amber-500" />
-        </div>
-
-        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#121316] font-bold text-sm shadow-lg shadow-amber-500/20 transition">
-          Поставить на полку
-        </button>
-      </form>
-    </div>
-
   </div>
+
+  <!-- Add Game Modal -->
+  <div class="modal-ov" id="addModal">
+    <form class="modal" id="addForm">
+      <div class="modal-hdr">
+        <h2 data-i18n="addTitle">Добавить игру</h2>
+        <button type="button" class="icon-btn" id="closeAddModal">✕</button>
+      </div>
+      <div class="field">
+        <label data-i18n="lblTitle">Название</label>
+        <input type="text" id="fTitle" required placeholder="Например: Mass Effect" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label data-i18n="lblYear">Год</label>
+          <input type="number" id="fYear" min="1980" max="2035" value="2024" required />
+        </div>
+        <div class="field">
+          <label data-i18n="lblGenre">Жанр</label>
+          <input type="text" id="fGenre" placeholder="RPG" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label data-i18n="lblPlatform">Платформа</label>
+          <select id="fPlatform">
+            <option value="s">Steam</option>
+            <option value="x">Xbox</option>
+            <option value="g">GOG</option>
+            <option value="e">Epic</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="lblStatus">Статус</label>
+          <select id="fStatus">
+            <option value="backlog" data-i18n="stBacklog">Очередь</option>
+            <option value="playing" data-i18n="stPlaying">Играю</option>
+            <option value="done" data-i18n="stDone">Пройдено</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="lblCoverUrl">URL обложки (необязательно)</label>
+        <div class="cover-preview-row">
+          <img id="fCoverPreview" class="cover-thumb" alt="" style="display:none;" />
+          <input type="url" id="fCoverUrl" style="flex:1;" placeholder="https://.../library_600x900.jpg" />
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="lblSpineColor">Цвет корешка</label>
+        <div class="color-row">
+          <input type="color" id="fColor" value="#3b4d63" />
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--tx);font-size:13px;">
+            <input type="checkbox" id="fColorAuto" checked />
+            <span data-i18n="autoColor">Авто по названию</span>
+          </label>
+        </div>
+      </div>
+      <button type="submit" class="modal-btn primary" data-i18n="btnSaveGame">Поставить на полку</button>
+    </form>
+  </div>
+
+  <!-- Backup / Export-Import Modal -->
+  <div class="modal-ov" id="backupModal">
+    <div class="modal">
+      <div class="modal-hdr">
+        <h2 data-i18n="backupTitle">Резервная копия</h2>
+        <button type="button" class="icon-btn" id="closeBackupModal">✕</button>
+      </div>
+      <p style="margin:0;font-size:13px;color:var(--dim);" data-i18n="backupDesc">
+        Сохраните коллекцию в JSON-файл или восстановите из ранее сохранённой копии.
+      </p>
+      <button class="modal-btn primary" id="exportJsonBtn" data-i18n="btnExport">Скачать JSON</button>
+      <label class="modal-btn" style="text-align:center;display:block;">
+        <span data-i18n="btnImport">Загрузить JSON</span>
+        <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
+      </label>
+      <button class="modal-btn danger" id="resetDemoBtn" data-i18n="btnResetDemo">Сбросить к демо-коллекции</button>
+    </div>
+  </div>
+
+  <!-- In-app Confirmation Modal (replaces native confirm()) -->
+  <div class="modal-ov" id="confirmModal">
+    <div class="modal" style="max-width:320px;">
+      <div class="modal-hdr">
+        <h2 id="confirmTitle">Подтверждение</h2>
+      </div>
+      <p id="confirmText" style="margin:0;font-size:14px;color:var(--dim);"></p>
+      <div class="grid-2">
+        <button class="modal-btn" id="confirmCancelBtn" data-i18n="btnCancel">Отмена</button>
+        <button class="modal-btn danger" id="confirmOkBtn" data-i18n="btnConfirm">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
     // =========================================================================
-    // 1. INITIAL COLLECTION DATA & PLATFORM METADATA
+    // 1. I18N DICTIONARY (RU / BE / EN)
     // =========================================================================
-    const STORAGE_KEY = 'pc_game_shelf_collection_v2';
-
-    const PLATFORMS = {
-      Steam: {
-        label: 'Steam',
-        badgeBg: 'bg-[#1b2838]/95 text-[#66c0f4] border border-[#66c0f4]/35',
-        spineHeaderBg: '#171a21',
-        spineHeaderText: '#66c0f4',
-        icon: 'fa-brands fa-steam'
-      },
-      Xbox: {
-        label: 'Xbox',
-        badgeBg: 'bg-[#107c10]/95 text-white border border-emerald-400/35',
-        spineHeaderBg: '#107c10',
-        spineHeaderText: '#ffffff',
-        icon: 'fa-brands fa-xbox'
-      },
-      GOG: {
-        label: 'GOG',
-        badgeBg: 'bg-[#5c2d91]/95 text-purple-100 border border-purple-300/35',
-        spineHeaderBg: '#4c1d95',
-        spineHeaderText: '#f3e8ff',
-        icon: 'fa-solid fa-compact-disc'
-      },
-      Epic: {
-        label: 'Epic',
-        badgeBg: 'bg-[#232328]/95 text-gray-100 border border-white/25',
-        spineHeaderBg: '#1f1f23',
-        spineHeaderText: '#f9fafb',
-        icon: 'fa-solid fa-shield-halved'
-      }
-    };
-
-    const SPINE_COLORS = [
-      { name: 'Cyber Yellow', primary: '#eab308', text: '#121316' },
-      { name: 'Crimson Red', primary: '#991b1b', text: '#f9fafb' },
-      { name: 'Abyssal Blue', primary: '#1e3a8a', text: '#f8fafc' },
-      { name: 'Emerald Forest', primary: '#065f46', text: '#ecfdf5' },
-      { name: 'Royal Purple', primary: '#581c87', text: '#faf5ff' },
-      { name: 'Obsidian Slate', primary: '#272a34', text: '#f1f5f9' },
-      { name: 'Burnt Amber', primary: '#b45309', text: '#fffbeb' },
-      { name: 'Teal Steel', primary: '#115e59', text: '#f0fdfa' },
-      { name: 'Ivory Classic', primary: '#e5e7eb', text: '#111827' }
-    ];
-
-    // Helper for Steam vertical 2:3 cover + horizontal header fallback URLs
-    function steamCover(appId) {
-      return `https://cdn.akamai.steamstatic.com/steam/apps/${appId}/library_600x900.jpg`;
-    }
-    function steamHeaderFallback(appId) {
-      return `https://cdn.akamai.steamstatic.com/steam/apps/${appId}/header.jpg`;
-    }
-
-    const DEFAULT_GAMES = [
-      {
-        id: 'bg3',
-        steamAppId: 1086940,
-        title: "BALDUR'S GATE 3",
-        platform: 'Steam',
-        status: 'Пройдено',
-        edition: 'Deluxe',
-        year: 2023,
-        hours: 164,
-        completion: 92,
-        primaryColor: '#7f1d1d',
-        textColor: '#fef2f2',
-        coverUrl: steamCover(1086940),
-        fallbackCoverUrl: steamHeaderFallback(1086940),
-        icon: 'fa-solid fa-dragon',
-        tags: ['CRPG', 'Фэнтези', 'Шедевр'],
-        notes: 'Прошёл за тёмного соблазна на тактике. Одна из лучших RPG десятилетия.'
-      },
-      {
-        id: 'elden',
-        steamAppId: 1245620,
-        title: 'ELDEN RING',
-        platform: 'Xbox',
-        status: 'Пройдено',
-        edition: 'Steelbook',
-        year: 2022,
-        hours: 138,
-        completion: 100,
-        primaryColor: '#78350f',
-        textColor: '#fef9c3',
-        coverUrl: steamCover(1245620),
-        fallbackCoverUrl: steamHeaderFallback(1245620),
-        icon: 'fa-solid fa-ring',
-        tags: ['Soulslike', 'Открытый мир'],
-        notes: 'Выбиты все достижения, Shadow of the Erdtree закрыт полностью.'
-      },
-      {
-        id: 'cp2077',
-        steamAppId: 1091500,
-        title: 'CYBERPUNK 2077',
-        platform: 'GOG',
-        status: 'Играю',
-        edition: 'Steelbook',
-        year: 2020,
-        hours: 96,
-        completion: 78,
-        primaryColor: '#eab308',
-        textColor: '#111827',
-        coverUrl: steamCover(1091500),
-        fallbackCoverUrl: steamHeaderFallback(1091500),
-        icon: 'fa-solid fa-microchip',
-        tags: ['Киберпанк', 'RPG', 'Phantom Liberty'],
-        notes: 'Перепрохожу после патча 2.1 с билдом через сандевистан и катану.'
-      },
-      {
-        id: 'hades2',
-        steamAppId: 1145350,
-        title: 'HADES II',
-        platform: 'Steam',
-        status: 'Играю',
-        edition: 'Standard',
-        year: 2024,
-        hours: 42,
-        completion: 64,
-        primaryColor: '#065f46',
-        textColor: '#ecfdf5',
-        coverUrl: steamCover(1145350),
-        fallbackCoverUrl: steamHeaderFallback(1145350),
-        icon: 'fa-solid fa-fire-flame-curved',
-        tags: ['Roguelike', 'Экшен'],
-        notes: 'Идеально для вечерних забегов на 40 минут.'
-      },
-      {
-        id: 'aw2',
-        steamAppId: 108710,
-        title: 'ALAN WAKE 2',
-        platform: 'Epic',
-        status: 'Пройдено',
-        edition: 'Deluxe',
-        year: 2023,
-        hours: 28,
-        completion: 88,
-        primaryColor: '#1e2028',
-        textColor: '#f9fafb',
-        coverUrl: 'https://upload.wikimedia.org/wikipedia/en/e/ed/Alan_Wake_2_box_art.jpg',
-        fallbackCoverUrl: steamCover(108710),
-        icon: 'fa-solid fa-flashlight',
-        tags: ['Триллер', 'Хоррор', 'Remedy'],
-        notes: 'Сцена с мюзиклом — абсолютный восторг. Атмосфера на 10/10.'
-      },
-      {
-        id: 'disco',
-        steamAppId: 632470,
-        title: 'DISCO ELYSIUM',
-        platform: 'GOG',
-        status: 'Пройдено',
-        edition: 'Big Box',
-        year: 2019,
-        hours: 36,
-        completion: 85,
-        primaryColor: '#9a3412',
-        textColor: '#ffedd5',
-        coverUrl: steamCover(632470),
-        fallbackCoverUrl: steamHeaderFallback(632470),
-        icon: 'fa-solid fa-masks-theater',
-        tags: ['Детектив', 'Нарратив'],
-        notes: 'Гениальные тексты и внутренние голоса. Хочу перепройти за интеллектуала.'
-      },
-      {
-        id: 'metro',
-        steamAppId: 412020,
-        title: 'METRO EXODUS',
-        platform: 'Epic',
-        status: 'Пройдено',
-        edition: 'Standard',
-        year: 2019,
-        hours: 31,
-        completion: 80,
-        primaryColor: '#374151',
-        textColor: '#f3f4f6',
-        coverUrl: steamCover(412020),
-        fallbackCoverUrl: steamHeaderFallback(412020),
-        icon: 'fa-solid fa-train',
-        tags: ['Шутер', 'Постапокалипсис'],
-        notes: 'Глава на Волге и путешествие на «Авроре» невероятно атмосферные.'
-      },
-      {
-        id: 'hl2',
-        steamAppId: 220,
-        title: 'HALF-LIFE 2',
-        platform: 'Steam',
-        status: 'Пройдено',
-        edition: 'Big Box',
-        year: 2004,
-        hours: 54,
-        completion: 100,
-        primaryColor: '#c2410c',
-        textColor: '#fff7ed',
-        coverUrl: steamCover(220),
-        fallbackCoverUrl: steamHeaderFallback(220),
-        icon: 'fa-solid fa-radiation',
-        tags: ['Классика', 'FPS', 'Valve'],
-        notes: 'Вечная классика, включая Episode One и Episode Two.'
-      },
-      {
-        id: 'deusex',
-        steamAppId: 238010,
-        title: 'DEUS EX: HR',
-        platform: 'GOG',
-        status: 'Бэклог',
-        edition: 'Deluxe',
-        year: 2011,
-        hours: 4,
-        completion: 12,
-        primaryColor: '#b45309',
-        textColor: '#fef3c7',
-        coverUrl: steamCover(238010),
-        fallbackCoverUrl: steamHeaderFallback(238010),
-        icon: 'fa-solid fa-eye',
-        tags: ['Immersive Sim', 'Стелс'],
-        notes: 'Director’s Cut в GOG — запланировано на длинные выходные.'
-      },
-      {
-        id: 'prey',
-        steamAppId: 480490,
-        title: 'PREY (2017)',
-        platform: 'Xbox',
-        status: 'Бэклог',
-        edition: 'Standard',
-        year: 2017,
-        hours: 2,
-        completion: 8,
-        primaryColor: '#1e3a8a',
-        textColor: '#dbeafe',
-        coverUrl: steamCover(480490),
-        fallbackCoverUrl: steamHeaderFallback(480490),
-        icon: 'fa-solid fa-shuttle-space',
-        tags: ['Immersive Sim', 'Sci-Fi', 'Arkane'],
-        notes: 'Станция «Талос-1» ждёт полного исследования.'
-      },
-      {
-        id: 'witcher3',
-        steamAppId: 292030,
-        title: 'THE WITCHER 3',
-        platform: 'GOG',
-        status: 'Пройдено',
-        edition: 'Steelbook',
-        year: 2015,
-        hours: 185,
-        completion: 96,
-        primaryColor: '#e5e7eb',
-        textColor: '#111827',
-        coverUrl: steamCover(292030),
-        fallbackCoverUrl: steamHeaderFallback(292030),
-        icon: 'fa-solid fa-wolf-pack-battalion',
-        tags: ['RPG', 'Фэнтези', 'Кровь и Вино'],
-        notes: 'Туссент — лучшее дополнение в истории видеоигр.'
-      },
-      {
-        id: 'dishonored2',
-        steamAppId: 403640,
-        title: 'DISHONORED 2',
-        platform: 'Steam',
-        status: 'Пройдено',
-        edition: 'Standard',
-        year: 2016,
-        hours: 29,
-        completion: 76,
-        primaryColor: '#312e81',
-        textColor: '#e0e7ff',
-        coverUrl: steamCover(403640),
-        fallbackCoverUrl: steamHeaderFallback(403640),
-        icon: 'fa-solid fa-mask',
-        tags: ['Стелс', 'Immersive Sim'],
-        notes: 'Особняк Джиндоша и уровень со скачками во времени — шедевр левел-дизайна.'
-      },
-      {
-        id: 'stalker2',
-        steamAppId: 1643320,
-        title: 'S.T.A.L.K.E.R. 2',
-        platform: 'Xbox',
-        status: 'Играю',
-        edition: 'Deluxe',
-        year: 2024,
-        hours: 34,
-        completion: 45,
-        primaryColor: '#3f6212',
-        textColor: '#ecfccb',
-        coverUrl: steamCover(1643320),
-        fallbackCoverUrl: steamHeaderFallback(1643320),
-        icon: 'fa-solid fa-biohazard',
-        tags: ['Зона', 'Выживание', 'FPS'],
-        notes: 'Исследую Залесье и Свалку, ищу редкие артефакты.'
-      },
-      {
-        id: 'outerwilds',
-        steamAppId: 753640,
-        title: 'OUTER WILDS',
-        platform: 'Steam',
-        status: 'Бэклог',
-        edition: 'Standard',
-        year: 2019,
-        hours: 1,
-        completion: 5,
-        primaryColor: '#0f766e',
-        textColor: '#ccfbf1',
-        coverUrl: steamCover(753640),
-        fallbackCoverUrl: steamHeaderFallback(753640),
-        icon: 'fa-solid fa-planet-ringed',
-        tags: ['Исследование', 'Космос', 'Головоломка'],
-        notes: 'Не читать спойлеры! Играть строго в наушниках.'
-      },
-      {
-        id: 'control',
-        steamAppId: 870780,
-        title: 'CONTROL',
-        platform: 'Epic',
-        status: 'Пройдено',
-        edition: 'Deluxe',
-        year: 2019,
-        hours: 24,
-        completion: 82,
-        primaryColor: '#991b1b',
-        textColor: '#fee2e2',
-        coverUrl: steamCover(870780),
-        fallbackCoverUrl: steamHeaderFallback(870780),
-        icon: 'fa-solid fa-cube',
-        tags: ['Мистика', 'Экшен', 'Remedy'],
-        notes: 'Лабиринт пепельницы и бруталистская архитектура Старейшего Дома.'
-      },
-      {
-        id: 'portal2',
-        steamAppId: 620,
-        title: 'PORTAL 2',
-        platform: 'Steam',
-        status: 'Пройдено',
-        edition: 'Standard',
-        year: 2011,
-        hours: 22,
-        completion: 100,
-        primaryColor: '#0284c7',
-        textColor: '#e0f2fe',
-        coverUrl: steamCover(620),
-        fallbackCoverUrl: steamHeaderFallback(620),
-        icon: 'fa-solid fa-circle-dot',
-        tags: ['Головоломка', 'Юмор', 'Valve'],
-        notes: 'Идеальный кооператив и сюжетная кампания.'
-      }
-    ];
-
-    // =========================================================================
-    // 2. APPLICATION STATE & HELPERS
-    // =========================================================================
-    let games = [];
-    let activeFilter = 'Все';
-    let searchQuery = '';
-    let viewMode = 'spines'; // 'spines' | 'showcase'
-    let isExpandedWidth = false;
-    let selectedGameId = null;
-    let randomScope = 'backlog';
-    let highlightedGameId = null;
-
-    // New game modal state
-    let customPrimaryHex = SPINE_COLORS[0].primary;
-    let customTextHex = SPINE_COLORS[0].text;
-    let newCoverUrl = '';
-    let newFallbackCoverUrl = '';
-    let autoSearchDebounce = null;
-
-    // Disc rotation state
-    let discAngle = 0;
-    let isDraggingDisc = false;
-    let lastPointerAngle = 0;
-
-
-    // =========================================================================
-    // APPEARANCE, LANGUAGE & ACCESSIBLE 3D MOTION
-    // =========================================================================
-    const SETTINGS_KEY = 'pc_game_shelf_preferences_v1';
-    const translations = {
-      en: {
-        'МОЯ ПОЛКА':'MY GAME SHELF','Цифровая витрина ПК-изданий':'Digital PC game collection',
-        'Корешки':'Spines','Витрина':'Showcase','Случайная игра':'Random game','Добавить':'Add',
-        'Случайная игра на вечер':'Pick a game for tonight','Достать игру на вечер':'Pick a game for tonight',
-        'Выберите откуда вытянуть случайную коробку с полки:':'Choose where to draw a random case from:',
-        'Из бэклога':'From backlog','Со всей полки':'From the whole shelf','Из начатых':'Currently playing',
-        'Свежие (< 5 ч)':'Short games (< 5 h)','Вытянуть коробку!':'Draw a game case!',
-        'Открыть коробку':'Open case','Закрыть предпросмотр':'Close preview','Закрыть коробку':'Close case',
-        'Пройдено':'Completed','Играю':'Playing','Бэклог':'Backlog','Заброшено':'Abandoned','Все':'All',
-        'На этой полке пусто':'This shelf is empty','Показать все игры':'Show all games',
-        'Попробуйте сбросить фильтры или добавьте новое цифровое издание в коллекцию.':'Try clearing the filters or add a new game to your collection.',
-        'Добавить издание на полку':'Add a game to the shelf','Название игры *':'Game title *',
-        'Найти обложку':'Find cover','Платформа':'Platform','Статус':'Status','Формат':'Edition',
-        'Год':'Year','Часов':'Hours','Одноцветный корешок':'Solid-colour spine','Свой цвет':'Custom colour',
-        'Заметка (необязательно)':'Note (optional)','Поставить на полку':'Add to shelf',
-        'Формат издания':'Edition','Год выхода':'Release year','Корешок':'Spine',
-        'Под обложку':'Match cover','Статус прохождения':'Play status','Заметки коллекционера':'Collector notes',
-        'Сохранено':'Saved','Оптический носитель':'Optical disc','Покрутите диск пальцем':'Drag the disc to spin it',
-        'Наиграно времени':'Play time','Прогресс / Достижения':'Progress / Achievements',
-        'Взять акцент с обложки':'Extract cover accent','С устройства':'From device',
-        'Введите название для поиска':'Enter a title to search','Поиск игры':'Search games',
-        'Обновить все обложки':'Refresh all covers','На всю ширину / Мобильный вид':'Full width / Mobile view',
-        'Включить наклон телефона':'Enable phone tilt','Наклон активен':'Motion enabled',
-        'Разрешите доступ к датчикам движения':'Allow motion sensor access','Наклон недоступен':'Motion sensor unavailable',
-        'Поиск обложек в Steam / базе...':'Searching Steam / database...','Не найдено — вставьте URL или загрузите файл':'No results. Paste a URL or upload an image',
-        'Сначала введите название игры':'Enter a game title first','Сначала выберите или загрузите обложку':'Choose or upload a cover first',
-        'Подбор цвета с обложки...':'Extracting cover colour...','Показать все игры':'Show all games',
-        'ч.':'h.','Случайная игра':'Random game','Вид: Корешки':'View: Spines','Вид: Витрина':'View: Showcase'
+    const I18N = {
+      ru: {
+        appTitle: 'МОЯ ПОЛКА',
+        addShort: 'Добавить',
+        searchPh: 'Поиск по названию или жанру…',
+        all: 'Все',
+        backlog: 'Очередь',
+        playing: 'Играю',
+        done: 'Пройдено',
+        closeBox: '✕ Убрать на полку',
+        tiltOn: 'Наклон: вкл',
+        tiltOff: 'Наклон: выкл',
+        notePh: 'Заметка на обороте коробки…',
+        flip: 'Перевернуть коробку',
+        sealed: 'НЕ РАСПЕЧАТАНО',
+        statusLine: {
+          backlog: 'Статус: в очереди',
+          playing: 'Статус: играю',
+          done: 'Статус: пройдено ✓'
+        },
+        footHint: 'Тап по корешку вытаскивает 3D-коробку. Тяните пальцем, чтобы вращать; двойной тап — перевернуть. Нераспечатанные игры в плёнке, пройденные слегка потёрты.',
+        emptyState: 'По выбранному фильтру ничего не найдено.',
+        addTitle: 'Добавить игру',
+        lblTitle: 'Название',
+        lblYear: 'Год',
+        lblGenre: 'Жанр',
+        lblPlatform: 'Платформа',
+        lblStatus: 'Статус',
+        lblCoverUrl: 'URL обложки (необязательно)',
+        lblSpineColor: 'Цвет корешка',
+        autoColor: 'Авто по названию',
+        btnSaveGame: 'Поставить на полку',
+        backupTitle: 'Резервная копия',
+        backupDesc: 'Сохраните коллекцию в JSON-файл или восстановите из ранее сохранённой копии.',
+        btnExport: 'Скачать JSON',
+        btnImport: 'Загрузить JSON',
+        btnResetDemo: 'Сбросить к демо-коллекции',
+        btnCancel: 'Отмена',
+        btnConfirm: 'Удалить',
+        confirmTitle: 'Подтверждение',
+        confirmDelete: 'Убрать игру с полки?',
+        confirmReset: 'Сбросить все изменения и вернуть демо-коллекцию из 36 игр?',
+        toastAdded: 'Игра добавлена на полку',
+        toastDeleted: 'Игра удалена с полки',
+        toastExported: 'Резервная копия скачана',
+        toastImported: 'Коллекция восстановлена',
+        toastImportErr: 'Ошибка чтения JSON-файла',
+        toastReset: 'Демо-коллекция восстановлена',
+        themeNames: { dark: 'Тёмная', light: 'Светлая', emerald: 'Изумруд' }
       },
       be: {
-        'МОЯ ПОЛКА':'МАЯ ПАЛІЦА','Цифровая витрина ПК-изданий':'Лічбавая калекцыя ПК-выданняў',
-        'Корешки':'Карэньчыкі','Витрина':'Вітрына','Случайная игра':'Выпадковая гульня','Добавить':'Дадаць',
-        'Случайная игра на вечер':'Гульня на вечар','Достать игру на вечер':'Выцягнуць гульню на вечар',
-        'Выберите откуда вытянуть случайную коробку с полки:':'Выберыце, адкуль узяць выпадковую скрынку:',
-        'Из бэклога':'З бэклогу','Со всей полки':'З усёй паліцы','Из начатых':'З пачатых',
-        'Свежие (< 5 ч)':'Кароткія (< 5 г)','Вытянуть коробку!':'Выцягнуць скрынку!',
-        'Открыть коробку':'Адкрыць скрынку','Закрыть предпросмотр':'Закрыць папярэдні прагляд','Закрыть коробку':'Закрыць скрынку',
-        'Пройдено':'Прайдзена','Играю':'Гуляю','Бэклог':'Бэклог','Заброшено':'Закінута','Все':'Усе',
-        'На этой полке пусто':'На гэтай паліцы пакуль пуста','Показать все игры':'Паказаць усе гульні',
-        'Попробуйте сбросить фильтры или добавьте новое цифровое издание в коллекцию.':'Паспрабуйце скінуць фільтры або дадайце новае выданне ў калекцыю.',
-        'Добавить издание на полку':'Дадаць выданне на паліцу','Название игры *':'Назва гульні *',
-        'Найти обложку':'Знайсці вокладку','Платформа':'Платформа','Статус':'Статус','Формат':'Выданне',
-        'Год':'Год','Часов':'Гадзін','Одноцветный корешок':'Аднаколерны карэньчык','Свой цвет':'Свой колер',
-        'Заметка (необязательно)':'Нататка (неабавязкова)','Поставить на полку':'Паставіць на паліцу',
-        'Формат издания':'Фармат выдання','Год выхода':'Год выхаду','Корешок':'Карэньчык',
-        'Под обложку':'Пад вокладку','Статус прохождения':'Статус праходжання','Заметки коллекционера':'Нататкі калекцыянера',
-        'Сохранено':'Захавана','Оптический носитель':'Аптычны носьбіт','Покрутите диск пальцем':'Круціце дыск пальцам',
-        'Наиграно времени':'Згуляны час','Прогресс / Достижения':'Прагрэс / Дасягненні',
-        'Взять акцент с обложки':'Узяць акцэнт з вокладкі','С устройства':'З прылады',
-        'Введите название для поиска':'Увядзіце назву для пошуку','Поиск игры':'Пошук гульні',
-        'Обновить все обложки':'Абнавіць усе вокладкі','На всю ширину / Мобильный вид':'На ўсю шырыню / Мабільны выгляд',
-        'Включить наклон телефона':'Уключыць нахіл тэлефона','Наклон активен':'Нахіл уключаны',
-        'Разрешите доступ к датчикам движения':'Дазвольце доступ да датчыкаў руху','Наклон недоступен':'Датчык руху недаступны',
-        'Поиск обложек в Steam / базе...':'Пошук вокладак у Steam / базе...','Не найдено — вставьте URL или загрузите файл':'Не знойдзена. Устаўце URL або загрузіце файл',
-        'Сначала введите название игры':'Спачатку ўвядзіце назву гульні','Сначала выберите или загрузите обложку':'Спачатку выберыце або загрузіце вокладку',
-        'Подбор цвета с обложки...':'Падбор колеру з вокладкі...','ч.':'г.','Вид: Корешки':'Выгляд: карэньчыкі','Вид: Витрина':'Выгляд: вітрына'
+        appTitle: 'МАЯ ПАЛІЦА',
+        addShort: 'Дадаць',
+        searchPh: 'Пошук па назве або жанры…',
+        all: 'Усе',
+        backlog: 'Чарга',
+        playing: 'Гуляю',
+        done: 'Пройдзена',
+        closeBox: '✕ Вярнуць на паліцу',
+        tiltOn: 'Нахіл: укл',
+        tiltOff: 'Нахіл: выкл',
+        notePh: 'Нататка на адвароце скрынкі…',
+        flip: 'Перавярнуць скрынку',
+        sealed: 'НЕ РАСПАКАВАНА',
+        statusLine: {
+          backlog: 'Статус: у чарзе',
+          playing: 'Статус: гуляю',
+          done: 'Статус: пройдзена ✓'
+        },
+        footHint: 'Тап па карэньчыку дастае 3D-скрынку. Цягніце пальцам, каб круціць; двайны тап — перавярнуць. Нераспакаваныя гульні ў плёнцы, пройдзеныя злёгку пацёрты.',
+        emptyState: 'Па абраным фільтры нічога не знойдзена.',
+        addTitle: 'Дадаць гульню',
+        lblTitle: 'Назва',
+        lblYear: 'Год',
+        lblGenre: 'Жанр',
+        lblPlatform: 'Платформа',
+        lblStatus: 'Статус',
+        lblCoverUrl: 'URL вокладкі (неабавязкова)',
+        lblSpineColor: 'Колер карэньчыка',
+        autoColor: 'Аўта па назве',
+        btnSaveGame: 'Паставіць на паліцу',
+        backupTitle: 'Рэзервовая копія',
+        backupDesc: 'Захавайце калекцыю ў JSON-файл або адновіце з раней захаванай копіі.',
+        btnExport: 'Спампаваць JSON',
+        btnImport: 'Загрузіць JSON',
+        btnResetDemo: 'Скінуць да дэма-калекцыі',
+        btnCancel: 'Адмена',
+        btnConfirm: 'Выдаліць',
+        confirmTitle: 'Пацверджанне',
+        confirmDelete: 'Прыбраць гульню з паліцы?',
+        confirmReset: 'Скінуць усе змены і вярнуць дэма-калекцыю з 36 гульняў?',
+        toastAdded: 'Гульня дададзена на паліцу',
+        toastDeleted: 'Гульня выдалена з паліцы',
+        toastExported: 'Рэзервовая копія спампавана',
+        toastImported: 'Калекцыя адноўлена',
+        toastImportErr: 'Памылка чытання JSON-файла',
+        toastReset: 'Дэма-калекцыя адноўлена',
+        themeNames: { dark: 'Цёмная', light: 'Светлая', emerald: 'Смарагд' }
+      },
+      en: {
+        appTitle: 'MY SHELF',
+        addShort: 'Add',
+        searchPh: 'Search by title or genre…',
+        all: 'All',
+        backlog: 'Backlog',
+        playing: 'Playing',
+        done: 'Done',
+        closeBox: '✕ Put back on shelf',
+        tiltOn: 'Tilt: on',
+        tiltOff: 'Tilt: off',
+        notePh: 'Note on the back cover…',
+        flip: 'Flip the box',
+        sealed: 'SEALED COPY',
+        statusLine: {
+          backlog: 'Status: backlog',
+          playing: 'Status: playing',
+          done: 'Status: completed ✓'
+        },
+        footHint: 'Tap a spine to pull out the 3D box. Drag to spin; double-tap to flip. Backlog copies are shrink-wrapped; completed ones look slightly worn.',
+        emptyState: 'No games match the current filter.',
+        addTitle: 'Add a game',
+        lblTitle: 'Title',
+        lblYear: 'Year',
+        lblGenre: 'Genre',
+        lblPlatform: 'Platform',
+        lblStatus: 'Status',
+        lblCoverUrl: 'Cover Image URL (optional)',
+        lblSpineColor: 'Spine color',
+        autoColor: 'Auto from title',
+        btnSaveGame: 'Place on shelf',
+        backupTitle: 'Backup & Restore',
+        backupDesc: 'Download your entire collection as JSON or restore from a previous backup.',
+        btnExport: 'Download JSON',
+        btnImport: 'Import JSON',
+        btnResetDemo: 'Reset to demo collection',
+        btnCancel: 'Cancel',
+        btnConfirm: 'Confirm',
+        confirmTitle: 'Confirmation',
+        confirmDelete: 'Remove this game from the shelf?',
+        confirmReset: 'Reset all changes and restore the 36-game demo collection?',
+        toastAdded: 'Game added to shelf',
+        toastDeleted: 'Game removed',
+        toastExported: 'Backup downloaded',
+        toastImported: 'Collection restored',
+        toastImportErr: 'Failed to read JSON file',
+        toastReset: 'Demo collection restored',
+        themeNames: { dark: 'Dark', light: 'Light', emerald: 'Emerald' }
       }
     };
-    let currentLanguage = 'ru';
-    let currentTheme = 'dark';
-    let motionListening = false;
-    let motionPermissionGranted = false;
-    let motionMouseHandler = null;
 
-    function readPreferences() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-        currentLanguage = ['ru','be','en'].includes(saved.language) ? saved.language : 'ru';
-        currentTheme = ['dark','light','oled'].includes(saved.theme) ? saved.theme : 'dark';
-      } catch (_) {}
-    }
+    // =========================================================================
+    // 2. PLATFORMS & 36 PRELOADED GAMES WITH STEAM POSTER URLS
+    // =========================================================================
+    const STORAGE_KEY = 'shelf.pro.v1';
+    const P = {
+      s: ['Steam', '#2b4a63', 'S'],
+      x: ['Xbox', '#107c10', 'X'],
+      g: ['GOG', '#6a3fa0', 'G'],
+      e: ['Epic', '#2e2e33', 'E']
+    };
 
-    function savePreferences() {
-      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({language: currentLanguage, theme: currentTheme})); }
-      catch (_) {}
-    }
+    const steamPoster = (appId) =>
+      appId ? `https://cdn.akamai.steamstatic.com/steam/apps/${appId}/library_600x900.jpg` : '';
 
-    function translateValue(value) {
-      if (currentLanguage === 'ru' || !value) return value;
-      const dict = translations[currentLanguage];
-      const trimmed = value.trim();
-      let translated = dict[trimmed] || trimmed;
-      translated = translated.replace(/(\\d+(?:[.,]\\d+)?)\\s*ч\\./g, (_, n) => `${n} ${currentLanguage === 'en' ? 'h' : 'г'}.`);
-      if (translated === trimmed && dict[trimmed + ' ч.']) translated = dict[trimmed + ' ч.'];
-      return value.replace(trimmed, translated);
-    }
+    // [title, year, platform, genre, steamAppId]
+    const DEMO_RAW = [
+      ['Baldur’s Gate III', '2023', 's', 'RPG', 1086940],
+      ['Elden Ring', '2022', 'x', 'Action RPG', 1245620],
+      ['Hades II', '2024', 's', 'Roguelike', 1145350],
+      ['Metro Exodus', '2019', 'e', 'Shooter', 412020],
+      ['Disco Elysium', '2019', 'g', 'RPG', 632470],
+      ['Alan Wake 2', '2023', 'e', 'Horror', null],
+      ['Half-Life 2', '2004', 's', 'Shooter', 220],
+      ['Deus Ex', '2000', 'g', 'Immersive sim', 6910],
+      ['Prey', '2017', 'x', 'Immersive sim', 480490],
+      ['The Witcher 3', '2015', 'g', 'RPG', 292030],
+      ['Dishonored 2', '2016', 's', 'Stealth', 403640],
+      ['Cyberpunk 2077', '2020', 'g', 'RPG', 1091500],
+      ['Hollow Knight', '2017', 's', 'Metroidvania', 367520],
+      ['Celeste', '2018', 'e', 'Platformer', 504230],
+      ['Portal 2', '2011', 's', 'Puzzle', 620],
+      ['Doom Eternal', '2020', 's', 'Shooter', 782330],
+      ['Control', '2019', 'e', 'Action', 870780],
+      ['Hades', '2020', 's', 'Roguelike', 1145360],
+      ['Stardew Valley', '2016', 's', 'Sim', 413150],
+      ['Outer Wilds', '2019', 'x', 'Adventure', 753640],
+      ['Return of the Obra Dinn', '2018', 'g', 'Detective', 653530],
+      ['Death Stranding', '2019', 's', 'Action', 1850570],
+      ['Resident Evil 4', '2023', 's', 'Horror', 2050650],
+      ['Starfield', '2023', 'x', 'RPG', 1716740],
+      ['Forza Horizon 5', '2021', 'x', 'Racing', 1551360],
+      ['Halo Infinite', '2021', 'x', 'Shooter', 1240440],
+      ['Gears 5', '2019', 'x', 'Shooter', 1097840],
+      ['Pentiment', '2022', 'x', 'Narrative', 1205520],
+      ['Dying Light 2', '2022', 's', 'Action', 534380],
+      ['Hitman 3', '2021', 'e', 'Stealth', 1659040],
+      ['Alien: Isolation', '2014', 's', 'Horror', 214490],
+      ['Dead Space', '2023', 's', 'Horror', 1693980],
+      ['Helldivers 2', '2024', 's', 'Shooter', 553850],
+      ['Factorio', '2020', 's', 'Strategy', 427520],
+      ['Satisfactory', '2024', 'e', 'Sim', 526870],
+      ['Blair Witch', '2019', 'e', 'Horror', 1092660]
+    ];
 
-    function translateDocument(root = document) {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach(node => {
-        if (node.parentElement?.closest('script,style,textarea,[data-no-translate]')) return;
-        if (node.__sourceText === undefined) node.__sourceText = node.nodeValue;
-        const source = node.__sourceText;
-        const next = currentLanguage === 'ru' ? source : translateValue(source);
-        if (next !== node.nodeValue) node.nodeValue = next;
-      });
-      root.querySelectorAll?.('[placeholder],[title],[aria-label]').forEach(el => {
-        ['placeholder','title','aria-label'].forEach(attr => {
-          const key = `source${attr[0].toUpperCase()}${attr.slice(1)}`;
-          if (el.dataset[key] === undefined) el.dataset[key] = el.getAttribute(attr) || '';
-          const source = el.dataset[key];
-          const next = currentLanguage === 'ru' ? source : translateValue(source);
-          if (el.getAttribute(attr) !== next) el.setAttribute(attr, next);
-        });
-      });
-    }
-    let translationObserver = null;
-    function applyLanguage(language) {
-      currentLanguage = ['ru','be','en'].includes(language) ? language : 'ru';
-      const languageSelect = document.getElementById('languageSelect');
-      if (languageSelect) languageSelect.value = currentLanguage;
-      document.documentElement.lang = currentLanguage === 'be' ? 'be' : currentLanguage;
-      if (translationObserver) translationObserver.disconnect();
-      // Re-rendering resets generated text to source strings before translation.
-      renderApp();
-      translateDocument();
-      translationObserver = new MutationObserver(records => {
-        records.forEach(record => {
-          record.addedNodes.forEach(node => {
-            if (node.nodeType === Node.TEXT_NODE) {
-              if (node.__sourceText === undefined) node.__sourceText = node.nodeValue;
-              const next = currentLanguage === 'ru' ? node.__sourceText : translateValue(node.__sourceText);
-              if (next !== node.nodeValue) node.nodeValue = next;
-            } else if (node.nodeType === Node.ELEMENT_NODE) {
-              translateDocument(node);
-            }
-          });
-        });
-      });
-      translationObserver.observe(document.body, {subtree:true, childList:true, characterData:true});
-      savePreferences();
-    }
+    const hs = (s) => {
+      let h = 7;
+      for (const c of s) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0;
+      return Math.abs(h);
+    };
 
-    function applyTheme(theme) {
-      currentTheme = ['dark','light','oled'].includes(theme) ? theme : 'dark';
-      document.body.dataset.theme = currentTheme;
-      savePreferences();
-    }
-
-    function initPreferences() {
-      readPreferences();
-      const themeSelect = document.getElementById('themeSelect');
-      const languageSelect = document.getElementById('languageSelect');
-      if (themeSelect) {
-        themeSelect.value = currentTheme;
-        themeSelect.addEventListener('change', e => applyTheme(e.target.value));
-      }
-      if (languageSelect) {
-        languageSelect.value = currentLanguage;
-        languageSelect.addEventListener('change', e => applyLanguage(e.target.value));
-      }
-      applyTheme(currentTheme);
-      if (currentLanguage !== 'ru') applyLanguage(currentLanguage);
-    }
-
-    function resetBoxTilt() {
-      const box = document.getElementById('pulledBox3D');
-      if (!box) return;
-      box.classList.remove('is-motion-active');
-      box.style.setProperty('--box-tilt-x', '0deg');
-      box.style.setProperty('--box-tilt-y', '0deg');
-    }
-
-    function setBoxTilt(beta, gamma) {
-      const box = document.getElementById('pulledBox3D');
-      if (!box || document.getElementById('boxPreviewModal').classList.contains('hidden')) return;
-      const x = Math.max(-7, Math.min(7, (beta || 0) * 0.16));
-      const y = Math.max(-8, Math.min(8, (gamma || 0) * 0.18));
-      box.classList.add('is-motion-active');
-      box.style.setProperty('--box-tilt-x', `${-x}deg`);
-      box.style.setProperty('--box-tilt-y', `${y}deg`);
-    }
-
-    function handleDeviceOrientation(event) {
-      if (typeof event.beta === 'number' && typeof event.gamma === 'number') {
-        setBoxTilt(event.beta, event.gamma);
-      }
-    }
-
-    async function enableBoxMotion() {
-      const label = document.getElementById('motionButtonLabel');
-      try {
-        if (typeof DeviceOrientationEvent === 'undefined') throw new Error('unsupported');
-        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-          const permission = await DeviceOrientationEvent.requestPermission();
-          if (permission !== 'granted') throw new Error('denied');
-        }
-        window.addEventListener('deviceorientation', handleDeviceOrientation, true);
-        motionListening = true;
-        motionPermissionGranted = true;
-        if (label) label.textContent = currentLanguage === 'en' ? 'Motion enabled' : currentLanguage === 'be' ? 'Нахіл уключаны' : 'Наклон активен';
-      } catch (error) {
-        if (label) label.textContent = currentLanguage === 'en' ? 'Sensor unavailable' : currentLanguage === 'be' ? 'Датчык руху недаступны' : 'Гироскоп недоступен';
-      }
-    }
-
-    function initBoxMotion() {
-      const box = document.getElementById('pulledBox3D');
-      const button = document.getElementById('enableMotionBtn');
-      if (!box) return;
-      if (button) button.addEventListener('click', enableBoxMotion);
-      motionMouseHandler = event => {
-        if (motionListening || document.getElementById('boxPreviewModal').classList.contains('hidden')) return;
-        const rect = box.getBoundingClientRect();
-        const nx = (event.clientX - rect.left) / rect.width - 0.5;
-        const ny = (event.clientY - rect.top) / rect.height - 0.5;
-        setBoxTilt(-ny * 12, nx * 14);
-      };
-      box.addEventListener('pointermove', motionMouseHandler);
-      box.addEventListener('pointerleave', resetBoxTilt);
-      document.getElementById('closeBoxPreviewBtn')?.addEventListener('click', resetBoxTilt);
-    }
-
-
-    const FILTER_OPTIONS = ['Все', 'Steam', 'Xbox', 'GOG', 'Epic', 'Бэклог', 'Играю', 'Пройдено'];
-
-    // Generate clean typographic SVG data-URI fallback poster when an image URL fails
-    function buildGeneratedPosterSvg(title, primaryColor) {
-      const safeTitle = (title || 'GAME').replace(/[<>&'"]/g, '');
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${primaryColor || '#272a34'}"/>
-              <stop offset="100%" stop-color="#0f1115"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="600" fill="url(#g)"/>
-          <rect x="20" y="20" width="360" height="560" rx="14" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
-          <circle cx="200" cy="230" r="56" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-          <text x="200" y="345" fill="#ffffff" font-family="sans-serif" font-weight="700" font-size="24" text-anchor="middle">${safeTitle.slice(0, 22)}</text>
-          <text x="200" y="378" fill="rgba(255,255,255,0.65)" font-family="sans-serif" font-size="14" text-anchor="middle">PC DIGITAL EDITION</text>
-        </svg>
-      `;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    // Calculate readable contrast text color (#111827 vs #f9fafb) for any solid hex color
-    function getContrastTextColor(hex) {
-      const clean = (hex || '#1e2028').replace('#', '');
-      if (clean.length !== 6) return '#f9fafb';
-      const r = parseInt(clean.substring(0, 2), 16);
-      const g = parseInt(clean.substring(2, 4), 16);
-      const b = parseInt(clean.substring(4, 6), 16);
-      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      return luminance > 0.62 ? '#111827' : '#f9fafb';
-    }
-
-    // Extract dominant/accent color from an image using offscreen Canvas
-    function extractDominantColorFromImageUrl(url) {
-      return new Promise((resolve) => {
-        if (!url) {
-          resolve(null);
-          return;
-        }
-        const img = new Image();
-        img.crossOrigin = 'Anonymous';
-        img.onload = () => {
-          try {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = 24;
-            canvas.height = 36;
-            ctx.drawImage(img, 0, 0, 24, 36);
-            const data = ctx.getImageData(0, 0, 24, 36).data;
-
-            let bestR = 45, bestG = 52, bestB = 68;
-            let bestScore = -1;
-
-            for (let i = 0; i < data.length; i += 4) {
-              const r = data[i];
-              const g = data[i + 1];
-              const b = data[i + 2];
-              const max = Math.max(r, g, b);
-              const min = Math.min(r, g, b);
-              const saturation = max === 0 ? 0 : (max - min) / max;
-              const brightness = max / 255;
-              // Prefer rich saturated colors that aren't pure black or washed-out white
-              const score = saturation * 2.2 + (brightness > 0.18 && brightness < 0.88 ? 0.6 : 0);
-              if (score > bestScore) {
-                bestScore = score;
-                bestR = r;
-                bestG = g;
-                bestB = b;
-              }
-            }
-            const toHex = (n) => n.toString(16).padStart(2, '0');
-            resolve(`#${toHex(bestR)}${toHex(bestG)}${toHex(bestB)}`);
-          } catch (err) {
-            resolve(null);
-          }
+    const buildDemoGames = () =>
+      DEMO_RAW.map(([t, y, p, g, appId], i) => {
+        const defaultStatus = ['backlog', 'backlog', 'backlog', 'playing', 'done', 'done', 'done', 'done', 'done', 'done'][hs(t) % 10];
+        return {
+          id: 'g_' + i,
+          t,
+          y,
+          p,
+          g,
+          cover: steamPoster(appId),
+          s: defaultStatus,
+          n: '',
+          color: ''
         };
-        img.onerror = () => resolve(null);
-        img.src = url;
       });
-    }
 
     // =========================================================================
-    // 3. PUBLIC API COVER SEARCH (STEAM STORE SEARCH + CORS FALLBACKS)
+    // 3. STATE MANAGEMENT & PERSISTENCE
     // =========================================================================
-    async function searchGameCoversOnline(query) {
-      const trimmed = query.trim();
-      if (!trimmed) return [];
+    let state = {
+      games: buildDemoGames(),
+      theme: 'dark',
+      lang: 'ru'
+    };
 
-      const results = [];
-      const encoded = encodeURIComponent(trimmed);
-      const steamApiUrl = `https://store.steampowered.com/api/storesearch/?term=${encoded}&l=russian&cc=RU`;
+    const loadState = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.games)) {
+          state.games = parsed.games;
+          state.theme = ['dark', 'light', 'emerald'].includes(parsed.theme) ? parsed.theme : 'dark';
+          state.lang = ['ru', 'be', 'en'].includes(parsed.lang) ? parsed.lang : 'ru';
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+    };
 
-      // Try direct Steam Store Search first, then CORS proxy fallback if browser blocks direct origin
-      const endpoints = [
-        steamApiUrl,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(steamApiUrl)}`
+    const saveState = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not write localStorage:', e);
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const t = (key) => I18N[state.lang][key];
+
+    const col = (g) => {
+      if (g.color) {
+        return `--c1:${g.color};--c2:color-mix(in srgb, ${g.color} 55%, #000)`;
+      }
+      const h = hs(g.t) % 360;
+      return `--c1:hsl(${h} 42% 25%);--c2:hsl(${(h + 35) % 360} 50% 11%)`;
+    };
+
+    let flt = 'all';
+    let searchQuery = '';
+    let cur = null;
+
+    // 3D physics state
+    let R = { y: 90, x: -6 }, target = null, vel = 0, drag = false, lx = 0, ly = 0, moved = 0, t0 = 0, lastTap = 0;
+    let ty = 0, tx = 0, gyro = true, raf = 0;
+
+    // =========================================================================
+    // 4. UI HELPERS: TOAST & IN-APP CONFIRM MODAL
+    // =========================================================================
+    let toastTimer = null;
+    const showToast = (msg) => {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+    };
+
+    let confirmCallback = null;
+    const openConfirm = (text, onOk) => {
+      $('confirmTitle').textContent = t('confirmTitle');
+      $('confirmText').textContent = text;
+      confirmCallback = onOk;
+      $('confirmModal').classList.add('on');
+    };
+
+    $('confirmCancelBtn').onclick = () => {
+      $('confirmModal').classList.remove('on');
+      confirmCallback = null;
+    };
+    $('confirmOkBtn').onclick = () => {
+      $('confirmModal').classList.remove('on');
+      if (confirmCallback) confirmCallback();
+      confirmCallback = null;
+    };
+
+    // =========================================================================
+    // 5. I18N & THEME APPLICATION
+    // =========================================================================
+    const applyTheme = () => {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const icons = { dark: '🌙', light: '☀️', emerald: '🌿' };
+      $('themeBtn').textContent = icons[state.theme] || '🌙';
+    };
+
+    const applyI18n = () => {
+      document.documentElement.lang = state.lang;
+      $('langBtn').textContent = state.lang.toUpperCase();
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[state.lang][key]) el.placeholder = I18N[state.lang][key];
+      });
+
+      $('footHint').textContent = t('footHint');
+      $('x').textContent = t('closeBox');
+      $('tl').textContent = gyro ? t('tiltOn') : t('tiltOff');
+      $('note').placeholder = t('notePh');
+      $('flip').textContent = t('flip');
+
+      const segBtns = $('seg').querySelectorAll('button');
+      segBtns[0].textContent = t('backlog');
+      segBtns[1].textContent = t('playing');
+      segBtns[2].textContent = t('done');
+
+      const fSel = $('fStatus').options;
+      if (fSel.length >= 3) {
+        fSel[0].textContent = t('backlog');
+        fSel[1].textContent = t('playing');
+        fSel[2].textContent = t('done');
+      }
+
+      renderChips();
+      if (cur && $('ov').classList.contains('on')) syncBoxUI();
+    };
+
+    // =========================================================================
+    // 6. RENDERING SHELVES & CHIPS
+    // =========================================================================
+    const renderChips = () => {
+      const FL = [
+        ['all', t('all')],
+        ['s', 'Steam'],
+        ['x', 'Xbox'],
+        ['g', 'GOG'],
+        ['e', 'Epic'],
+        ['backlog', t('backlog')],
+        ['playing', t('playing')],
+        ['done', t('done')]
       ];
+      $('chips').innerHTML = FL.map(
+        ([k, lbl]) => `<button data-f="${k}" class="${flt === k ? 'on' : ''}">${lbl}</button>`
+      ).join('');
+    };
 
-      for (const endpoint of endpoints) {
-        try {
-          const resp = await fetch(endpoint);
-          if (!resp.ok) continue;
-          const data = await resp.json();
-          if (data && Array.isArray(data.items) && data.items.length > 0) {
-            data.items.slice(0, 6).forEach((item) => {
-              if (item.id) {
-                results.push({
-                  appId: item.id,
-                  name: item.name,
-                  coverUrl: steamCover(item.id),
-                  fallbackCoverUrl: item.tiny_image || steamHeaderFallback(item.id)
-                });
-              }
-            });
-            if (results.length > 0) break;
-          }
-        } catch (err) {
-          // Try next fallback endpoint
-        }
-      }
-
-      // Secondary fallback: Wikipedia / Wikidata API search for box art if Steam yielded nothing
-      if (results.length === 0) {
-        try {
-          const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(trimmed + ' video game')}&gsrlimit=4&prop=pageimages&pithumbsize=500&format=json&origin=*`;
-          const resp = await fetch(wikiUrl);
-          if (resp.ok) {
-            const data = await resp.json();
-            const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
-            pages.forEach((p) => {
-              if (p.thumbnail?.source) {
-                results.push({
-                  appId: null,
-                  name: p.title,
-                  coverUrl: p.thumbnail.source,
-                  fallbackCoverUrl: p.thumbnail.source
-                });
-              }
-            });
-          }
-        } catch (err) {
-          // Ignore network failure
-        }
-      }
-
-      return results;
-    }
-
-    // =========================================================================
-    // 4. PERSISTENCE & INITIALIZATION
-    // =========================================================================
-    function loadGames() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            games = parsed;
-            return;
-          }
-        }
-      } catch (e) {
-        console.warn('Ошибка чтения localStorage:', e);
-      }
-      games = [...DEFAULT_GAMES];
-      saveGames();
-    }
-
-    function saveGames() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
-      } catch (e) {
-        console.warn('Ошибка сохранения в localStorage:', e);
-      }
-    }
-
-    // =========================================================================
-    // 5. FILTERING & RENDERING (SOLID SPINES + REAL COVERS IN 3D/SHOWCASE)
-    // =========================================================================
-    function getFilteredGames() {
-      return games.filter((game) => {
-        if (activeFilter !== 'Все') {
-          const isPlatform = ['Steam', 'Xbox', 'GOG', 'Epic'].includes(activeFilter);
-          if (isPlatform && game.platform !== activeFilter) return false;
-          if (!isPlatform && game.status !== activeFilter) return false;
-        }
-
-        if (searchQuery.trim() !== '') {
-          const q = searchQuery.toLowerCase();
-          const inTitle = game.title.toLowerCase().includes(q);
-          const inYear = String(game.year).includes(q);
-          const inTags = (game.tags || []).some((t) => t.toLowerCase().includes(q));
-          const inPlatform = game.platform.toLowerCase().includes(q);
-          if (!inTitle && !inYear && !inTags && !inPlatform) return false;
-        }
-
-        return true;
+    const getFiltered = () => {
+      const q = searchQuery.trim().toLowerCase();
+      return state.games.filter((g) => {
+        const matchFlt =
+          flt === 'all' ||
+          g.p === flt ||
+          (flt === 'backlog' && g.s === 'backlog') ||
+          (flt === 'playing' && g.s === 'playing') ||
+          (flt === 'done' && g.s === 'done');
+        if (!matchFlt) return false;
+        if (!q) return true;
+        return (
+          (g.t || '').toLowerCase().includes(q) ||
+          (g.g || '').toLowerCase().includes(q) ||
+          String(g.y || '').includes(q)
+        );
       });
-    }
+    };
 
-    function renderFilterBar() {
-      const container = document.getElementById('filterBar');
-      container.innerHTML = FILTER_OPTIONS.map((filter) => {
-        const isActive = activeFilter === filter;
-        const platformMeta = PLATFORMS[filter];
-        const iconHtml = platformMeta ? `<i class="${platformMeta.icon} mr-1.5 text-[11px]"></i>` : '';
+    const spineHtml = (g, full = false) => {
+      const h = hs(g.t);
+      const sty = full ? col(g) : `--w:${26 + (h % 12)}px;--h:${118 + (h % 16)}px;${col(g)}`;
+      const cls = ['sp'];
+      if (g.s === 'backlog') cls.push('sealed');
+      if (g.s === 'playing') cls.push('playing');
+      if (g.s === 'done') cls.push('done');
+      const plat = P[g.p] || P.s;
+      return `<div class="${cls.join(' ')}" data-id="${g.id}" style="${sty}"><i style="background:${plat[1]}">${plat[2]}</i><b>${g.t}</b><u>${g.y}</u></div>`;
+    };
 
-        return `
-          <button
-            data-filter="${filter}"
-            class="filter-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${
-              isActive
-                ? 'bg-amber-500 text-[#121316] border-amber-400 shadow-md shadow-amber-500/20'
-                : 'bg-[#1c1e24] text-gray-300 border-white/10 hover:bg-[#252830]'
-            }"
-          >
-            ${iconHtml}${filter}
-          </button>
-        `;
-      }).join('');
+    const draw = () => {
+      renderChips();
+      const L = getFiltered();
+      $('cnt').textContent = `(${L.length})`;
 
-      container.querySelectorAll('.filter-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter;
-          renderApp();
-        });
-      });
-    }
-
-    function getShelfCapacity() {
-      return isExpandedWidth ? 12 : 7;
-    }
-
-    // Renders strict monochromatic solid spines on the wooden shelves
-    function renderShelves(filteredGames) {
-      const cabinet = document.getElementById('shelfCabinet');
-      const perShelf = getShelfCapacity();
-      const rows = [];
-
-      for (let i = 0; i < filteredGames.length; i += perShelf) {
-        rows.push(filteredGames.slice(i, i + perShelf));
+      if (L.length === 0) {
+        $('shelves').innerHTML = `<div class="cab"><div class="empty-state">${t('emptyState')}</div></div>`;
+        return;
       }
 
-      while (rows.length < 3) {
-        rows.push([]);
-      }
-
-      cabinet.innerHTML = rows.map((rowGames) => {
-        const spinesHtml = rowGames.map((game) => {
-          const plat = PLATFORMS[game.platform] || PLATFORMS.Steam;
-          const isPlaying = game.status === 'Играю';
-          const isCompleted = game.status === 'Пройдено';
-          const isSteelbook = game.edition === 'Steelbook';
-          const isBigBox = game.edition === 'Big Box';
-          const isHighlighted = highlightedGameId === game.id;
-
-          const widthClass = isBigBox ? 'w-[50px] sm:w-[54px]' : isSteelbook ? 'w-[44px] sm:w-[46px]' : 'w-[40px] sm:w-[42px]';
-          const heightClass = isBigBox ? 'h-[168px]' : isCompleted ? 'h-[162px]' : 'h-[156px]';
-          const finishClass = isSteelbook ? 'edition-steelbook' : isBigBox ? 'edition-bigbox' : 'edition-matte';
-
-          return `
-            <div
-              data-game-id="${game.id}"
-              title="${game.title} (${game.platform} • ${game.edition} • ${game.status})"
-              style="background-color: ${game.primaryColor}; color: ${game.textColor || getContrastTextColor(game.primaryColor)};"
-              class="game-spine ${widthClass} ${heightClass} ${finishClass} ${isPlaying ? 'is-playing' : ''} ${isHighlighted ? 'shuffle-highlight ring-2 ring-amber-400 -translate-y-3' : ''} flex flex-col items-center justify-between py-1.5 px-1 shrink-0"
-            >
-              <!-- Top Platform Badge -->
-              <div
-                style="background-color: ${plat.spineHeaderBg}; color: ${plat.spineHeaderText};"
-                class="w-full py-1 rounded-[2px] flex items-center justify-center shadow-xs border-b border-black/30"
-              >
-                <i class="${plat.icon} text-[11px]"></i>
-              </div>
-
-              <!-- Vertical Stylized Game Title (Monochromatic Spine) -->
-              <div class="flex-1 flex items-center justify-center overflow-hidden my-1">
-                <span class="vertical-title font-spine font-bold text-[12px] sm:text-[13px] uppercase leading-none whitespace-nowrap">
-                  ${game.title}
-                </span>
-              </div>
-
-              <!-- Status Indicator Dot & Release Year -->
-              <div class="w-full flex flex-col items-center gap-0.5">
-                ${
-                  isCompleted
-                    ? '<span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_6px_#fbbf24]" title="Пройдено"></span>'
-                    : isPlaying
-                    ? '<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" title="Сейчас играю"></span>'
-                    : ''
-                }
-                <span class="text-[9px] font-bold opacity-85 tracking-tighter">${game.year}</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <section class="shelf-unit">
-            <div class="shelf-bay px-5 sm:px-7 pt-5 pb-0 min-h-[192px] flex items-end justify-center sm:justify-start gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
-              <div class="shelf-led-strip"></div>
-              ${spinesHtml}
-            </div>
-            <div class="shelf-plank"></div>
-          </section>
-        `;
-      }).join('');
-
-      cabinet.querySelectorAll('.game-spine').forEach((spine) => {
-        spine.addEventListener('click', () => {
-          openBoxPreview(spine.dataset.gameId);
-        });
+      const W = Math.max(240, window.innerWidth - 48);
+      const rows = [[]];
+      let w = 0;
+      L.forEach((g) => {
+        const sw = 26 + (hs(g.t) % 12) + 2;
+        if (w + sw > W && rows[rows.length - 1].length) {
+          rows.push([]);
+          w = 0;
+        }
+        rows[rows.length - 1].push(g);
+        w += sw;
       });
-    }
 
-    // Renders full-size 2:3 front covers in Showcase ("Витрина") mode
-    function renderShowcaseGrid(filteredGames) {
-      const grid = document.getElementById('showcaseGrid');
-      grid.innerHTML = filteredGames.map((game) => {
-        const plat = PLATFORMS[game.platform] || PLATFORMS.Steam;
-        const isSteelbook = game.edition === 'Steelbook';
-        const statusColor =
-          game.status === 'Пройдено'
-            ? 'text-amber-300 bg-black/70 border-amber-400/50'
-            : game.status === 'Играю'
-            ? 'text-emerald-300 bg-black/70 border-emerald-400/50'
-            : 'text-gray-200 bg-black/70 border-white/20';
+      $('shelves').innerHTML = `<div class="cab">${rows
+        .map((r) => `<div class="row">${r.map((g) => spineHtml(g)).join('')}</div>`)
+        .join('')}</div>`;
+    };
 
-        const generatedSvg = buildGeneratedPosterSvg(game.title, game.primaryColor);
-        const primaryImg = game.coverUrl || generatedSvg;
-        const secondaryImg = game.fallbackCoverUrl || generatedSvg;
+    // =========================================================================
+    // 7. 6-SIDED 3D BOX VIEWER
+    // =========================================================================
+    const box = $('box');
+    const stage = $('stage');
 
-        return `
-          <div
-            data-game-id="${game.id}"
-            style="border-left: 4px solid ${game.primaryColor};"
-            class="showcase-card ${isSteelbook ? 'edition-steelbook' : ''} rounded-2xl aspect-[2/3] flex flex-col justify-between p-2.5 border border-white/15 shadow-xl relative overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform bg-[#181a20]"
-          >
-            <!-- Real Game Cover Poster -->
-            <img
-              src="${primaryImg}"
-              alt="${game.title}"
-              loading="lazy"
-              onerror="if(this.dataset.triedFallback!=='1'){this.dataset.triedFallback='1';this.src='${secondaryImg}';}else{this.onerror=null;this.src='${generatedSvg}';}"
-              class="absolute inset-0 w-full h-full object-cover z-0"
-            />
+    const openBox = (id) => {
+      cur = state.games.find((g) => g.id === id);
+      if (!cur) return;
+      const g = cur;
+      const plat = P[g.p] || P.s;
 
-            <!-- Case Gloss & Vignette -->
-            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/85 pointer-events-none z-[1]"></div>
+      box.setAttribute('style', col(g));
+      const imgTag = g.cover
+        ? `<img class="cover-img" src="${g.cover}" alt="${g.t}" onerror="this.style.display='none'" />`
+        : '';
 
-            <div class="relative z-10 flex items-center justify-between gap-1">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold backdrop-blur-xs ${plat.badgeBg}">
-                <i class="${plat.icon} mr-1"></i>${plat.label}
-              </span>
-              <span class="text-[10px] font-bold text-white/90 bg-black/60 px-1.5 py-0.5 rounded">${game.year}</span>
-            </div>
-
-            <div class="relative z-10 pt-2">
-              <h3 class="font-spine font-bold text-xs sm:text-sm uppercase tracking-wide text-white leading-tight line-clamp-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] mb-1.5">
-                ${game.title}
-              </h3>
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border backdrop-blur-xs ${statusColor}">${game.status}</span>
-                <span class="text-[10px] font-semibold text-gray-200 bg-black/60 px-1.5 py-0.5 rounded">${game.hours} ч.</span>
-              </div>
-            </div>
+      box.innerHTML = `
+        <div class="f front">
+          <div class="art"></div>
+          <div class="fallback-copy">
+            <h2>${g.t}</h2>
+            <p>${g.y} · ${g.g || ''}</p>
           </div>
-        `;
-      }).join('');
+          ${imgTag}
+          <div class="tab" style="background:${plat[1]}">${plat[0]}</div>
+          <div class="wrap"><em>${t('sealed')}</em></div>
+          <div class="glare"></div>
+        </div>
+        <div class="f back">
+          <h3>${g.t}</h3>
+          <p>${g.y} · ${plat[0]}</p>
+          <p>${g.g || ''}</p>
+          <p id="bst"></p>
+          <div class="nt" id="bnt"></div>
+        </div>
+        <div class="f left">${spineHtml(g, true)}</div>
+        <div class="f right"></div>
+        <div class="f top3"></div>
+        <div class="f bot3"></div>
+      `;
 
-      grid.querySelectorAll('.showcase-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          openBoxPreview(card.dataset.gameId);
-        });
-      });
-    }
+      R = { y: 90, x: -6 };
+      target = -14;
+      vel = 0;
+      syncBoxUI();
+      $('ov').classList.remove('out');
+      $('ov').classList.add('on');
+      try {
+        navigator.vibrate && navigator.vibrate(12);
+      } catch (e) {}
+      cancelAnimationFrame(raf);
+      loop();
+    };
 
-    function renderApp() {
-      renderFilterBar();
-      const filtered = getFilteredGames();
-      document.getElementById('gameCountBadge').textContent = filtered.length;
+    const syncBoxUI = () => {
+      if (!cur) return;
+      box.classList.toggle('sealed', cur.s === 'backlog');
+      box.classList.toggle('worn', cur.s === 'done');
+      const wrapEm = box.querySelector('.wrap em');
+      if (wrapEm) wrapEm.textContent = t('sealed');
+      $('bst').textContent = I18N[state.lang].statusLine[cur.s] || '';
+      $('bnt').textContent = cur.n || '';
+      $('note').value = cur.n || '';
+      $('seg')
+        .querySelectorAll('button')
+        .forEach((b) => b.classList.toggle('on', b.dataset.s === cur.s));
+    };
 
-      const cabinet = document.getElementById('shelfCabinet');
-      const grid = document.getElementById('showcaseGrid');
-      const empty = document.getElementById('emptyState');
-
-      if (filtered.length === 0) {
-        cabinet.classList.add('hidden');
-        grid.classList.add('hidden');
-        empty.classList.remove('hidden');
-        return;
-      }
-
-      empty.classList.add('hidden');
-
-      if (viewMode === 'spines') {
-        cabinet.classList.remove('hidden');
-        grid.classList.add('hidden');
-        renderShelves(filtered);
-      } else {
-        cabinet.classList.add('hidden');
-        grid.classList.remove('hidden');
-        renderShowcaseGrid(filtered);
-      }
-    }
-
-    // =========================================================================
-    // 6. PULLED-OUT 3D BOX PREVIEW & INSIDE CASE MODAL
-    // =========================================================================
-    function openBoxPreview(gameId) {
-      const game = games.find((g) => g.id === gameId);
-      if (!game) return;
-      selectedGameId = gameId;
-
-      const plat = PLATFORMS[game.platform] || PLATFORMS.Steam;
-      document.getElementById('previewEditionBadge').textContent = `${game.edition || 'Standard'} Edition`;
-
-      // Left 3D edge stays solid monochromatic spine color
-      const spineEdge = document.getElementById('pulledBoxSpineEdge');
-      spineEdge.style.backgroundColor = game.primaryColor;
-
-      // Front cover uses real 2:3 game art with fallback
-      const boxFront = document.getElementById('pulledBoxFront');
-      boxFront.style.backgroundColor = game.primaryColor;
-
-      const coverImg = document.getElementById('previewCoverImg');
-      const fallbackLayer = document.getElementById('previewFallbackLayer');
-      const generatedSvg = buildGeneratedPosterSvg(game.title, game.primaryColor);
-
-      fallbackLayer.classList.add('hidden');
-      coverImg.classList.remove('hidden');
-      coverImg.dataset.triedFallback = '0';
-      coverImg.onerror = function () {
-        if (this.dataset.triedFallback !== '1' && game.fallbackCoverUrl) {
-          this.dataset.triedFallback = '1';
-          this.src = game.fallbackCoverUrl;
-        } else {
-          this.onerror = null;
-          this.src = generatedSvg;
-        }
-      };
-      coverImg.src = game.coverUrl || game.fallbackCoverUrl || generatedSvg;
-
-      const platPill = document.getElementById('previewPlatformPill');
-      platPill.className = `px-2.5 py-1 rounded-md text-[11px] font-bold flex items-center gap-1.5 shadow-md backdrop-blur-xs ${plat.badgeBg}`;
-      platPill.innerHTML = `<i class="${plat.icon}"></i><span>${plat.label}</span>`;
-
-      document.getElementById('previewYearText').textContent = game.year;
-      document.getElementById('previewGameTitle').textContent = game.title;
-      document.getElementById('previewBottomTitle').textContent = game.title;
-      document.getElementById('previewCoverIcon').innerHTML = `<i class="${game.icon || 'fa-solid fa-gamepad'}"></i>`;
-      document.getElementById('previewStatusLabel').textContent = game.status;
-      document.getElementById('previewHoursLabel').textContent = `${game.hours} ч.`;
-
-      const tagsRow = document.getElementById('previewTagsRow');
-      const tags = game.tags && game.tags.length ? game.tags : [game.platform, game.edition];
-      tagsRow.innerHTML = tags
-        .map((t) => `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-gray-300">#${t}</span>`)
-        .join('');
-
-      document.getElementById('boxPreviewModal').classList.remove('hidden');
-      resetBoxTilt();
-      if (motionListening && motionPermissionGranted) {
-        window.addEventListener('deviceorientation', handleDeviceOrientation, true);
-      }
-    }
-
-    function closeBoxPreview() {
-      document.getElementById('boxPreviewModal').classList.add('hidden');
-      resetBoxTilt();
-    }
-
-    function openInsideCase(gameId) {
-      const game = games.find((g) => g.id === gameId);
-      if (!game) return;
-      selectedGameId = gameId;
-
-      closeBoxPreview();
-
-      const plat = PLATFORMS[game.platform] || PLATFORMS.Steam;
-      const badge = document.getElementById('casePlatformBadge');
-      badge.className = `px-2 py-0.5 rounded text-[11px] font-bold shrink-0 ${plat.badgeBg}`;
-      badge.innerHTML = `<i class="${plat.icon} mr-1"></i>${plat.label}`;
-
-      document.getElementById('caseTitle').textContent = game.title;
-      document.getElementById('caseEditionText').textContent = `${game.edition} Edition`;
-      document.getElementById('caseYearText').textContent = game.year;
-      document.getElementById('caseNotesInput').value = game.notes || '';
-      document.getElementById('caseSpineColorDot').style.backgroundColor = game.primaryColor;
-
-      // Left flap mini cover jacket
-      const generatedSvg = buildGeneratedPosterSvg(game.title, game.primaryColor);
-      const miniImg = document.getElementById('caseMiniCoverImg');
-      miniImg.dataset.triedFallback = '0';
-      miniImg.onerror = function () {
-        if (this.dataset.triedFallback !== '1' && game.fallbackCoverUrl) {
-          this.dataset.triedFallback = '1';
-          this.src = game.fallbackCoverUrl;
-        } else {
-          this.onerror = null;
-          this.src = generatedSvg;
-        }
-      };
-      miniImg.src = game.coverUrl || game.fallbackCoverUrl || generatedSvg;
-
-      updateCaseStatusUI(game.status);
-      updateDiscAndProgressUI(game);
-
-      document.getElementById('insideCaseModal').classList.remove('hidden');
-    }
-
-    function updateCaseStatusUI(status) {
-      document.querySelectorAll('.case-status-btn').forEach((btn) => {
-        const isCurrent = btn.dataset.status === status;
-        btn.className = `case-status-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition ${
-          isCurrent
-            ? 'border-amber-400 bg-amber-500 text-[#121316] shadow-md shadow-amber-500/20'
-            : 'border-white/10 bg-[#22252e] text-gray-300 hover:bg-[#2a2e39]'
-        }`;
-      });
-    }
-
-    function updateDiscAndProgressUI(game) {
-      document.getElementById('caseHoursValue').textContent = `${game.hours} ч.`;
-      const pct = Number(game.completion || 0);
-      document.getElementById('caseCompletionValue').textContent = `${pct}%`;
-      document.getElementById('caseCompletionSlider').value = pct;
-
-      const circumference = 641;
-      const offset = circumference - (pct / 100) * circumference;
-      document.getElementById('discProgressCircle').style.strokeDashoffset = offset;
-
-      // Disc surface displays game cover art + solid base tint
-      const discArt = document.getElementById('discArtOverlay');
-      discArt.style.backgroundColor = game.primaryColor;
-      const discImg = document.getElementById('discCoverImg');
-      const generatedSvg = buildGeneratedPosterSvg(game.title, game.primaryColor);
-      discImg.dataset.triedFallback = '0';
-      discImg.onerror = function () {
-        if (this.dataset.triedFallback !== '1' && game.fallbackCoverUrl) {
-          this.dataset.triedFallback = '1';
-          this.src = game.fallbackCoverUrl;
-        } else {
-          this.onerror = null;
-          this.src = generatedSvg;
-        }
-      };
-      discImg.src = game.coverUrl || game.fallbackCoverUrl || generatedSvg;
-
-      document.getElementById('discPlatformLabel').textContent = `${game.platform} • PC DISC`;
-      document.getElementById('discTitleLabel').textContent = game.title;
-    }
-
-    // =========================================================================
-    // 7. INTERACTIVE DISC SPINNING (MOUSE & TOUCH)
-    // =========================================================================
-    function initDiscInteraction() {
-      const disc = document.getElementById('interactiveDisc');
-
-      function getAngle(clientX, clientY) {
-        const rect = disc.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        return Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI);
-      }
-
-      disc.addEventListener('pointerdown', (e) => {
-        isDraggingDisc = true;
-        lastPointerAngle = getAngle(e.clientX, e.clientY);
-        disc.setPointerCapture(e.pointerId);
-      });
-
-      disc.addEventListener('pointermove', (e) => {
-        if (!isDraggingDisc) return;
-        const currentAngle = getAngle(e.clientX, e.clientY);
-        const delta = currentAngle - lastPointerAngle;
-        discAngle += delta;
-        lastPointerAngle = currentAngle;
-        disc.style.transform = `rotate(${discAngle}deg)`;
-      });
-
-      disc.addEventListener('pointerup', () => {
-        isDraggingDisc = false;
-      });
-    }
-
-    // =========================================================================
-    // 8. RANDOM PICK ("Случайная игра на вечер")
-    // =========================================================================
-    function executeRandomPick() {
-      let pool = [...games];
-      if (randomScope === 'backlog') {
-        pool = games.filter((g) => g.status === 'Бэклог');
-      } else if (randomScope === 'playing') {
-        pool = games.filter((g) => g.status === 'Играю');
-      } else if (randomScope === 'short') {
-        pool = games.filter((g) => g.hours < 5);
-      }
-
-      if (pool.length === 0) {
-        pool = [...games];
-      }
-
-      document.getElementById('randomPopoverBackdrop').classList.add('hidden');
-      activeFilter = 'Все';
-      searchQuery = '';
-      document.getElementById('searchInput').value = '';
-      viewMode = 'spines';
-      updateViewToggleUI();
-
-      let ticks = 0;
-      const maxTicks = 10;
-      const interval = setInterval(() => {
-        const tempGame = pool[Math.floor(Math.random() * pool.length)];
-        highlightedGameId = tempGame.id;
-        renderApp();
-        ticks++;
-
-        if (ticks >= maxTicks) {
-          clearInterval(interval);
-          const chosen = pool[Math.floor(Math.random() * pool.length)];
-          highlightedGameId = chosen.id;
-          renderApp();
-          setTimeout(() => {
-            openBoxPreview(chosen.id);
-            highlightedGameId = null;
-            renderApp();
-          }, 380);
-        }
-      }, 90);
-    }
-
-    // =========================================================================
-    // 9. ADD NEW GAME MODAL: COVER SEARCH, PREVIEW & SOLID SPINE PALETTE
-    // =========================================================================
-    function setNewCoverPreview(url, fallbackUrl = '') {
-      newCoverUrl = url || '';
-      newFallbackCoverUrl = fallbackUrl || url || '';
-      const img = document.getElementById('newCoverPreviewImg');
-      const placeholder = document.getElementById('newCoverPlaceholder');
-
-      if (!newCoverUrl) {
-        img.classList.add('hidden');
-        placeholder.classList.remove('hidden');
-        return;
-      }
-
-      img.dataset.triedFallback = '0';
-      img.onerror = function () {
-        if (this.dataset.triedFallback !== '1' && newFallbackCoverUrl && newFallbackCoverUrl !== this.src) {
-          this.dataset.triedFallback = '1';
-          this.src = newFallbackCoverUrl;
-        } else {
-          this.classList.add('hidden');
-          placeholder.classList.remove('hidden');
-        }
-      };
-      img.onload = function () {
-        img.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-      };
-      img.src = newCoverUrl;
-    }
-
-    async function handleModalCoverSearch() {
-      const title = document.getElementById('newTitleInput').value.trim();
-      const statusText = document.getElementById('coverSearchStatusText');
-      const icon = document.getElementById('searchCoverIcon');
-      const candidatesRow = document.getElementById('coverCandidatesRow');
-      const candidatesList = document.getElementById('coverCandidatesList');
-
-      if (!title) {
-        statusText.textContent = 'Сначала введите название игры';
-        return;
-      }
-
-      statusText.textContent = 'Поиск обложек в Steam / базе...';
-      icon.className = 'fa-solid fa-spinner fa-spin';
-
-      const candidates = await searchGameCoversOnline(title);
-      icon.className = 'fa-solid fa-magnifying-glass';
-
-      if (candidates.length === 0) {
-        statusText.textContent = 'Не найдено — вставьте URL или загрузите файл';
-        candidatesRow.classList.add('hidden');
-        return;
-      }
-
-      statusText.textContent = `Найдено вариантов: ${candidates.length}`;
-      candidatesRow.classList.remove('hidden');
-
-      candidatesList.innerHTML = candidates.map((c, idx) => `
-        <button
-          type="button"
-          data-cand-idx="${idx}"
-          title="${c.name}"
-          class="cand-thumb-btn w-11 h-16 rounded-md overflow-hidden border border-white/20 hover:border-amber-400 shrink-0 bg-[#1c1e26] transition"
-        >
-          <img
-            src="${c.coverUrl}"
-            alt="${c.name}"
-            onerror="this.onerror=null;this.src='${c.fallbackCoverUrl}';"
-            class="w-full h-full object-cover"
-          />
-        </button>
-      `).join('');
-
-      candidatesList.querySelectorAll('.cand-thumb-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const chosen = candidates[Number(btn.dataset.candIdx)];
-          if (!chosen) return;
-          document.getElementById('newCoverUrlInput').value = chosen.coverUrl;
-          setNewCoverPreview(chosen.coverUrl, chosen.fallbackCoverUrl);
-          statusText.textContent = `Выбрано: ${chosen.name}`;
-        });
-      });
-
-      // Automatically select first candidate
-      const first = candidates[0];
-      document.getElementById('newCoverUrlInput').value = first.coverUrl;
-      setNewCoverPreview(first.coverUrl, first.fallbackCoverUrl);
-    }
-
-    function renderColorSwatches() {
-      const container = document.getElementById('colorSwatches');
-      container.innerHTML = SPINE_COLORS.map((c, idx) => {
-        const active = c.primary.toLowerCase() === customPrimaryHex.toLowerCase();
-        return `
-          <button
-            type="button"
-            data-color-idx="${idx}"
-            title="${c.name}"
-            style="background-color: ${c.primary};"
-            class="w-7 h-7 rounded-lg border-2 transition ${active ? 'border-white scale-110 shadow-md' : 'border-white/15 opacity-80 hover:opacity-100'}"
-          ></button>
-        `;
-      }).join('');
-
-      container.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const chosen = SPINE_COLORS[Number(btn.dataset.colorIdx)];
-          customPrimaryHex = chosen.primary;
-          customTextHex = chosen.text;
-          document.getElementById('customSpineColorPicker').value = customPrimaryHex;
-          renderColorSwatches();
-        });
-      });
-    }
-
-    // Batch update missing or broken covers across existing collection
-    async function refreshAllMissingCovers() {
-      const icon = document.getElementById('refreshAllCoversIcon');
-      icon.className = 'fa-solid fa-spinner fa-spin text-xs';
-
-      let updatedCount = 0;
-      for (const game of games) {
-        if (!game.coverUrl || game.coverUrl.startsWith('data:image/svg+xml')) {
-          const found = await searchGameCoversOnline(game.title);
-          if (found.length > 0) {
-            game.coverUrl = found[0].coverUrl;
-            game.fallbackCoverUrl = found[0].fallbackCoverUrl;
-            updatedCount++;
-          }
-        }
-      }
-
-      saveGames();
-      renderApp();
-      icon.className = 'fa-solid fa-check text-emerald-400 text-xs';
+    const closeBox = () => {
+      target = Math.round((R.y - 90) / 360) * 360 + 90;
+      vel = 0;
+      $('ov').classList.add('out');
       setTimeout(() => {
-        icon.className = 'fa-solid fa-wand-magic-sparkles text-xs';
-      }, 1500);
-    }
+        $('ov').classList.remove('on');
+        cancelAnimationFrame(raf);
+      }, 300);
+    };
 
-    function updateViewToggleUI() {
-      const spinesBtn = document.getElementById('viewSpinesBtn');
-      const showcaseBtn = document.getElementById('viewShowcaseBtn');
-      if (viewMode === 'spines') {
-        spinesBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-500 text-[#121316]';
-        showcaseBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-gray-200';
-      } else {
-        showcaseBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-500 text-[#121316]';
-        spinesBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-gray-400 hover:text-gray-200';
-      }
-    }
+    const flip = () => {
+      target = (Math.round(R.y / 180) + 1) * 180;
+      vel = 0;
+    };
 
-    // =========================================================================
-    // 10. EVENT LISTENERS WIRING
-    // =========================================================================
-    function bindEvent(id, eventName, handler) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener(eventName, handler);
-      }
-    }
-
-    function initEvents() {
-      // Batch refresh covers
-      bindEvent('refreshAllCoversBtn', 'click', refreshAllMissingCovers);
-
-      // Search toggle & input
-      bindEvent('toggleSearchBtn', 'click', () => {
-        const wrapper = document.getElementById('searchBarWrapper');
-        wrapper.classList.toggle('hidden');
-        if (!wrapper.classList.contains('hidden')) {
-          document.getElementById('searchInput').focus();
-        }
-      });
-
-      bindEvent('searchInput', 'input', (e) => {
-        searchQuery = e.target.value;
-        document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
-        renderApp();
-      });
-
-      bindEvent('clearSearchBtn', 'click', () => {
-        searchQuery = '';
-        document.getElementById('searchInput').value = '';
-        document.getElementById('clearSearchBtn').classList.add('hidden');
-        renderApp();
-      });
-
-      // View mode toggle
-      bindEvent('viewSpinesBtn', 'click', () => {
-        viewMode = 'spines';
-        updateViewToggleUI();
-        renderApp();
-      });
-
-      bindEvent('viewShowcaseBtn', 'click', () => {
-        viewMode = 'showcase';
-        updateViewToggleUI();
-        renderApp();
-      });
-
-      // Expand desktop viewport width
-      bindEvent('toggleWidthBtn', 'click', () => {
-        isExpandedWidth = !isExpandedWidth;
-        const shell = document.getElementById('appShell');
-        const icon = document.getElementById('widthIcon');
-        if (isExpandedWidth) {
-          shell.classList.remove('max-w-[460px]');
-          shell.classList.add('max-w-4xl');
-          icon.className = 'fa-solid fa-down-left-and-up-right-to-center text-xs';
-        } else {
-          shell.classList.remove('max-w-4xl');
-          shell.classList.add('max-w-[460px]');
-          icon.className = 'fa-solid fa-up-right-and-down-left-from-center text-xs';
-        }
-        renderApp();
-      });
-
-      // Reset filters
-      bindEvent('resetFiltersBtn', 'click', () => {
-        activeFilter = 'Все';
-        searchQuery = '';
-        document.getElementById('searchInput').value = '';
-        renderApp();
-      });
-
-      // Box Preview Modal controls
-      bindEvent('closeBoxPreviewBtn', 'click', closeBoxPreview);
-      bindEvent('boxPreviewModal', 'click', (e) => {
-        if (e.target.id === 'boxPreviewModal') closeBoxPreview();
-      });
-
-      bindEvent('openInsideCaseBtn', 'click', () => {
-        if (selectedGameId) openInsideCase(selectedGameId);
-      });
-
-      bindEvent('cycleStatusQuickBtn', 'click', () => {
-        const game = games.find((g) => g.id === selectedGameId);
-        if (!game) return;
-        const order = ['Бэклог', 'Играю', 'Пройдено', 'Заброшено'];
-        const nextStatus = order[(order.indexOf(game.status) + 1) % order.length];
-        game.status = nextStatus;
-        if (nextStatus === 'Пройдено' && game.completion < 100) game.completion = 100;
-        saveGames();
-        openBoxPreview(game.id);
-        renderApp();
-      });
-
-      // Inside Case Modal controls
-      bindEvent('closeInsideCaseBtn', 'click', () => {
-        document.getElementById('insideCaseModal').classList.add('hidden');
-      });
-
-      bindEvent('insideCaseModal', 'click', (e) => {
-        if (e.target.id === 'insideCaseModal') {
-          document.getElementById('insideCaseModal').classList.add('hidden');
-        }
-      });
-
-      // Sync spine color from cover inside open case modal
-      bindEvent('caseSyncSpineColorBtn', 'click', async () => {
-        const game = games.find((g) => g.id === selectedGameId);
-        if (!game) return;
-        const extracted = await extractDominantColorFromImageUrl(game.coverUrl || game.fallbackCoverUrl);
-        if (extracted) {
-          game.primaryColor = extracted;
-          game.textColor = getContrastTextColor(extracted);
-          document.getElementById('caseSpineColorDot').style.backgroundColor = extracted;
-          saveGames();
-          renderApp();
-        }
-      });
-
-      document.querySelectorAll('.case-status-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const game = games.find((g) => g.id === selectedGameId);
-          if (!game) return;
-          game.status = btn.dataset.status;
-          if (game.status === 'Пройдено' && game.completion < 100) {
-            game.completion = 100;
-            updateDiscAndProgressUI(game);
+    const loop = () => {
+      if (!drag) {
+        if (target !== null) {
+          R.y += (target - R.y) * 0.14;
+          if (Math.abs(target - R.y) < 0.1) {
+            R.y = target;
+            target = null;
           }
-          saveGames();
-          updateCaseStatusUI(game.status);
-          renderApp();
-        });
-      });
-
-      bindEvent('caseNotesInput', 'input', (e) => {
-        const game = games.find((g) => g.id === selectedGameId);
-        if (!game) return;
-        game.notes = e.target.value;
-        saveGames();
-        const toast = document.getElementById('notesSavedToast');
-        toast.style.opacity = '1';
-        clearTimeout(toast._timer);
-        toast._timer = setTimeout(() => {
-          toast.style.opacity = '0';
-        }, 1100);
-      });
-
-      bindEvent('increaseHoursBtn', 'click', () => {
-        const game = games.find((g) => g.id === selectedGameId);
-        if (!game) return;
-        game.hours = Number(game.hours || 0) + 1;
-        saveGames();
-        updateDiscAndProgressUI(game);
-        renderApp();
-      });
-
-      bindEvent('decreaseHoursBtn', 'click', () => {
-        const game = games.find((g) => g.id === selectedGameId);
-        if (!game) return;
-        game.hours = Math.max(0, Number(game.hours || 0) - 1);
-        saveGames();
-        updateDiscAndProgressUI(game);
-        renderApp();
-      });
-
-      bindEvent('caseCompletionSlider', 'input', (e) => {
-        const game = games.find((g) => g.id === selectedGameId);
-        if (!game) return;
-        game.completion = Number(e.target.value);
-        saveGames();
-        updateDiscAndProgressUI(game);
-      });
-
-      bindEvent('deleteGameBtn', 'click', () => {
-        if (!selectedGameId) return;
-        games = games.filter((g) => g.id !== selectedGameId);
-        saveGames();
-        document.getElementById('insideCaseModal').classList.add('hidden');
-        renderApp();
-      });
-
-      // Random Game Shuffle Popover
-      bindEvent('randomPickBtn', 'click', () => {
-        document.getElementById('randomPopoverBackdrop').classList.remove('hidden');
-      });
-
-      bindEvent('closeRandomPopoverBtn', 'click', () => {
-        document.getElementById('randomPopoverBackdrop').classList.add('hidden');
-      });
-
-      document.querySelectorAll('.random-scope-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          randomScope = btn.dataset.randomScope;
-          document.querySelectorAll('.random-scope-btn').forEach((b) => {
-            const active = b.dataset.randomScope === randomScope;
-            b.className = `random-scope-btn px-3 py-2.5 rounded-xl border text-xs font-semibold text-left ${
-              active
-                ? 'border-amber-500 bg-amber-500/15 text-amber-300'
-                : 'border-white/10 bg-[#23262f] text-gray-300'
-            }`;
-          });
-        });
-      });
-
-      bindEvent('executeRandomPickBtn', 'click', executeRandomPick);
-
-      // Add Game Modal & Cover Search Listeners
-      bindEvent('openAddModalBtn', 'click', () => {
-        customPrimaryHex = SPINE_COLORS[0].primary;
-        customTextHex = SPINE_COLORS[0].text;
-        newCoverUrl = '';
-        newFallbackCoverUrl = '';
-        document.getElementById('addGameForm').reset();
-        setNewCoverPreview('');
-        document.getElementById('coverCandidatesRow').classList.add('hidden');
-        document.getElementById('coverSearchStatusText').textContent = 'Введите название для поиска';
-        renderColorSwatches();
-        document.getElementById('addGameModal').classList.remove('hidden');
-      });
-
-      bindEvent('closeAddModalBtn', 'click', () => {
-        document.getElementById('addGameModal').classList.add('hidden');
-      });
-
-      bindEvent('searchCoverBtn', 'click', handleModalCoverSearch);
-
-      bindEvent('newTitleInput', 'input', (e) => {
-        clearTimeout(autoSearchDebounce);
-        const val = e.target.value.trim();
-        if (val.length >= 3) {
-          autoSearchDebounce = setTimeout(() => {
-            handleModalCoverSearch();
-          }, 650);
+        } else {
+          R.y += vel;
+          vel *= 0.95;
+          if (Math.abs(vel) < 0.02) vel = 0;
         }
-      });
+        R.x += (-6 - R.x) * 0.06;
+      }
+      const y = R.y + ty;
+      const x = R.x + tx;
+      box.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`;
+      const fr = box.querySelector('.front');
+      if (fr) {
+        const r = (y * Math.PI) / 180;
+        fr.style.setProperty('--gx', `${50 - Math.sin(r) * 60 - ty * 1.4}%`);
+        fr.style.setProperty('--gy', `${30 + x * 1.2}%`);
+      }
+      raf = requestAnimationFrame(loop);
+    };
 
-      bindEvent('newCoverUrlInput', 'input', (e) => {
-        const val = e.target.value.trim();
-        setNewCoverPreview(val, val);
-      });
+    // =========================================================================
+    // 8. EVENTS & INTERACTIONS
+    // =========================================================================
+    $('chips').onclick = (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      flt = b.dataset.f;
+      draw();
+    };
 
-      bindEvent('newCoverFileInput', 'change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const dataUrl = reader.result;
-          document.getElementById('newCoverUrlInput').value = '';
-          setNewCoverPreview(dataUrl, dataUrl);
-          document.getElementById('coverSearchStatusText').textContent = `Загружен файл: ${file.name}`;
-        };
-        reader.readAsDataURL(file);
-      });
+    $('shelves').onclick = (e) => {
+      const sp = e.target.closest('.sp');
+      if (!sp) return;
+      sp.classList.add('pull');
+      const id = sp.dataset.id;
+      setTimeout(() => {
+        sp.classList.remove('pull');
+        openBox(id);
+      }, 150);
+    };
 
-      bindEvent('extractAccentFromCoverBtn', 'click', async () => {
-        const statusText = document.getElementById('coverSearchStatusText');
-        if (!newCoverUrl) {
-          statusText.textContent = 'Сначала выберите или загрузите обложку';
+    $('searchToggleBtn').onclick = () => {
+      const wrap = $('searchWrap');
+      wrap.classList.toggle('open');
+      if (wrap.classList.contains('open')) $('searchInput').focus();
+    };
+    $('searchInput').oninput = (e) => {
+      searchQuery = e.target.value;
+      draw();
+    };
+    $('searchClearBtn').onclick = () => {
+      searchQuery = '';
+      $('searchInput').value = '';
+      draw();
+    };
+
+    $('themeBtn').onclick = () => {
+      const order = ['dark', 'light', 'emerald'];
+      state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+      applyTheme();
+      saveState();
+      showToast(I18N[state.lang].themeNames[state.theme]);
+    };
+
+    $('langBtn').onclick = () => {
+      const order = ['ru', 'be', 'en'];
+      state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
+      applyI18n();
+      draw();
+      saveState();
+    };
+
+    $('randomBtn').onclick = () => {
+      const L = getFiltered();
+      const pool = L.length ? L : state.games;
+      if (!pool.length) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      openBox(pick.id);
+    };
+
+    // 3D Viewer Controls
+    $('seg').onclick = (e) => {
+      const b = e.target.closest('button');
+      if (!b || !cur) return;
+      cur.s = b.dataset.s;
+      saveState();
+      syncBoxUI();
+      const left = box.querySelector('.left');
+      if (left) left.innerHTML = spineHtml(cur, true);
+      draw();
+    };
+
+    $('note').oninput = (e) => {
+      if (!cur) return;
+      cur.n = e.target.value;
+      saveState();
+      $('bnt').textContent = cur.n;
+    };
+
+    $('flip').onclick = flip;
+    $('x').onclick = closeBox;
+
+    $('delGameBtn').onclick = () => {
+      if (!cur) return;
+      openConfirm(t('confirmDelete'), () => {
+        state.games = state.games.filter((g) => g.id !== cur.id);
+        saveState();
+        closeBox();
+        draw();
+        showToast(t('toastDeleted'));
+      });
+    };
+
+    stage.onpointerdown = (e) => {
+      drag = true;
+      target = null;
+      vel = 0;
+      lx = e.clientX;
+      ly = e.clientY;
+      moved = 0;
+      t0 = Date.now();
+      stage.setPointerCapture(e.pointerId);
+    };
+
+    stage.onpointermove = (e) => {
+      if (!drag) return;
+      const dx = e.clientX - lx;
+      const dy = e.clientY - ly;
+      lx = e.clientX;
+      ly = e.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      R.y += dx * 0.55;
+      vel = dx * 0.55;
+      R.x = Math.max(-30, Math.min(30, R.x - dy * 0.25));
+    };
+
+    stage.onpointerup = (e) => {
+      drag = false;
+      if (moved < 8 && Date.now() - t0 < 300) {
+        if (!e.target.closest('.box')) {
+          closeBox();
           return;
         }
-        statusText.textContent = 'Подбор цвета с обложки...';
-        const extracted = await extractDominantColorFromImageUrl(newCoverUrl);
-        if (extracted) {
-          customPrimaryHex = extracted;
-          customTextHex = getContrastTextColor(extracted);
-          document.getElementById('customSpineColorPicker').value = extracted;
-          renderColorSwatches();
-          statusText.textContent = `Акцент корешка подобран (${extracted})`;
+        if (Date.now() - lastTap < 320) {
+          flip();
+          lastTap = 0;
         } else {
-          const idx = document.getElementById('newTitleInput').value.length % SPINE_COLORS.length;
-          customPrimaryHex = SPINE_COLORS[idx].primary;
-          customTextHex = SPINE_COLORS[idx].text;
-          renderColorSwatches();
-          statusText.textContent = 'Подобран гармоничный цвет из палитры';
+          lastTap = Date.now();
         }
+      }
+    };
+
+    // Gyroscope tilt toggle
+    $('tl').onclick = async () => {
+      if (
+        typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof DeviceOrientationEvent.requestPermission === 'function'
+      ) {
+        try {
+          await DeviceOrientationEvent.requestPermission();
+        } catch (e) {}
+      }
+      gyro = !gyro;
+      $('tl').textContent = gyro ? t('tiltOn') : t('tiltOff');
+      if (!gyro) {
+        tx = 0;
+        ty = 0;
+      }
+    };
+
+    addEventListener('deviceorientation', (e) => {
+      if (!gyro || e.gamma == null) return;
+      ty = Math.max(-25, Math.min(25, e.gamma)) * 0.35;
+      tx = Math.max(-25, Math.min(25, (e.beta || 45) - 45)) * -0.25;
+    });
+
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if ($('confirmModal').classList.contains('on')) $('confirmModal').classList.remove('on');
+        else if ($('addModal').classList.contains('on')) $('addModal').classList.remove('on');
+        else if ($('backupModal').classList.contains('on')) $('backupModal').classList.remove('on');
+        else if ($('ov').classList.contains('on')) closeBox();
+      }
+    });
+
+    addEventListener('resize', draw);
+
+    // Add Game Modal
+    $('addBtn').onclick = () => {
+      $('addForm').reset();
+      $('fCoverPreview').style.display = 'none';
+      $('fColorAuto').checked = true;
+      $('addModal').classList.add('on');
+    };
+    $('closeAddModal').onclick = () => $('addModal').classList.remove('on');
+    $('fCoverUrl').oninput = (e) => {
+      const url = e.target.value.trim();
+      const img = $('fCoverPreview');
+      if (url) {
+        img.src = url;
+        img.style.display = 'block';
+        img.onerror = () => (img.style.display = 'none');
+      } else {
+        img.style.display = 'none';
+      }
+    };
+
+    $('addForm').onsubmit = (e) => {
+      e.preventDefault();
+      const title = $('fTitle').value.trim();
+      if (!title) return;
+      const newGame = {
+        id: 'g_' + Date.now(),
+        t: title,
+        y: $('fYear').value || '2024',
+        g: $('fGenre').value.trim() || 'Game',
+        p: $('fPlatform').value,
+        s: $('fStatus').value,
+        cover: $('fCoverUrl').value.trim(),
+        n: '',
+        color: $('fColorAuto').checked ? '' : $('fColor').value
+      };
+      state.games.unshift(newGame);
+      saveState();
+      $('addModal').classList.remove('on');
+      draw();
+      showToast(t('toastAdded'));
+    };
+
+    // Backup Modal (Export / Import / Reset)
+    $('backupBtn').onclick = () => $('backupModal').classList.add('on');
+    $('closeBackupModal').onclick = () => $('backupModal').classList.remove('on');
+
+    $('exportJsonBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `shelf-pro-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(t('toastExported'));
+    };
+
+    $('importJsonInput').onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.games)) {
+            state.games = parsed.games;
+            if (parsed.theme) state.theme = parsed.theme;
+            if (parsed.lang) state.lang = parsed.lang;
+            saveState();
+            applyTheme();
+            applyI18n();
+            draw();
+            $('backupModal').classList.remove('on');
+            showToast(t('toastImported'));
+          } else {
+            showToast(t('toastImportErr'));
+          }
+        } catch (err) {
+          showToast(t('toastImportErr'));
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    };
+
+    $('resetDemoBtn').onclick = () => {
+      openConfirm(t('confirmReset'), () => {
+        state.games = buildDemoGames();
+        saveState();
+        draw();
+        $('backupModal').classList.remove('on');
+        showToast(t('toastReset'));
       });
+    };
 
-      bindEvent('customSpineColorPicker', 'input', (e) => {
-        customPrimaryHex = e.target.value;
-        customTextHex = getContrastTextColor(customPrimaryHex);
-        renderColorSwatches();
-      });
-
-      bindEvent('addGameForm', 'submit', (e) => {
-        e.preventDefault();
-        const title = document.getElementById('newTitleInput').value.trim();
-        if (!title) return;
-
-        const platform = document.getElementById('newPlatformInput').value;
-        const status = document.getElementById('newStatusInput').value;
-        const edition = document.getElementById('newEditionInput').value;
-        const year = Number(document.getElementById('newYearInput').value) || 2024;
-        const hours = Number(document.getElementById('newHoursInput').value) || 0;
-        const notes = document.getElementById('newNotesInput').value.trim();
-        const manualUrl = document.getElementById('newCoverUrlInput').value.trim();
-        const finalCover = newCoverUrl || manualUrl || buildGeneratedPosterSvg(title, customPrimaryHex);
-
-        const newGame = {
-          id: 'game_' + Date.now(),
-          title: title.toUpperCase(),
-          platform,
-          status,
-          edition,
-          year,
-          hours,
-          completion: status === 'Пройдено' ? 100 : 0,
-          primaryColor: customPrimaryHex,
-          textColor: customTextHex,
-          coverUrl: finalCover,
-          fallbackCoverUrl: newFallbackCoverUrl || finalCover,
-          icon: 'fa-solid fa-gamepad',
-          tags: [platform, edition],
-          notes
-        };
-
-        games.unshift(newGame);
-        saveGames();
-        document.getElementById('addGameForm').reset();
-        document.getElementById('addGameModal').classList.add('hidden');
-        activeFilter = 'Все';
-        renderApp();
-        openBoxPreview(newGame.id);
-      });
-    }
-
-    // Boot application safely whether DOMContentLoaded already fired or not
-    function bootApp() {
-      loadGames();
-      initPreferences();
-      initDiscInteraction();
-      initBoxMotion();
-      initEvents();
-      renderApp();
-      if (currentLanguage !== 'ru') translateDocument();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bootApp);
-    } else {
-      bootApp();
-    }
+    // Boot
+    loadState();
+    applyTheme();
+    applyI18n();
+    draw();
   </script>
 </body>
 </html>
