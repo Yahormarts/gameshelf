@@ -722,7 +722,11 @@
       pointer-events: none;
     }
 
-    /* Back face with screenshot, synopsis & live note */
+    .playing-glow .front {
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 24px rgba(245, 166, 35, 0.35);
+    }
+
+    /* Back face with real screenshot (when available), synopsis & live note */
     .back {
       transform: rotateY(180deg) translateZ(calc(var(--D) / 2));
       background: linear-gradient(180deg, #e5ddd0, #d4cab9);
@@ -756,20 +760,26 @@
       border-radius: 5px;
       border: 1px solid rgba(0, 0, 0, 0.25);
       background: #231d16;
+      margin-bottom: 4px;
     }
 
     .back .syn {
       font-size: 10.5px;
-      line-height: 1.3;
+      line-height: 1.32;
       color: #2c241b;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
+    .back .syn.tall {
+      -webkit-line-clamp: 8;
+    }
+
     .back .nt {
       padding-top: 5px;
+      margin-top: 4px;
       border-top: 1px solid rgba(0, 0, 0, 0.18);
       font-size: 10px;
       font-style: italic;
@@ -781,13 +791,16 @@
     }
 
     .back .back-hint {
+      width: 100%;
+      border: 0;
       font-size: 9.5px;
       font-weight: 700;
       text-align: center;
-      padding: 5px 6px;
+      padding: 6px 6px;
       border-radius: 6px;
-      background: rgba(24, 19, 14, 0.88);
+      background: rgba(24, 19, 14, 0.9);
       color: #f8e5be;
+      cursor: pointer;
     }
 
     .left, .right {
@@ -940,7 +953,7 @@
 
     .modal {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--panel-solid);
@@ -1123,25 +1136,79 @@
       transform: scale(1.1);
     }
 
-    /* Booklet Gallery */
-    .booklet-shots {
+    /* Booklet Horizontal Screenshot Gallery */
+    .booklet-shots-wrap {
       display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .booklet-shots img {
-      width: 100%;
-      height: 98px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--chipb);
-      background: var(--chip);
+    .booklet-shots {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
     }
 
-    .booklet-shots img.full {
-      grid-column: 1 / -1;
-      height: 150px;
+    .booklet-shots img {
+      flex: 0 0 84%;
+      height: 162px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+      scroll-snap-align: start;
+      cursor: zoom-in;
+    }
+
+    .booklet-shots.single img {
+      flex: 1 1 100%;
+    }
+
+    .bk-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+
+    .bk-retry-btn {
+      border: 1px solid var(--chipb);
+      background: var(--chip);
+      color: var(--acc);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Fullscreen Lightbox for Screenshots */
+    .lightbox-ov {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .lightbox-ov.on {
+      display: flex;
+    }
+
+    .lightbox-ov img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
     }
 
     .btn-primary {
@@ -1295,11 +1362,22 @@
         <button type="button" class="icon-btn" id="closeBookletBtn">✕</button>
       </div>
       <div id="bkMeta" style="font-size:12px;color:var(--dim);font-weight:600;"></div>
-      <div class="booklet-shots" id="bkShots"></div>
+      <div class="booklet-shots-wrap">
+        <div class="booklet-shots" id="bkShots"></div>
+        <div class="bk-status-row" id="bkStatusRow">
+          <span id="bkShotsStatus"></span>
+          <button type="button" class="bk-retry-btn" id="bkRetryBtn" style="display:none;" data-i18n="btnLoadShots">Загрузить скриншоты</button>
+        </div>
+      </div>
       <p id="bkDesc" style="margin:0;font-size:13px;line-height:1.48;"></p>
       <div id="bkNoteBox" style="background:var(--chip);border:1px solid var(--chipb);border-radius:10px;padding:9px 11px;font-size:12px;font-style:italic;color:var(--dim);"></div>
       <a id="bkStoreLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align:center;text-decoration:none;display:block;" data-i18n="openStore">Открыть в магазине ↗</a>
     </div>
+  </div>
+
+  <!-- Screenshot Lightbox -->
+  <div class="lightbox-ov" id="lightboxModal">
+    <img id="lightboxImg" src="" alt="Screenshot preview" />
   </div>
 
   <!-- Smart Add Game Modal -->
@@ -1347,11 +1425,11 @@
         <div class="grid-2">
           <div class="field">
             <label for="fYear" data-i18n="lblYear">Год</label>
-            <input type="number" id="fYear" min="1970" max="2035" value="2024" required />
+            <input type="number" id="fYear" min="1970" max="2035" placeholder="2024" required />
           </div>
           <div class="field">
             <label for="fGenre" data-i18n="lblGenre">Жанр</label>
-            <input type="text" id="fGenre" value="RPG" required />
+            <input type="text" id="fGenre" placeholder="RPG" required />
           </div>
         </div>
 
@@ -1440,7 +1518,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'shelf_pro_v2';
+    const STORAGE_KEY = 'shelf_pro_v3';
+    const YEAR_RE = /\b(19\d{2}|20\d{2})\b/;
+
     const PLATFORMS = {
       s: { name: 'Steam', code: 'S', bg: '#2b4a63', storeUrl: (id, q) => id ? `https://store.steampowered.com/app/${id}` : `https://store.steampowered.com/search/?term=${encodeURIComponent(q)}` },
       x: { name: 'Xbox', code: 'X', bg: '#107c10', storeUrl: (_, q) => `https://www.xbox.com/games/store/search?q=${encodeURIComponent(q)}` },
@@ -1452,6 +1532,28 @@
 
     const steamCover = (id) => id ? `https://cdn.akamai.steamstatic.com/steam/apps/${id}/library_600x900.jpg` : '';
     const steamHeader = (id) => id ? `https://cdn.akamai.steamstatic.com/steam/apps/${id}/header.jpg` : '';
+
+    // Reliable multi-proxy CORS fetcher for Steam Store endpoints
+    const fetchViaProxies = async (targetUrl, timeoutMs = 4500) => {
+      const proxies = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
+      ];
+      for (const proxyUrl of proxies) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+          const res = await fetch(proxyUrl, { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const text = await res.text();
+          if (!text || text.trim()[0] !== '{') continue;
+          return JSON.parse(text);
+        } catch (e) {}
+      }
+      return null;
+    };
 
     const I18N = {
       ru: {
@@ -1512,7 +1614,11 @@
         toastImported: 'Коллекция загружена',
         toastImportErr: 'Ошибка чтения JSON',
         toastReset: 'Демо-коллекция восстановлена',
-        noNote: 'Личной заметки пока нет.'
+        noNote: 'Личной заметки пока нет.',
+        shotsLoading: 'Загрузка скриншотов из Steam…',
+        shotsLoaded: 'Реальные скриншоты из Steam (тап для увеличения)',
+        shotsUnavailable: 'Показан баннер. Скриншоты Steam недоступны.',
+        btnLoadShots: 'Загрузить скриншоты'
       },
       be: {
         appTitle: 'МАЯ ПАЛІЦА',
@@ -1572,7 +1678,11 @@
         toastImported: 'Калекцыя загружана',
         toastImportErr: 'Памылка чытання JSON',
         toastReset: 'Дэма-калекцыя адноўлена',
-        noNote: 'Асабістай нататкі пакуль няма.'
+        noNote: 'Асабістай нататкі пакуль няма.',
+        shotsLoading: 'Загрузка скрыншотаў са Steam…',
+        shotsLoaded: 'Рэальныя скрыншоты са Steam (тап для павелічэння)',
+        shotsUnavailable: 'Паказаны банэр. Скрыншоты Steam недаступныя.',
+        btnLoadShots: 'Загрузіць скрыншоты'
       },
       en: {
         appTitle: 'MY SHELF',
@@ -1632,7 +1742,11 @@
         toastImported: 'Collection restored',
         toastImportErr: 'Failed to parse JSON',
         toastReset: 'Demo collection restored',
-        noNote: 'No personal note yet.'
+        noNote: 'No personal note yet.',
+        shotsLoading: 'Loading Steam screenshots…',
+        shotsLoaded: 'Steam gameplay screenshots (tap to zoom)',
+        shotsUnavailable: 'Showing header banner. Steam screenshots unavailable.',
+        btnLoadShots: 'Load screenshots'
       }
     };
 
@@ -1640,35 +1754,36 @@
       { id: 'g1', t: "Baldur's Gate III", y: 2023, p: 's', g: 'RPG', s: 'done', appId: 1086940, desc: 'Пошаговая ролевая игра по правилам D&D 5e с глубокой вариативностью и яркими спутниками.' },
       { id: 'g2', t: 'Elden Ring', y: 2022, p: 'x', g: 'Action RPG', s: 'done', appId: 1245620, desc: 'Масштабный экшен-RPG в открытом Междуземье от FromSoftware и Джорджа Мартина.' },
       { id: 'g3', t: 'Cyberpunk 2077', y: 2020, p: 'g', g: 'RPG', s: 'playing', appId: 1091500, desc: 'Футуристическая ролевая игра от первого лица в неоновом мегаполисе Найт-Сити.' },
-      { id: 'g4', t: 'The Witcher 3', y: 2015, p: 'g', g: 'RPG', s: 'done', appId: 292030, desc: 'Сюжетная RPG о ведьмаке Геральте из Ривии в огромном живом мире.' },
-      { id: 'g5', t: 'Hades II', y: 2024, p: 's', g: 'Roguelike', s: 'playing', appId: 1145350, desc: 'Динамичный рогалик в духе древнегреческих мифов с принцессой Мелиноей.' },
-      { id: 'g6', t: 'Alan Wake 2', y: 2023, p: 'e', g: 'Horror', s: 'done', appId: 108710, cover: 'https://upload.wikimedia.org/wikipedia/en/e/ed/Alan_Wake_2_box_art.jpg', desc: 'Психологический триллер о писателе Алане Уэйке и агенте ФБР Саге Андерсон.' },
-      { id: 'g7', t: 'Metro Exodus', y: 2019, p: 'e', g: 'FPS', s: 'done', appId: 412020, desc: 'Путешествие на поезде «Аврора» через постапокалиптическую пустошь.' },
-      { id: 'g8', t: 'Disco Elysium', y: 2019, p: 'g', g: 'RPG', s: 'done', appId: 632470, desc: 'Детективная изометрическая RPG с внутренними голосами-навыками.' },
-      { id: 'g9', t: 'Half-Life 2', y: 2004, p: 's', g: 'FPS', s: 'done', appId: 220, desc: 'Культовый научно-фантастический шутер Valve с грави-пушкой.' },
-      { id: 'g10', t: 'Deus Ex', y: 2000, p: 'g', g: 'Immersive Sim', s: 'backlog', appId: 6910, desc: 'Классика киберпанка и иммерсив-симов о глобальном заговоре.' },
-      { id: 'g11', t: 'Prey', y: 2017, p: 'x', g: 'Immersive Sim', s: 'backlog', appId: 480490, desc: 'Космический триллер на орбитальной станции «Талос-I», захваченной тифонами.' },
-      { id: 'g12', t: 'Dishonored 2', y: 2016, p: 's', g: 'Stealth', s: 'done', appId: 403640, desc: 'Стелс-экшен с мистическими способностями и гениальным левел-дизайном.' },
-      { id: 'g13', t: 'Hollow Knight', y: 2017, p: 's', g: 'Metroidvania', s: 'done', appId: 367520, desc: 'Рисованная метроидвания в подземном королевстве насекомых Халлоунест.' },
-      { id: 'g14', t: 'Celeste', y: 2018, p: 'e', g: 'Platformer', s: 'backlog', appId: 504230, desc: 'Точный и трогательный платформер о восхождении на гору Селеста.' },
-      { id: 'g15', t: 'Portal 2', y: 2011, p: 's', g: 'Puzzle', s: 'done', appId: 620, desc: 'Остроумная головоломка от первого лица с портальной пушкой.' },
-      { id: 'g16', t: 'Doom Eternal', y: 2020, p: 's', g: 'FPS', s: 'done', appId: 782330, desc: 'Сверхскоростной шутер про Палача Рока и битву с армиями Ада.' },
-      { id: 'g17', t: 'Control', y: 2019, p: 'e', g: 'Action', s: 'done', appId: 870780, desc: 'Сверхъестественный экшен в бруталистском Старейшем Доме.' },
-      { id: 'g18', t: 'Hades', y: 2020, p: 's', g: 'Roguelike', s: 'done', appId: 1145360, desc: 'Захватывающий побег Загрея из подземного царства Аида.' },
-      { id: 'g19', t: 'Outer Wilds', y: 2019, p: 'x', g: 'Adventure', s: 'backlog', appId: 753640, desc: 'Космическая загадка в солнечной системе, застрявшей в 22-минутной петле.' },
-      { id: 'g20', t: 'Return of the Obra Dinn', y: 2018, p: 'g', g: 'Detective', s: 'backlog', appId: 653530, desc: 'Монохромная детективная головоломка на борту корабля-призрака.' },
-      { id: 'g21', t: 'Death Stranding', y: 2019, p: 's', g: 'Action', s: 'playing', appId: 1850570, desc: 'Путешествие Сэма Бриджеса по расколотому миру ради связи между людьми.' },
-      { id: 'g22', t: 'Resident Evil 4', y: 2023, p: 's', g: 'Horror', s: 'done', appId: 2050650, desc: 'Современный ремейк культового survival horror с Леоном Кеннеди.' },
-      { id: 'g23', t: 'Starfield', y: 2023, p: 'x', g: 'RPG', s: 'backlog', appId: 1716740, desc: 'Космическая ролевая игра Bethesda с сотнями планет и кастомизацией кораблей.' },
-      { id: 'g24', t: 'Forza Horizon 5', y: 2021, p: 'x', g: 'Racing', s: 'playing', appId: 1551360, desc: 'Аркадные гонки в открытом мире солнечной Мексики.' },
-      { id: 'g25', t: 'Pentiment', y: 2022, p: 'x', g: 'Narrative', s: 'backlog', appId: 1205520, desc: 'Исторический детектив в стиле средневековой книжной миниатюры.' },
-      { id: 'g26', t: 'Hitman 3', y: 2021, p: 'e', g: 'Stealth', s: 'done', appId: 1659040, desc: 'Агент 47 завершает трилогию World of Assassination в экзотических локациях.' },
-      { id: 'g27', t: 'Alien: Isolation', y: 2014, p: 's', g: 'Horror', s: 'backlog', appId: 214490, desc: 'Напряжённый survival horror на станции «Севастополь» против Чужого.' },
-      { id: 'g28', t: 'Helldivers 2', y: 2024, p: 's', g: 'Shooter', s: 'playing', appId: 553850, desc: 'Кооперативный шутер от третьего лица за свободу Супер-Земли.' }
+      { id: 'g4', t: 'Path of Exile 2', y: 2024, p: 's', g: 'Action RPG', s: 'backlog', appId: 2694490, desc: 'Мрачный экшен-RPG нового поколения от Grinding Gear Games с новой кампанией и глубокой системой умений.' },
+      { id: 'g5', t: 'The Witcher 3', y: 2015, p: 'g', g: 'RPG', s: 'done', appId: 292030, desc: 'Сюжетная RPG о ведьмаке Геральте из Ривии в огромном живом мире.' },
+      { id: 'g6', t: 'Hades II', y: 2024, p: 's', g: 'Roguelike', s: 'playing', appId: 1145350, desc: 'Динамичный рогалик в духе древнегреческих мифов с принцессой Мелиноей.' },
+      { id: 'g7', t: 'Alan Wake 2', y: 2023, p: 'e', g: 'Horror', s: 'done', appId: 108710, cover: 'https://upload.wikimedia.org/wikipedia/en/e/ed/Alan_Wake_2_box_art.jpg', desc: 'Психологический триллер о писателе Алане Уэйке и агенте ФБР Саге Андерсон.' },
+      { id: 'g8', t: 'Metro Exodus', y: 2019, p: 'e', g: 'FPS', s: 'done', appId: 412020, desc: 'Путешествие на поезде «Аврора» через постапокалиптическую пустошь.' },
+      { id: 'g9', t: 'Disco Elysium', y: 2019, p: 'g', g: 'RPG', s: 'done', appId: 632470, desc: 'Детективная изометрическая RPG с внутренними голосами-навыками.' },
+      { id: 'g10', t: 'Half-Life 2', y: 2004, p: 's', g: 'FPS', s: 'done', appId: 220, desc: 'Культовый научно-фантастический шутер Valve с грави-пушкой.' },
+      { id: 'g11', t: 'Deus Ex', y: 2000, p: 'g', g: 'Immersive Sim', s: 'backlog', appId: 6910, desc: 'Классика киберпанка и иммерсив-симов о глобальном заговоре.' },
+      { id: 'g12', t: 'Prey', y: 2017, p: 'x', g: 'Immersive Sim', s: 'backlog', appId: 480490, desc: 'Космический триллер на орбитальной станции «Талос-I», захваченной тифонами.' },
+      { id: 'g13', t: 'Dishonored 2', y: 2016, p: 's', g: 'Stealth', s: 'done', appId: 403640, desc: 'Стелс-экшен с мистическими способностями и гениальным левел-дизайном.' },
+      { id: 'g14', t: 'Hollow Knight', y: 2017, p: 's', g: 'Metroidvania', s: 'done', appId: 367520, desc: 'Рисованная метроидвания в подземном королевстве насекомых Халлоунест.' },
+      { id: 'g15', t: 'Celeste', y: 2018, p: 'e', g: 'Platformer', s: 'backlog', appId: 504230, desc: 'Точный и трогательный платформер о восхождении на гору Селеста.' },
+      { id: 'g16', t: 'Portal 2', y: 2011, p: 's', g: 'Puzzle', s: 'done', appId: 620, desc: 'Остроумная головоломка от первого лица с портальной пушкой.' },
+      { id: 'g17', t: 'Doom Eternal', y: 2020, p: 's', g: 'FPS', s: 'done', appId: 782330, desc: 'Сверхскоростной шутер про Палача Рока и битву с армиями Ада.' },
+      { id: 'g18', t: 'Control', y: 2019, p: 'e', g: 'Action', s: 'done', appId: 870780, desc: 'Сверхъестественный экшен в бруталистском Старейшем Доме.' },
+      { id: 'g19', t: 'Hades', y: 2020, p: 's', g: 'Roguelike', s: 'done', appId: 1145360, desc: 'Захватывающий побег Загрея из подземного царства Аида.' },
+      { id: 'g20', t: 'Outer Wilds', y: 2019, p: 'x', g: 'Adventure', s: 'backlog', appId: 753640, desc: 'Космическая загадка в солнечной системе, застрявшей в 22-минутной петле.' },
+      { id: 'g21', t: 'Return of the Obra Dinn', y: 2018, p: 'g', g: 'Detective', s: 'backlog', appId: 653530, desc: 'Монохромная детективная головоломка на борту корабля-призрака.' },
+      { id: 'g22', t: 'Death Stranding', y: 2019, p: 's', g: 'Action', s: 'playing', appId: 1850570, desc: 'Путешествие Сэма Бриджеса по расколотому миру ради связи между людьми.' },
+      { id: 'g23', t: 'Resident Evil 4', y: 2023, p: 's', g: 'Horror', s: 'done', appId: 2050650, desc: 'Современный ремейк культового survival horror с Леоном Кеннеди.' },
+      { id: 'g24', t: 'Starfield', y: 2023, p: 'x', g: 'RPG', s: 'backlog', appId: 1716740, desc: 'Космическая ролевая игра Bethesda с сотнями планет и кастомизацией кораблей.' },
+      { id: 'g25', t: 'Forza Horizon 5', y: 2021, p: 'x', g: 'Racing', s: 'playing', appId: 1551360, desc: 'Аркадные гонки в открытом мире солнечной Мексики.' },
+      { id: 'g26', t: 'Pentiment', y: 2022, p: 'x', g: 'Narrative', s: 'backlog', appId: 1205520, desc: 'Исторический детектив в стиле средневековой книжной миниатюры.' },
+      { id: 'g27', t: 'Hitman 3', y: 2021, p: 'e', g: 'Stealth', s: 'done', appId: 1659040, desc: 'Агент 47 завершает трилогию World of Assassination в экзотических локациях.' },
+      { id: 'g28', t: 'Alien: Isolation', y: 2014, p: 's', g: 'Horror', s: 'backlog', appId: 214490, desc: 'Напряжённый survival horror на станции «Севастополь» против Чужого.' },
+      { id: 'g29', t: 'Helldivers 2', y: 2024, p: 's', g: 'Shooter', s: 'playing', appId: 553850, desc: 'Кооперативный шутер от третьего лица за свободу Супер-Земли.' }
     ].map((g) => ({
       ...g,
       cover: g.cover || steamCover(g.appId),
-      shots: g.appId ? [steamHeader(g.appId)] : [],
+      shots: [],
       n: '',
       hue: null
     }));
@@ -1700,6 +1815,16 @@
     const spineVars = (g) => {
       const h = g.hue !== null && g.hue !== undefined ? g.hue : hashStr(g.t) % 360;
       return `--c1:hsl(${h} 66% 42%);--c2:hsl(${(h + 24) % 360} 70% 21%)`;
+    };
+
+    const isRealScreenshotUrl = (url) => {
+      if (!url) return false;
+      return !/\/(header|library_600x900|library_hero)\.jpg(\?|$)/i.test(url);
+    };
+
+    const getRealShots = (g) => {
+      if (!g || !Array.isArray(g.shots)) return [];
+      return g.shots.filter(isRealScreenshotUrl);
     };
 
     const showToast = (msg) => {
@@ -1842,6 +1967,58 @@
     };
 
     // =========================================================================
+    // ENRICH GAME WITH REAL STEAM SCREENSHOTS & METADATA (cached in localStorage)
+    // =========================================================================
+    const enrichGameFromSteam = async (g, force = false) => {
+      if (!g || !g.appId) return false;
+      const existingReal = getRealShots(g);
+      if (!force && existingReal.length > 0) return true;
+
+      const langParam = state.lang === 'en' ? 'english' : 'russian';
+      const appUrl = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(g.appId)}&l=${langParam}`;
+      const json = await fetchViaProxies(appUrl, 4800);
+      const detail = json && json[g.appId] && json[g.appId].success ? json[g.appId].data : null;
+
+      let updated = false;
+      if (detail) {
+        if (detail.release_date && detail.release_date.date) {
+          const m = String(detail.release_date.date).match(YEAR_RE);
+          if (m) {
+            g.y = Number(m[0]);
+            updated = true;
+          }
+        }
+        if (Array.isArray(detail.genres) && detail.genres.length) {
+          g.g = detail.genres.map((x) => x.description).slice(0, 2).join(', ');
+          updated = true;
+        }
+        if (detail.short_description && (!g.desc || g.desc.length < 40)) {
+          g.desc = detail.short_description.replace(/<[^>]+>/g, '').trim().slice(0, 260);
+          updated = true;
+        }
+        if (Array.isArray(detail.screenshots) && detail.screenshots.length) {
+          const realShots = detail.screenshots
+            .slice(0, 6)
+            .map((s) => s.path_full || s.path_thumbnail)
+            .filter(Boolean);
+          if (realShots.length) {
+            g.shots = realShots;
+            updated = true;
+          }
+        }
+      }
+
+      if (updated) {
+        saveState();
+        if (selectedGame && selectedGame.id === g.id) {
+          renderBackFace(g);
+        }
+        drawShelves();
+      }
+      return getRealShots(g).length > 0;
+    };
+
+    // =========================================================================
     // 3D BOX VIEWER + GYROSCOPE + INERTIA
     // =========================================================================
     let R = { y: 90, x: -6 };
@@ -1858,17 +2035,19 @@
       const back = box.querySelector('.back');
       if (!back || !g) return;
       const p = PLATFORMS[g.p] || PLATFORMS.s;
-      const shot = (g.shots && g.shots[0]) || (g.appId ? steamHeader(g.appId) : g.cover) || '';
+      const realShots = getRealShots(g);
+      const previewShot = realShots[0] || '';
       const syn = g.desc || `${g.t} (${g.y}) — ${g.g || 'PC Game'} (${p.name}).`;
+
       back.innerHTML = `
         <div>
           <h3>${g.t}</h3>
           <div class="meta-line">${g.y} · ${p.name} · ${g.g || 'PC'} · ${t(g.s)}</div>
-          ${shot ? `<img class="back-shot" src="${shot}" alt="${g.t}" onerror="this.style.display='none'" />` : ''}
-          <div class="syn">${syn}</div>
+          ${previewShot ? `<img class="back-shot" src="${previewShot}" alt="${g.t}" onerror="this.style.display='none'" />` : ''}
+          <div class="syn ${previewShot ? '' : 'tall'}">${syn}</div>
           ${g.n ? `<div class="nt">“${g.n}”</div>` : ''}
         </div>
-        <div class="back-hint">${t('tapBackHint')}</div>
+        <button type="button" class="back-hint" data-open-booklet="1">${t('tapBackHint')}</button>
       `;
     };
 
@@ -1876,6 +2055,7 @@
       if (!selectedGame) return;
       box.classList.toggle('sealed', selectedGame.s === 'backlog');
       box.classList.toggle('worn', selectedGame.s === 'done');
+      box.classList.toggle('playing-glow', selectedGame.s === 'playing');
       $('noteInput').value = selectedGame.n || '';
       document.querySelectorAll('#seg button').forEach((b) => {
         b.classList.toggle('on', b.dataset.s === selectedGame.s);
@@ -1934,6 +2114,9 @@
     const flipBox = () => {
       targetY = (Math.round(R.y / 180) + 1) * 180;
       vel = 0;
+      if (selectedGame && selectedGame.appId && getRealShots(selectedGame).length === 0) {
+        enrichGameFromSteam(selectedGame);
+      }
     };
 
     const loop = () => {
@@ -1963,7 +2146,7 @@
       raf = requestAnimationFrame(loop);
     };
 
-    const openBooklet = (g) => {
+    const renderBookletContent = (g, statusText = '', showRetry = false) => {
       if (!g) return;
       const p = PLATFORMS[g.p] || PLATFORMS.s;
       $('bkTitle').textContent = g.t;
@@ -1972,21 +2155,59 @@
       $('bkNoteBox').textContent = g.n ? `“${g.n}”` : t('noNote');
       $('bkStoreLink').href = g.storeUrl || p.storeUrl(g.appId, g.t);
 
-      const shotUrls = [];
-      if (g.appId) shotUrls.push(steamHeader(g.appId));
-      if (g.shots && g.shots.length) g.shots.forEach((s) => { if (!shotUrls.includes(s)) shotUrls.push(s); });
-      if (g.cover && !shotUrls.includes(g.cover)) shotUrls.push(g.cover);
+      const realShots = getRealShots(g);
+      const shotsEl = $('bkShots');
 
-      $('bkShots').innerHTML = shotUrls
-        .slice(0, 3)
-        .map((url, idx) => `<img src="${url}" alt="${g.t}" class="${idx === 0 ? 'full' : ''}" onerror="this.style.display='none'" />`)
-        .join('');
+      if (realShots.length > 0) {
+        shotsEl.classList.remove('single');
+        shotsEl.innerHTML = realShots
+          .map((url) => `<img src="${url}" alt="${g.t}" data-zoom="${url}" onerror="this.style.display='none'" />`)
+          .join('');
+        $('bkShotsStatus').textContent = t('shotsLoaded');
+        $('bkRetryBtn').style.display = 'none';
+      } else {
+        // Show only ONE clean banner image without duplicating cover & hero
+        const singleBanner = g.appId ? steamHeader(g.appId) : (g.cover || '');
+        shotsEl.classList.add('single');
+        shotsEl.innerHTML = singleBanner
+          ? `<img src="${singleBanner}" alt="${g.t}" data-zoom="${singleBanner}" onerror="this.style.display='none'" />`
+          : '';
+        $('bkShotsStatus').textContent = statusText || (g.appId ? t('shotsUnavailable') : '');
+        $('bkRetryBtn').style.display = showRetry && g.appId ? 'inline-block' : 'none';
+      }
+    };
 
+    const openBooklet = async (g) => {
+      if (!g) return;
+      const hasReal = getRealShots(g).length > 0;
+      renderBookletContent(g, hasReal ? '' : t('shotsLoading'), false);
       $('bookletModal').classList.add('on');
+
+      if (!hasReal && g.appId) {
+        const ok = await enrichGameFromSteam(g, true);
+        if ($('bookletModal').classList.contains('on') && selectedGame && selectedGame.id === g.id) {
+          renderBookletContent(g, ok ? '' : t('shotsUnavailable'), !ok);
+        }
+      }
+    };
+
+    $('bkShots').onclick = (e) => {
+      const img = e.target.closest('img[data-zoom]');
+      if (!img) return;
+      $('lightboxImg').src = img.dataset.zoom;
+      $('lightboxModal').classList.add('on');
+    };
+    $('lightboxModal').onclick = () => $('lightboxModal').classList.remove('on');
+
+    $('bkRetryBtn').onclick = async () => {
+      if (!selectedGame) return;
+      renderBookletContent(selectedGame, t('shotsLoading'), false);
+      const ok = await enrichGameFromSteam(selectedGame, true);
+      renderBookletContent(selectedGame, ok ? '' : t('shotsUnavailable'), !ok);
     };
 
     // =========================================================================
-    // SMART ADD GAME AUTOCOMPLETE (Steam Store via proxy + local catalog + Wiki)
+    // SMART ADD GAME AUTOCOMPLETE (Steam Store via proxy chain + local + Wiki)
     // =========================================================================
     let acTimer = null;
     let acSeq = 0;
@@ -2012,14 +2233,14 @@
     const applyPickedGame = async (item) => {
       $('fTitle').value = item.t;
       $('fYear').value = item.y || '';
-      $('fGenre').value = item.g || 'Action';
+      $('fGenre').value = item.g || '';
       if (item.p && PLATFORMS[item.p]) $('fPlatform').value = item.p;
       if (item.cover) $('fCover').value = item.cover;
       if (item.desc) $('fDesc').value = item.desc;
 
       acPickedMeta = {
         appId: item.appId || null,
-        shots: item.shots || (item.appId ? [steamHeader(item.appId)] : []),
+        shots: getRealShots(item),
         storeUrl: item.storeUrl || ''
       };
 
@@ -2030,60 +2251,31 @@
       );
       $('acList').classList.remove('open');
 
-      const yearRe = /\b(19|20)\d{2}\b/;
-
-      // Fetch real release year, genres, description & screenshots from Steam appdetails
       if (item.appId) {
         const langParam = state.lang === 'en' ? 'english' : 'russian';
         const appUrl = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(item.appId)}&l=${langParam}`;
-        const proxies = [
-          `https://api.allorigins.win/raw?url=${encodeURIComponent(appUrl)}`,
-          `https://corsproxy.io/?${encodeURIComponent(appUrl)}`
-        ];
-        for (const proxyUrl of proxies) {
-          try {
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 4500);
-            const res = await fetch(proxyUrl, { signal: ctrl.signal });
-            clearTimeout(timer);
-            if (!res.ok) continue;
-            const json = await res.json();
-            const detail = json && json[item.appId] && json[item.appId].success ? json[item.appId].data : null;
-            if (!detail) continue;
-
-            if (detail.release_date && detail.release_date.date) {
-              const m = String(detail.release_date.date).match(yearRe);
-              if (m) {
-                $('fYear').value = m[0];
-              }
-            }
-            if (Array.isArray(detail.genres) && detail.genres.length) {
-              $('fGenre').value = detail.genres.map((g) => g.description).slice(0, 2).join(', ');
-            }
-            if (detail.short_description && !$('fDesc').value) {
-              const cleanDesc = detail.short_description.replace(/<[^>]+>/g, '').trim();
-              $('fDesc').value = cleanDesc.slice(0, 260);
-            }
-            if (Array.isArray(detail.screenshots) && detail.screenshots.length) {
-              const fetchedShots = detail.screenshots
-                .slice(0, 4)
-                .map((s) => s.path_full || s.path_thumbnail)
-                .filter(Boolean);
-              if (fetchedShots.length) {
-                acPickedMeta.shots = fetchedShots;
-              }
-            }
-            setPreview(
-              $('fCover').value || steamHeader(item.appId),
-              t('acLoaded'),
-              `${$('fTitle').value}${$('fYear').value ? ' · ' + $('fYear').value : ''}${$('fGenre').value ? ' · ' + $('fGenre').value : ''}`
-            );
-            break;
-          } catch (e) {}
+        const json = await fetchViaProxies(appUrl, 4800);
+        const detail = json && json[item.appId] && json[item.appId].success ? json[item.appId].data : null;
+        if (detail) {
+          if (detail.release_date && detail.release_date.date) {
+            const m = String(detail.release_date.date).match(YEAR_RE);
+            if (m) $('fYear').value = m[0];
+          }
+          if (Array.isArray(detail.genres) && detail.genres.length) {
+            $('fGenre').value = detail.genres.map((g) => g.description).slice(0, 2).join(', ');
+          }
+          if (detail.short_description && !$('fDesc').value) {
+            $('fDesc').value = detail.short_description.replace(/<[^>]+>/g, '').trim().slice(0, 260);
+          }
+          if (Array.isArray(detail.screenshots) && detail.screenshots.length) {
+            acPickedMeta.shots = detail.screenshots
+              .slice(0, 6)
+              .map((s) => s.path_full || s.path_thumbnail)
+              .filter(Boolean);
+          }
         }
       }
 
-      // Try enriching description & release year via Wikipedia REST summary if missing
       if (!$('fDesc').value || !$('fYear').value) {
         try {
           const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.t)}`);
@@ -2094,19 +2286,19 @@
             }
             if (!$('fYear').value) {
               const sourceText = `${w.extract || ''} ${w.description || ''}`;
-              const m = sourceText.match(yearRe);
-              if (m) {
-                $('fYear').value = m[0];
-              }
+              const m = sourceText.match(YEAR_RE);
+              if (m) $('fYear').value = m[0];
             }
-            setPreview(
-              $('fCover').value || steamHeader(item.appId),
-              t('acLoaded'),
-              `${$('fTitle').value}${$('fYear').value ? ' · ' + $('fYear').value : ''}${$('fGenre').value ? ' · ' + $('fGenre').value : ''}`
-            );
           }
         } catch (e) {}
       }
+
+      if (!$('fGenre').value) $('fGenre').value = 'Action';
+      setPreview(
+        $('fCover').value || steamHeader(item.appId),
+        t('acLoaded'),
+        `${$('fTitle').value}${$('fYear').value ? ' · ' + $('fYear').value : ''}${$('fGenre').value ? ' · ' + $('fGenre').value : ''}`
+      );
     };
 
     const runAutocomplete = async (query) => {
@@ -2147,40 +2339,30 @@
       renderAc(localMatches);
       $('fPreviewStatus').textContent = t('acSearching');
 
-      // Query Steam Store Search through allorigins proxy with graceful timeout
-      try {
-        const langParam = state.lang === 'en' ? 'english' : 'russian';
-        const targetUrl = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&l=${langParam}&cc=RU`;
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 3800);
-        const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (!res.ok || seq !== acSeq) return;
-        const data = await res.json();
-        if (!Array.isArray(data.items) || seq !== acSeq) return;
+      const langParam = state.lang === 'en' ? 'english' : 'russian';
+      const targetUrl = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&l=${langParam}&cc=RU`;
+      const data = await fetchViaProxies(targetUrl, 4000);
+      if (!data || !Array.isArray(data.items) || seq !== acSeq) return;
 
-        const seen = new Set(localMatches.map((m) => m.t.toLowerCase()));
-        const merged = [...localMatches];
-        data.items.slice(0, 6).forEach((it) => {
-          if (!it.name || seen.has(it.name.toLowerCase())) return;
-          seen.add(it.name.toLowerCase());
-          merged.push({
-            t: it.name,
-            y: '',
-            p: 's',
-            g: 'PC Game',
-            appId: it.id,
-            cover: steamCover(it.id),
-            shots: [steamHeader(it.id)],
-            storeUrl: `https://store.steampowered.com/app/${it.id}`,
-            desc: '',
-            src: 'Steam'
-          });
+      const seen = new Set(localMatches.map((m) => m.t.toLowerCase()));
+      const merged = [...localMatches];
+      data.items.slice(0, 6).forEach((it) => {
+        if (!it.name || seen.has(it.name.toLowerCase())) return;
+        seen.add(it.name.toLowerCase());
+        merged.push({
+          t: it.name,
+          y: '',
+          p: 's',
+          g: '',
+          appId: it.id,
+          cover: steamCover(it.id),
+          shots: [],
+          storeUrl: `https://store.steampowered.com/app/${it.id}`,
+          desc: '',
+          src: 'Steam'
         });
-        renderAc(merged);
-      } catch (e) {
-        // Silently keep local catalog results when proxy is unavailable
-      }
+      });
+      renderAc(merged);
     };
 
     // =========================================================================
@@ -2276,7 +2458,7 @@
       state.games.unshift({
         id: 'g_' + Date.now(),
         t: title,
-        y: Number($('fYear').value) || 2024,
+        y: Number($('fYear').value) || new Date().getFullYear(),
         p: $('fPlatform').value,
         g: $('fGenre').value.trim() || 'PC',
         s: $('fStatus').value,
@@ -2327,7 +2509,7 @@
       renderBackFace(selectedGame);
     };
 
-    // Stage drag, flip & back-face booklet tap
+    // Stage drag, flip & back-face booklet tap (setPointerCapture only after movement > 6px)
     let captured = false;
     stage.onpointerdown = (e) => {
       drag = true;
@@ -2346,7 +2528,7 @@
       lx = e.clientX;
       ly = e.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
-      if (!captured && moved > 5) {
+      if (!captured && moved > 6) {
         try { stage.setPointerCapture(e.pointerId); captured = true; } catch (err) {}
       }
       R.y += dx * 0.55;
@@ -2359,14 +2541,14 @@
         try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
         captured = false;
       }
-      if (moved < 8 && Date.now() - t0 < 320) {
+      if (moved < 8 && Date.now() - t0 < 340) {
         const hit = document.elementFromPoint(e.clientX, e.clientY);
         const insideBox = hit && hit.closest('.box');
         if (!insideBox) {
           closeBox();
           return;
         }
-        if (hit.closest('.back')) {
+        if (hit.closest('.back') || hit.closest('[data-open-booklet]')) {
           openBooklet(selectedGame);
           return;
         }
@@ -2472,7 +2654,8 @@
     // Global keyboard & resize handling
     addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if ($('confirmModal').classList.contains('on')) $('confirmModal').classList.remove('on');
+        if ($('lightboxModal').classList.contains('on')) $('lightboxModal').classList.remove('on');
+        else if ($('confirmModal').classList.contains('on')) $('confirmModal').classList.remove('on');
         else if ($('bookletModal').classList.contains('on')) $('bookletModal').classList.remove('on');
         else if ($('addModal').classList.contains('on')) $('addModal').classList.remove('on');
         else if ($('menuModal').classList.contains('on')) $('menuModal').classList.remove('on');
